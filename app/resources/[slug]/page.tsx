@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <p className="lead">{resource.intro}</p>
       </div>
       <div className="resource-article-layout">
-        <article>
+        <article style={{ minWidth: 0 }}>
           <div className="resource-takeaways">
             <span className="eyebrow">WHAT TO KEEP IN MIND</span>
             {resource.takeaways.map((text) => <p key={text}><Check size={17} />{text}</p>)}
@@ -127,8 +127,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </table>
             </div>}
             {section.checks && <ul className="resource-checklist">{section.checks.map((check) => <li key={check}><Check size={16} />{check}</li>)}</ul>}
-            {section.numberedChecks && <ol className="resource-checklist">{section.numberedChecks.map((check, itemIndex) => <li key={check}>{itemIndex + 1}. {check}</li>)}</ol>}
+            {section.numberedChecks && <ol className="resource-checklist">{section.numberedChecks.map((check, itemIndex) => <li key={check}><span aria-hidden="true">{itemIndex + 1}.</span>{check}</li>)}</ol>}
             {section.productLink && <Link className="underlined-link" href={section.productLink.href}>{section.productLink.label} <ArrowUpRight size={16} /></Link>}
+            {section.illustration && <figure className="resource-table-scroll">
+              {section.illustration.mobileSrc
+                ? <picture>
+                  <source media="(max-width: 760px)" srcSet={section.illustration.mobileSrc} width={360} height={560} />
+                  <img src={section.illustration.src} alt={section.illustration.alt} width={section.illustration.width} height={section.illustration.height} style={{ width: '100%', height: 'auto' }} />
+                </picture>
+                : <NextImage src={section.illustration.src} alt={section.illustration.alt} width={section.illustration.width} height={section.illustration.height} sizes="(max-width: 760px) 90vw, 620px" style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />}
+              <figcaption className="resource-source-note">{section.illustration.caption}</figcaption>
+            </figure>}
           </section>)}
           <section className="resource-question">
             <h2>{resource.faqHeading ?? 'Frequently asked questions'}</h2>
@@ -136,7 +145,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <summary>{resource.faqQuestionHeadings ? <h3 style={{ font: 'inherit', margin: 0 }}>{faq.question}</h3> : faq.question}</summary><p>{faq.answer}</p>
             </details>)}
           </section>
-          <div className="resource-source-note">Guidance based on the PARK product catalogue. Confirm selected media, fit, grade and operating conditions with the team before ordering.</div>
+          {!resource.hideSourceNote && <div className="resource-source-note">Guidance based on the PARK product catalogue. Confirm selected media, fit, grade and operating conditions with the team before ordering.</div>}
         </article>
         <aside className="resource-sidebar">
           <span className="eyebrow">IN THIS GUIDE</span>

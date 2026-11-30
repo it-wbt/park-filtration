@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative battery cooling-air path</title>
+  <desc id="desc">Air intake flows through a cooling-air filter, then a blower, then battery cooling passages.</desc>
+  <rect width="900" height="260" fill="#f4f8f8"/>
+  <text x="34" y="40" fill="#0c2e43" font-family="Arial, sans-serif" font-size="19" font-weight="700">Air-cooled battery system: example airflow path</text>
+  <g fill="#fff" stroke="#9fc4cb" stroke-width="2">
+    <rect x="34" y="86" width="180" height="114" rx="12"/>
+    <rect x="254" y="86" width="180" height="114" rx="12"/>
+    <rect x="474" y="86" width="180" height="114" rx="12"/>
+    <rect x="694" y="86" width="172" height="114" rx="12"/>
+  </g>
+  <g fill="#0c2e43" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="124" y="149">Air intake</text>
+    <text x="344" y="137">Cooling-air</text><text x="344" y="163">filter</text>
+    <text x="564" y="149">Blower</text>
+    <text x="780" y="137">Battery cooling</text><text x="780" y="163">passages</text>
+  </g>
+  <g fill="none" stroke="#087b83" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M221 143h22m-10-10 10 10-10 10"/>
+    <path d="M441 143h22m-10-10 10 10-10 10"/>
+    <path d="M661 143h22m-10-10 10 10-10 10"/>
+  </g>
+  <text x="34" y="236" fill="#536e76" font-family="Arial, sans-serif" font-size="15">Confirm the intake, filter and blower arrangement against the OEM system drawing.</text>
+</svg>
