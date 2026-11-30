@@ -13,9 +13,9 @@ import {bannerMedia} from '../lib/banner-media';
 import {productHref} from '../lib/product-routes';
 
 const slides = [
-  {description: 'Explore PARK nonwoven air filters for HVAC, vehicles, railways, paint booths and industrial dust collection, plus liquid bag filters and filter media.', context: 'AIR FILTERS / HVAC, VEHICLES & INDUSTRY', href: '/products', action: 'Explore filters'},
+  {description: <>Explore PARK nonwoven <Link href="/products/pocket-filters">air filters for HVAC</Link>, vehicles, railways, paint booths and <Link href="/resources/dust-collector-filter-bag-selection">industrial dust collection</Link>, plus liquid bag filters and filter media.</>, context: 'AIR FILTERS / HVAC, VEHICLES & INDUSTRY', href: '/products', action: 'Explore filters'},
   {description: 'Compare product families by application, filter fit, media and operating conditions. Share your system details to start a focused enquiry.', context: 'FILTRATION / CHOOSE YOUR APPLICATION', href: '/products', action: 'Browse product range'},
-  {description: 'Explore cabin, engine, battery cooling-air and panel filters for vehicle and railway applications.', context: 'MOBILITY / RAILWAY & AUTOMOTIVE', href: '/industries/mobility', action: 'Explore mobility'},
+  {description: <>Explore cabin, engine, <Link href="/products/battery-air-filter">battery cooling-air</Link> and panel filters for vehicle and railway applications.</>, context: 'MOBILITY / RAILWAY & AUTOMOTIVE', href: '/industries/mobility', action: 'Explore mobility'},
   {description: 'Compare particulate, activated-carbon, fine-dust and HEPA cabin filter options. Share vehicle and fitment details for confirmation.', context: 'CABIN AIR FILTERS / VEHICLE FITMENT', href: productHref('cabin-air-filter'), action: 'Explore cabin filters'},
 ];
 

@@ -43,7 +43,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const seo = resourceSeo[slug];
 
   return resource
-    ? pageMetadata(seo?.title ?? `${resource.title} | PARK`, seo?.description ?? resource.description, `/resources/${slug}`)
+    ? {
+      ...pageMetadata(seo?.title ?? `${resource.title} | PARK`, seo?.description ?? resource.description, `/resources/${slug}`),
+      ...(slug === 'dust-collector-filter-bag-selection' ? {
+        title: 'Industrial Dust Collector Filter Bags: Selection & Specs',
+        description: 'Choose industrial dust collector filter bags by listed PET, PP, PPS and PTFE media. Review size and frame options; request temperature limits and a product-specific quote.',
+      } : {}),
+    }
     : { title: 'Guide not found', robots: { index: false } };
 }
 

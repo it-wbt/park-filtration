@@ -30,7 +30,20 @@ const productSeo:Record<string,{title:string;description:string}>={
  'liquid-filter':{title:'Liquid Bag Filter Manufacturer in India | PARK',description:'PARK polypropylene liquid bag filters support suspended-particle removal in process water, coolants, wastewater, food and pharmaceutical applications. Check micron rating and housing fit.'},
  'swimming-pool-filter':{title:'Swimming Pool Filter Options | PARK Filtration',description:'Discuss swimming pool filter options and confirm media, system fit and product specifications for your pool filtration setup with PARK.'},
 };
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const landing=productLandings[slug];const baseSlug=landing?baseProductSlugByLandingSlug[slug]:slug;const p=products.find(p=>p.slug===baseSlug);const seo=productSeo[slug];return p ? pageMetadata(landing?.title??seo?.title??p.name+' | PARK Filtration',landing?.description??seo?.description??p.description,'/products/'+slug,'/images/'+p.image+'.webp') : {title:'Product not found',robots:{index:false}};}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;
+ const landing=productLandings[slug];
+ const baseSlug=landing?baseProductSlugByLandingSlug[slug]:slug;
+ const p=products.find(p=>p.slug===baseSlug);
+ const seo=productSeo[slug];
+ if(!p)return {title:'Product not found',robots:{index:false}};
+ const metadata=pageMetadata(landing?.title??seo?.title??p.name+' | PARK Filtration',landing?.description??seo?.description??p.description,'/products/'+slug,'/images/'+p.image+'.webp');
+ return slug==='pocket-filters'?{
+  ...metadata,
+  title:'Pocket Air Filter Manufacturer | PFA, PFAH & HV3 References',
+  description:'OEM synthetic pocket air filters for HVAC and AHU systems. Review grades, frames and sizes; confirm PFA, PFAH or HV3 references, then request TDS and a quote.',
+ }:metadata;
+}
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
  const landing=productLandings[slug];
