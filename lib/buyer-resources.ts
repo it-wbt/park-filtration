@@ -62,7 +62,7 @@ export const buyerResources:BuyerResource[]=[
      'Pressure-drop budget: measure the finished filter at the required airflow, including the loaded condition used in OEM validation.',
     ],
     paragraphLinks:[{before:'Review PARK’s ',label:'Hybrid & EV Battery Air Filters',href:'/products/battery-air-filter',after:' for the catalogue-listed material, grades, sizes and frame option.'}],
-    illustration:{src:'/images/products/battery-air-filter.webp',alt:'Catalogue image of a hybrid and EV battery cooling air filter assembly.',caption:'Catalogue product image. PET fabric is a listed frame option; confirm the selected assembly and edge fit against the OEM drawing.',width:620,height:620},
+    illustration:{src:'/images/products/battery-air-filter.webp',alt:'Catalogue image of a hybrid and EV battery cooling air filter assembly.',width:620,height:620},
    },
    {
     title:'Battery Cooling Air Filter: OEM Selection & Validation Checklist',
