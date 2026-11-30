@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 510" role="img" aria-labelledby="title desc">
+  <title id="title">Example battery cooling airflow path</title>
+  <desc id="desc">Four stages in an illustrative air-cooled battery system: air intake, cooling-air filter, blower and battery cooling passages.</desc>
+  <rect width="360" height="510" fill="#f6f9f8"/>
+  <text x="22" y="36" fill="#54717a" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">ILLUSTRATIVE AIRFLOW PATH</text>
+  <path d="M69 143v38m0 74v38m0 74v38" fill="none" stroke="#a9c9ca" stroke-width="3" stroke-linecap="round"/>
+  <g fill="none" stroke="#087b83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m62 169 7 10 7-10m-14 112 7 10 7-10m-14 112 7 10 7-10"/>
+  </g>
+  <g stroke-width="2">
+    <circle cx="69" cy="106" r="37" fill="#fff" stroke="#b8d2d3"/>
+    <circle cx="69" cy="218" r="37" fill="#e1f2ef" stroke="#16847e"/>
+    <circle cx="69" cy="330" r="37" fill="#fff" stroke="#b8d2d3"/>
+    <circle cx="69" cy="442" r="37" fill="#fff" stroke="#b8d2d3"/>
+  </g>
+  <g fill="none" stroke="#0c5261" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47 96h24c8 0 8-9 2-9-3 0-5 2-5 4M47 106h32c8 0 8 9 2 9-3 0-5-2-5-4M47 116h19c8 0 8 9 2 9-3 0-5-2-5-4"/>
+    <rect x="51" y="199" width="36" height="39" rx="4"/>
+    <path d="m56 205 6 27 7-27 6 27 7-27"/>
+    <circle cx="69" cy="330" r="18"/>
+    <circle cx="69" cy="330" r="3.5"/>
+    <path d="M69 325c-1-10 5-15 12-14M73 332c10-1 15 5 14 12M67 334c1 10-5 15-12 14M65 328c-10 1-15-5-14-12"/>
+    <rect x="50" y="430" width="37" height="24" rx="4"/>
+    <path d="M88 437h4v10h-4m-25-14v18m13-18v18"/>
+  </g>
+  <g fill="#66818a" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">
+    <text x="124" y="93">01 / INTAKE</text>
+    <text x="124" y="205">02 / FILTRATION</text>
+    <text x="124" y="317">03 / AIR MOVEMENT</text>
+    <text x="124" y="429">04 / COOLING PATH</text>
+  </g>
+  <g fill="#103747" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="124" y="119">Air intake</text>
+    <text x="124" y="231">Cooling-air filter</text>
+    <text x="124" y="343">Blower</text>
+    <text x="124" y="455">Battery passages</text>
+  </g>
+</svg>

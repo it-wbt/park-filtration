@@ -132,11 +132,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {section.illustration && <figure className="resource-table-scroll">
               {section.illustration.mobileSrc
                 ? <picture>
-                  <source media="(max-width: 760px)" srcSet={section.illustration.mobileSrc} width={360} height={560} />
+                  <source media="(max-width: 760px)" srcSet={section.illustration.mobileSrc} width={360} height={510} />
                   <img src={section.illustration.src} alt={section.illustration.alt} width={section.illustration.width} height={section.illustration.height} style={{ width: '100%', height: 'auto' }} />
                 </picture>
                 : <NextImage src={section.illustration.src} alt={section.illustration.alt} width={section.illustration.width} height={section.illustration.height} sizes="(max-width: 760px) 90vw, 620px" style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />}
-              <figcaption className="resource-source-note">{section.illustration.caption}</figcaption>
+              <figcaption className="resource-source-note" style={{ padding: '12px 18px', margin: 0, background: '#f6f9f8' }}>{section.illustration.caption}</figcaption>
             </figure>}
           </section>)}
           <section className="resource-question">
