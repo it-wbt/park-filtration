@@ -1,7 +1,7 @@
 export type BuyerResource = {
  slug:string; title:string; h1?:string; description:string; kicker:string; readTime:string;
  intro:string; takeaways:string[];
- sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption:string;width:number;height:number};table?:{caption:string;headers:string[];rows:string[][]}}[];
+ sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption?:string;width:number;height:number};table?:{caption:string;headers:string[];rows:string[][]}}[];
  products:string[]; question:string; answer:string;
  faqs?:{question:string;answer:string}[];
  faqHeading?:string; faqQuestionHeadings?:boolean; hideSourceNote?:boolean;
@@ -30,7 +30,7 @@ export const buyerResources:BuyerResource[]=[
      'Some hybrid and electric vehicle designs draw ambient or cabin-conditioned air through a filter and blower toward the battery cooling passages. The filter helps limit dust and debris entering that air path. The intake arrangement and thermal design differ by platform, so confirm where the filter sits and what it must protect.',
      'Dust or lint accumulation at an intake, filter or fan can restrict the available cooling airflow. In an air-cooled system, reduced flow can increase the duty demanded of the blower and affect temperature uniformity. OEM validation should measure these effects at the vehicle’s operating points rather than assume a universal result.',
     ],
-    illustration:{src:'/images/battery-cooling-airflow-v2.svg',mobileSrc:'/images/battery-cooling-airflow-mobile-v2.svg',alt:'Illustrative air-cooled battery path: intake, cooling-air filter, blower and battery cooling passages.',caption:'Illustrative path; confirm the component order and airflow direction against the vehicle drawing.',width:900,height:236},
+    illustration:{src:'/images/battery-cooling-airflow-v2.svg',mobileSrc:'/images/battery-cooling-airflow-mobile-v2.svg',alt:'Illustrative air-cooled battery path: intake, cooling-air filter, blower and battery cooling passages.',width:900,height:236},
    },
    {
     title:'Comparing Nonwoven Media Grades (ISO 16890)',
