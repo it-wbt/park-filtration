@@ -1,14 +1,98 @@
 export type BuyerResource = {
- slug:string; title:string; description:string; kicker:string; readTime:string;
+ slug:string; title:string; h1?:string; description:string; kicker:string; readTime:string;
  intro:string; takeaways:string[];
- sections:{title:string;paragraphs:string[];checks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];table?:{caption:string;headers:string[];rows:string[][]}}[];
+ sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];table?:{caption:string;headers:string[];rows:string[][]}}[];
  products:string[]; question:string; answer:string;
  faqs?:{question:string;answer:string}[];
+ faqHeading?:string; faqQuestionHeadings?:boolean;
  callToAction?:{title:string;description:string;label:string;href:string};
 };
 // Buyer guidance developed from PARK's supplied catalogue and product explanations.
 // No prices, measured performance, certifications or service-life claims are inferred.
 export const buyerResources:BuyerResource[]=[
+ {
+  slug:'hybrid-ev-battery-cooling-air-filter-selection-guide',
+  title:'Hybrid & EV Battery Cooling Air Filter Selection Guide',
+  h1:'Hybrid & EV Battery Cooling Air Filters: Media Grades, Fit & Selection for Automotive OEMs',
+  description:'Compare catalogue-listed synthetic media grades, PET fabric frame options and fitment checks for hybrid and EV battery cooling air filters.',
+  kicker:'AUTOMOTIVE OEM FILTRATION',readTime:'7 min read',
+  intro:'Hybrid and EV battery cooling air filters help keep dust, lint and airborne debris out of air-cooled battery systems and their blowers. For an automotive OEM, selection starts with the required particle capture class and the allowable pressure drop at the specified airflow. Envelope geometry, installation fit and the PET fabric frame option also need validation for the complete cooling-air path.',
+  takeaways:[
+   'PARK lists synthetic battery cooling-air filters in ISO Coarse 75%, ePM10 and ePM2.5 classes, among other catalogue options.',
+   'A filtration class alone does not establish pressure drop, service life or suitability for a vehicle platform.',
+   'Confirm the installed assembly, airflow, sealing and test requirements against the OEM drawing and specification.',
+  ],
+  sections:[
+   {
+    title:'Why Battery Cooling-Air Filtration Matters for Automotive OEMs',
+    paragraphs:[
+     'Some hybrid and electric vehicle designs draw ambient or cabin-conditioned air through a filter and blower toward the battery cooling passages. The filter helps limit dust and debris entering that air path. The intake arrangement and thermal design differ by platform, so confirm where the filter sits and what it must protect.',
+     'Dust or lint accumulation at an intake, filter or fan can restrict the available cooling airflow. In an air-cooled system, reduced flow can increase the duty demanded of the blower and affect temperature uniformity. OEM validation should measure these effects at the vehicle’s operating points rather than assume a universal result.',
+    ],
+   },
+   {
+    title:'Comparing Nonwoven Media Grades (ISO 16890)',
+    paragraphs:[
+     'PARK’s battery-filter catalogue lists synthetic material and ISO 16890 options including ISO Coarse 75%, ePM10 55% and 70%, and ePM2.5 65%. These are filtration classifications, not measured pressure-drop figures for a finished battery-filter assembly.',
+     'Engineering note: Use the table as a screening guide. Validate the final grade, media area and assembly against the OEM airflow range, initial and loaded pressure-drop limits, dust exposure and environmental test protocol. ISO 16890 is a general-ventilation classification; request evidence for the selected battery-filter configuration.',
+    ],
+    paragraphLinks:[{before:'Review the classification scope in ',label:'ISO 16890-1',href:'https://www.iso.org/standard/57864.html',after:' when checking filter-grade documentation.',external:true}],
+    table:{
+     caption:'Catalogue-listed battery-filter media classes and OEM selection considerations',
+     headers:['ISO 16890 option','Particle focus','Possible selection context','Pressure-drop consideration'],
+     rows:[
+      ['ISO Coarse 75%','Coarse dust, lint, hair and larger debris','Intakes where larger debris is the main concern and available airflow is tightly constrained.','Ask for initial and loaded resistance at the specified flow; the class does not guarantee the lowest pressure drop.'],
+      ['ISO ePM10 (55% or 70%)','PM10-range particles as well as larger debris','Platforms needing an ePM10 target for the specified intake environment.','Check the chosen efficiency, media area and finished assembly against the blower budget.'],
+      ['ISO ePM2.5 (65%)','Finer PM2.5-range particles as well as larger debris','Applications with a defined fine-particle requirement.','Confirm resistance and usable media area; finer classification alone does not quantify the final pressure drop.'],
+     ],
+    },
+   },
+   {
+    title:'Fitment, Sealing & Integration Requirements',
+    paragraphs:[
+     'Filter selection is an assembly decision. A listed media class cannot compensate for a filter that does not fit the intake or leaves an unintended bypass path. Send the vehicle or module drawing and an existing part reference where available.',
+    ],
+    checks:[
+     'Envelope dimensions and tolerance: define the mounting opening, available depth, fixing points and permitted variation.',
+     'PET fabric frame compatibility: confirm the catalogue-listed frame option against the housing and installation method.',
+     'Bypass prevention and edge sealing: specify how the complete assembly closes against the intake and verify it in the installed condition.',
+     'Airflow direction and orientation: identify the intake side, insertion direction and service access.',
+     'Pressure-drop budget: measure the finished filter at the required airflow, including the loaded condition used in OEM validation.',
+    ],
+    paragraphLinks:[{before:'Review PARK’s ',label:'Hybrid & EV Battery Air Filters',href:'/products/battery-air-filter',after:' for the catalogue-listed material, grades, sizes and frame option.'}],
+   },
+   {
+    title:'OEM Selection & Validation Checklist',
+    paragraphs:['Share the system requirements before choosing a grade or requesting a prototype. The six items below give engineering and procurement teams a common review list.'],
+    numberedChecks:[
+     'Operating airflow range: specify nominal and peak flow, including the blower operating points.',
+     'Allowable pressure drop: state clean and loaded limits for the installed assembly.',
+     'Target dust and environmental profile: describe the expected dust, lint, humidity and vehicle-use conditions.',
+     'Media and frame construction: select a catalogue-listed grade and confirm PET fabric frame fitment against the drawing.',
+     'Service life and maintenance interval: define the OEM target and test method; do not infer an interval from the catalogue.',
+     'Validation and quality standards: list the required test reports, dimensional checks and production acceptance criteria.',
+    ],
+   },
+   {
+    title:'Custom OEM Development with a Vertically Integrated Manufacturer',
+    paragraphs:[
+     'PARK’s supplied product information describes development and manufacture of nonwoven filtration materials. For a battery-filter enquiry, begin with an application review: share the vehicle platform, cooling-air layout, airflow and pressure limits, particle target and assembly drawing.',
+     'Next, review a catalogue-listed synthetic media grade and the PET fabric frame option for the requested size. Ask for prototype and fitment samples for OEM testing. Define the dimensional checks, filter-specific performance evidence, quality documentation and bulk-supply requirements before production approval; availability and process details should be confirmed with PARK for the selected assembly.',
+    ],
+   },
+  ],
+  products:['battery-air-filter'],
+  question:'What media grades are used in hybrid and EV battery cooling air filters?',
+  answer:'PARK’s catalogue lists synthetic battery-filter media options including ISO Coarse 75%, ePM10 55% and 70%, and ePM2.5 65%. Confirm the exact selected assembly and its test evidence against the OEM specification.',
+  faqs:[
+   {question:'What media grades are used in hybrid and EV battery cooling air filters?',answer:'PARK’s catalogue lists synthetic battery-filter media options including ISO Coarse 75%, ePM10 55% and 70%, and ePM2.5 65%. Confirm the exact selected assembly and its test evidence against the OEM specification.'},
+   {question:'Why is synthetic nonwoven media preferred over traditional cellulose for battery cooling intakes?',answer:'PARK lists synthetic media for this product family but does not provide a comparative cellulose test. Select between constructions using the OEM’s particle, pressure-drop, environmental and durability requirements, supported by results for the finished filter.'},
+   {question:'What is the advantage of a PET fabric frame in automotive battery air filters?',answer:'PET fabric is a frame option in PARK’s battery-filter catalogue. Its suitability depends on the intake housing, dimensions, retention and edge seal. Validate the assembled fit and bypass control in the vehicle-specific housing.'},
+   {question:'Can PARK Nonwoven Filtration supply custom sizes and media grades for automotive OEMs?',answer:'The catalogue lists standard and special sizes on request and several ISO 16890 grades for hybrid and EV battery filters. Share the OEM drawing, airflow target, required grade, quantity and validation plan to confirm the selected construction and supply.'},
+  ],
+  faqHeading:'Frequently Asked Questions (OEM Technical FAQs)',faqQuestionHeadings:true,
+  callToAction:{title:'Request Technical Specs or OEM Prototype Samples',description:'Send the cooling-air layout, drawing, target grade, airflow and pressure-drop requirements so PARK can review the selected battery-filter assembly.',label:'Contact PARK Nonwoven Filtration for OEM Enquiries & TDS',href:'/contact'},
+ },
  {
   slug:'paint-booth-filter-guide',
   title:'Paint Booth Filters in India: Ceiling Filters & Filter Mats',

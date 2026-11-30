@@ -8,13 +8,19 @@ import StructuredData from '../../../components/StructuredData';
 import { buyerResources } from '../../../lib/buyer-resources';
 import { products } from '../../../lib/products';
 import { productHref } from '../../../lib/product-routes';
-import { pageMetadata, breadcrumb, faqPageSchema, webPageSchema } from '../../../lib/seo';
+import { pageMetadata, breadcrumb, faqPageSchema, webPageSchema, siteUrl } from '../../../lib/seo';
+
+const batteryGuideSlug = 'hybrid-ev-battery-cooling-air-filter-selection-guide';
 
 export function generateStaticParams() {
   return buyerResources.map((resource) => ({ slug: resource.slug }));
 }
 
 const resourceSeo: Record<string, { title: string; description: string }> = {
+  [batteryGuideSlug]: {
+    title: 'Hybrid & EV Battery Cooling Air Filters: OEM Selection Guide',
+    description: 'OEM engineering guide to hybrid & EV battery cooling air filters. Compare ISO 16890 nonwoven media grades, PET frame fitment, pressure drop & custom supply.',
+  },
   'paint-booth-filter-guide': {
     title: 'Paint Booth Filter Media: Ceiling Filters & Mats | PARK',
     description: 'Explore PARK PET/PES paint booth filter media, ceiling filters and filter mats. Compare their listed roles, grades and roll or customer-specific cut options, then request a quote.',
@@ -68,6 +74,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   };
   const faqs = resource.faqs ?? [{ question: resource.question, answer: resource.answer }];
   const faqSchema = faqPageSchema(faqs);
+  const articleSchema = slug === batteryGuideSlug ? {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${siteUrl}/resources/${slug}#article`,
+    headline: resource.h1 ?? resource.title,
+    description: resourceSeo[slug].description,
+    url: `${siteUrl}/resources/${slug}`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/resources/${slug}#webpage` },
+    image: `${siteUrl}/images/products/battery-air-filter.webp`,
+    author: { '@type': 'Organization', name: 'PARK Nonwoven Filtration', url: siteUrl },
+    publisher: { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'PARK Nonwoven Filtration', url: siteUrl },
+  } : null;
 
   return <>
     <Header />
@@ -77,7 +95,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </nav>
       <div className="resource-article-header">
         <div className="eyebrow">{resource.kicker} / {resource.readTime}</div>
-        <h1>{resource.title}</h1>
+        <h1>{resource.h1 ?? resource.title}</h1>
         <p className="lead">{resource.intro}</p>
       </div>
       <div className="resource-article-layout">
@@ -109,12 +127,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </table>
             </div>}
             {section.checks && <ul className="resource-checklist">{section.checks.map((check) => <li key={check}><Check size={16} />{check}</li>)}</ul>}
+            {section.numberedChecks && <ol className="resource-checklist">{section.numberedChecks.map((check, itemIndex) => <li key={check}>{itemIndex + 1}. {check}</li>)}</ol>}
             {section.productLink && <Link className="underlined-link" href={section.productLink.href}>{section.productLink.label} <ArrowUpRight size={16} /></Link>}
           </section>)}
           <section className="resource-question">
-            <h2>Frequently asked questions</h2>
+            <h2>{resource.faqHeading ?? 'Frequently asked questions'}</h2>
             {faqs.map((faq, index) => <details key={faq.question} open={index === 0}>
-              <summary>{faq.question}</summary><p>{faq.answer}</p>
+              <summary>{resource.faqQuestionHeadings ? <h3 style={{ font: 'inherit', margin: 0 }}>{faq.question}</h3> : faq.question}</summary><p>{faq.answer}</p>
             </details>)}
           </section>
           <div className="resource-source-note">Guidance based on the PARK product catalogue. Confirm selected media, fit, grade and operating conditions with the team before ordering.</div>
@@ -147,6 +166,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </main>
     <StructuredData data={breadcrumb([{ name: 'Home', path: '/' }, { name: 'Resources', path: '/resources' }, { name: resource.title, path: `/resources/${slug}` }])} />
     <StructuredData data={webPageSchema(resource.title, resource.description, `/resources/${slug}`)} />
+    <StructuredData data={articleSchema} />
     <StructuredData data={faqSchema} />
     <Footer />
   </>;
