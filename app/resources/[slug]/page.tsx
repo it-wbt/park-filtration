@@ -19,7 +19,7 @@ export function generateStaticParams() {
 const resourceSeo: Record<string, { title: string; description: string }> = {
   [batteryGuideSlug]: {
     title: 'Hybrid & EV Battery Cooling Air Filters: OEM Selection Guide',
-    description: 'OEM engineering guide to hybrid & EV battery cooling air filters. Compare ISO 16890 nonwoven media grades, PET frame fitment, pressure drop & custom supply.',
+    description: 'Battery cooling air filter selection guide for hybrid & EV OEMs. Compare ISO 16890 nonwoven media grades, PET frame fitment, pressure drop and custom supply.',
   },
   'paint-booth-filter-guide': {
     title: 'Paint Booth Filter Media: Ceiling Filters & Mats | PARK',

@@ -16,7 +16,7 @@ export const buyerResources:BuyerResource[]=[
   h1:'Hybrid & EV Battery Cooling Air Filters: Media Grades, Fit & Selection for Automotive OEMs',
   description:'Compare catalogue-listed synthetic media grades, PET fabric frame options and fitment checks for hybrid and EV battery cooling air filters.',
   kicker:'AUTOMOTIVE OEM FILTRATION',readTime:'7 min read',
-  intro:'Hybrid and EV battery cooling air filters help keep dust, lint and airborne debris out of air-cooled battery systems and their blowers. For an automotive OEM, selection starts with the required particle capture class and the allowable pressure drop at the specified airflow. Envelope geometry, installation fit and the PET fabric frame option also need validation for the complete cooling-air path.',
+  intro:'A battery cooling air filter helps keep dust, lint and airborne debris out of air-cooled hybrid and EV battery systems and their blowers. For an automotive OEM, selection starts with the required particle capture class and the allowable pressure drop at the specified airflow. Envelope geometry, installation fit and the PET fabric frame option also need validation for the complete cooling-air path.',
   takeaways:[
    'PARK lists synthetic battery cooling-air filters in ISO Coarse 75%, ePM10 and ePM2.5 classes, among other catalogue options.',
    'A filtration class alone does not establish pressure drop, service life or suitability for a vehicle platform.',
@@ -62,7 +62,7 @@ export const buyerResources:BuyerResource[]=[
     paragraphLinks:[{before:'Review PARK’s ',label:'Hybrid & EV Battery Air Filters',href:'/products/battery-air-filter',after:' for the catalogue-listed material, grades, sizes and frame option.'}],
    },
    {
-    title:'OEM Selection & Validation Checklist',
+    title:'Battery Cooling Air Filter: OEM Selection & Validation Checklist',
     paragraphs:['Share the system requirements before choosing a grade or requesting a prototype. The six items below give engineering and procurement teams a common review list.'],
     numberedChecks:[
      'Operating airflow range: specify nominal and peak flow, including the blower operating points.',
