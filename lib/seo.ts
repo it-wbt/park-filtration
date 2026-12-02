@@ -61,7 +61,7 @@ export function faqPageSchema(faqs: {question:string;answer:string}[]) {
  return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':faqs.map(faq=>({'@type':'Question',name:faq.question,acceptedAnswer:{'@type':'Answer',text:faq.answer}}))};
 }
 
-export function productSchema(product: Product, canonicalPath = '/products/'+product.slug) {
+export function productSchema(product: Product, canonicalPath = '/products/'+product.slug, options: { includeMaterial?: boolean; description?: string } = {}) {
  const url = absoluteUrl(canonicalPath);
  return {
   '@context':'https://schema.org',
@@ -69,10 +69,10 @@ export function productSchema(product: Product, canonicalPath = '/products/'+pro
   '@id':url+'#product',
   name:product.name,
   url,
-  description:product.description,
+  description:options.description ?? product.description,
   image:absoluteUrl('/images/'+product.image+'.webp'),
   category:product.categories,
-  material:product.material,
+  ...(options.includeMaterial === false ? {} : { material:product.material }),
   brand:{'@type':'Brand',name:'Park Nonwoven Pvt. Ltd.'},
   manufacturer:{'@id':siteUrl+'/#organization'},
   ...(product.specifications?.length ? {additionalProperty:product.specifications.map(specification=>({'@type':'PropertyValue',name:specification.label,value:specification.value}))} : {}),

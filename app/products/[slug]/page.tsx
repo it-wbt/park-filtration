@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight, Check } from 'lucide-react';
 import Header from '../../../components/Header';
@@ -28,7 +28,7 @@ const productSeo:Record<string,{title:string;description:string}>={
  'car-purifier-filter':{title:'Car Air Purifier Filters for Console Units | PARK',description:'Explore particulate and activated carbon filters for in-car console air purifiers. Confirm the purifier format, PET fabric frame option and dimensions before specification.'},
  'filter-mats':{title:'Paint Booth Filter Media & Nonwoven Air Filter Mats | PARK',description:'PARK PET/PES nonwoven air filter mats support paint booths, railway ventilation and control cabinets. Ask about listed roll or customer-specific cut options.'},
  'ceiling-filter':{title:'Paint Booth Filter Media in India | Ceiling Filters | PARK',description:'PARK synthetic PET/PES ceiling filter media is listed for paint booths, spray booths and paint-drying systems. Compare roll goods or custom cuts and confirm grade and fit.'},
- 'bag-filter':{title:'Industrial Bag Filter Manufacturer in India | PARK',description:'Industrial dust collector filter bags for cement, mining, metals, power and chemical processes. Compare PET, PPS, PTFE, glass fibre, aramid, polypropylene, acrylic and P84 media.'},
+ 'bag-filter':{title:'Industrial Bag Filter Manufacturer in India | PARK',description:'Industrial dust collector filter bags for cement, mining, metals, power and chemical processes. Send collector dimensions and operating conditions for an RFQ.'},
  'cartridge-filter':{title:'Dust Collector Filter Media & Cartridge Filters | PARK',description:'PARK cartridge filters serve industrial dust collection and high-dust-load applications. Discuss the filter media, dimensions, seal, cleaning arrangement and collector fit.'},
  'liquid-filter':{title:'Liquid Bag Filter Manufacturer in India | PARK',description:'PARK polypropylene liquid bag filters support suspended-particle removal in process water, coolants, wastewater, food and pharmaceutical applications. Check micron rating and housing fit.'},
  'swimming-pool-filter':{title:'Swimming Pool Filter Options | PARK Filtration',description:'Discuss swimming pool filter options and confirm media, system fit and product specifications for your pool filtration setup with PARK.'},
@@ -45,6 +45,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;
+ if(slug==='bag-filter')permanentRedirect('/products/industrial-bag-filters');
  const landing=productLandings[slug];
  const productSlug=landing ? baseProductSlugByLandingSlug[slug] : slug;
  const p=products.find(p=>p.slug===productSlug);if(!p)notFound();
@@ -71,21 +72,22 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  const pageDescription=landing?.description??p.description;
  const pageIntro=landing?.intro??presentation.context;
  if (slug === 'industrial-bag-filters') {
+  const bagSchema = productSchema(p, '/products/' + slug, { includeMaterial: false, description: pageDescription });
   return <><Header/><main id="main-content" className="section detail-page industrial-bag-page">
    <nav aria-label="Breadcrumb" className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span>{p.name}</span></nav>
    <div className="product-top-layout">
     <section className="product-first-view" aria-label={`${p.name} product viewer`}><Product3D slug={p.slug} name={p.name} image={p.image}/></section>
     <section className="product-introduction" aria-labelledby="product-title"><div className="product-introduction-copy">
      <span className="eyebrow">INDUSTRIAL DUST COLLECTION</span><h1 id="product-title">Industrial Dust Collector Bag Filter Manufacturer in India</h1>
-     <p className="product-introduction-context">PARK industrial bag filters serve cement, power, steel and chemical dust collectors. Choose from catalogue-listed media and standard or special sizes, then confirm the bag assembly against your collector and process conditions.</p>
+     <p className="product-introduction-context">PARK industrial bag filters serve cement, power, steel and chemical dust collectors. Share your collector drawing and process conditions to confirm dimensions, attachment and fit.</p>
      <Link href="/contact" className="button small">Submit Baghouse Specification / RFQ <ArrowUpRight size={16}/></Link>
     </div></section>
    </div>
-   <section className="industrial-bag-essentials" aria-labelledby="bag-essentials-title"><span className="eyebrow">PRODUCT OVERVIEW</span><h2 id="bag-essentials-title">Options to specify</h2>
-    <dl><div><dt>Media</dt><dd>PET, PPS, PTFE, glass fibre, aramid, PP, HPA and P84.</dd></div><div><dt>Size and mounting</dt><dd>Standard or special sizes; metal or plastic ring/frame options. Confirm the collector fit.</dd></div><div><dt>Operating conditions</dt><dd>Send dust, normal and peak temperature, moisture and cleaning details. Request limits for the selected bag.</dd></div></dl>
+   <section className="industrial-bag-essentials" aria-labelledby="bag-essentials-title"><span className="eyebrow">PRODUCT OVERVIEW</span><h2 id="bag-essentials-title">Details to confirm</h2>
+    <dl><div><dt>Collector fit</dt><dd>Send the model, existing bag reference, dimensions, attachment and support drawing.</dd></div><div><dt>Process conditions</dt><dd>Include dust, normal and peak temperature, moisture and any gas exposure.</dd></div><div><dt>Cleaning and airflow</dt><dd>Describe the cleaning sequence, airflow, operating cycle and quantity required.</dd></div></dl>
    </section>
    <nav className="industrial-bag-guides" aria-label="Related PARK guides"><span>Related guides</span><Link href="/resources/cement-boiler-dust-collector-filter-bag-selection">Cement &amp; boiler bag selection <ArrowUpRight size={15}/></Link><Link href="/resources/bag-vs-cartridge-dust-collection">Bag vs cartridge collectors <ArrowUpRight size={15}/></Link></nav>
-  </main><StructuredData data={breadcrumb([{name:'Home',path:'/'},{name:'Products',path:'/products'},{name:p.name,path:'/products/'+slug}])}/><StructuredData data={webPageSchema(pageTitle,pageDescription,'/products/'+slug)}/><StructuredData data={productSchema(p,'/products/'+slug)}/><Footer/></>;
+  </main><StructuredData data={breadcrumb([{name:'Home',path:'/'},{name:'Products',path:'/products'},{name:p.name,path:'/products/'+slug}])}/><StructuredData data={webPageSchema(pageTitle,pageDescription,'/products/'+slug)}/><StructuredData data={bagSchema}/><Footer/></>;
  }
  return <><Header/><main id="main-content" className="section detail-page"><nav aria-label="Breadcrumb" className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span>{p.name}</span></nav>
  <div className={slug==='pocket-filters'?'product-top-layout pocket-top-layout':'product-top-layout'}><section className="product-first-view" aria-label={p.name+" product viewer"}><Product3D slug={p.slug} name={p.name} image={p.image}/></section>

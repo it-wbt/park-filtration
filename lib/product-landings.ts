@@ -130,9 +130,9 @@ export const productLandings: Record<string, ProductLandingContent> = {
   'industrial-bag-filters': {
     slug: 'industrial-bag-filters', baseSlug: 'bag-filter',
     title: 'Industrial Bag Filter Manufacturer in India | Park Nonwoven',
-    description: 'Industrial dust collector bag filters for cement, steel, power and chemical plants. PET, PPS, PTFE, aramid and PP options. Send your baghouse RFQ.',
-    h1: 'Industrial Dust Collector Bag Filter Manufacturers & OEM Suppliers in India',
-    intro: 'PARK supplies industrial bag filters for process dust collection in cement, steel, power, pharmaceutical and chemical plants. Procurement teams can send the collector model, current bag reference, drawing, dust characteristics, operating conditions and quantity for a technical review. PARK lists multiple media, standard and special sizes, and metal or plastic ring or frame options; the selected construction needs collector-specific confirmation.',
+    description: 'Industrial dust collector bag filters for cement, steel, power and chemical plants. Send your collector details and process conditions for an RFQ.',
+    h1: 'Industrial Dust Collector Bag Filter Manufacturer in India',
+    intro: 'PARK supplies industrial bag filters for process dust collection in cement, steel, power, pharmaceutical and chemical plants. Procurement teams can send the collector model, current bag reference, drawing, dust characteristics, operating conditions and quantity for a technical review. Confirm dimensions, attachment and collector fit before approving a replacement.',
     sections: [
       { title: 'Industrial filter bags for dust collection', paragraphs: [
         'Industrial bag filters separate particulate matter from process air in a bag filter dust collector. The bag, attachment, support and cleaning arrangement must match the collector. PARK lists this family for cement plants, steel and foundries, power generation, chemical and pharmaceutical processing, mining, food, woodworking, material handling and paint or coating applications.',
