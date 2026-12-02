@@ -55,8 +55,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  const buyingGuide=resourceForProduct(productSlug);
  const related=products.filter(item=>item.slug!==productSlug && item.categories.some(c=>p.categories.includes(c))).slice(0,3);
  const faqItems=slug==='industrial-bag-filters' ? [
-  {question:'What are industrial bag filters used for?',answer:'They capture airborne dust from process air in industrial dust-collection systems. PARK lists them for cement, steel and metal, power, mining, pharmaceutical and chemical applications.'},
-  {question:'Can I request a special bag size?',answer:'Standard and special sizes are listed. Send the existing bag reference, dimensions and collector drawing so the required format can be checked.'},
+  {question:'Which bag sizes does PARK list?',answer:'Standard and special sizes are listed. Send the existing bag reference, dimensions and collector drawing so the required format can be checked.'},
   {question:'What should I include in a bag-filter enquiry?',answer:'Include the collector model, bag dimensions, attachment and support details, process conditions, cleaning arrangement and required quantity.'},
  ] : slug==='battery-air-filter' ? [
   {question:'Which EV or hybrid battery systems need a cooling-air filter?',answer:'The catalogue describes filters for hybrid and electric vehicle battery cooling-air paths. Confirm that the vehicle uses a filtered air-cooling system and check the filter location and fit against the OEM design.'},
@@ -73,23 +72,13 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   : p.specifications??[]
  ).filter(specification=>! /\[(?:INSERT|CONFIRM)\b/i.test(specification.value))
   .filter(specification=>slug!=='industrial-bag-filters'||! /media|material|ring|frame/i.test(specification.label));
+ const technicalRows=specifications.length?specifications:[{label:'Product-specific details',value:'Share your system model, dimensions, application and operating conditions for technical confirmation.'}];
  const applications=landing?.applications??p.applications;
  const guideLinks=[...(landing?.resources??[]),...(buyingGuide?[{label:buyingGuide.title,href:'/resources/'+buyingGuide.slug}]:[])]
   .filter((resource,index,resources)=>resources.findIndex(item=>item.href===resource.href)===index);
  const pageTitle=slug==='industrial-bag-filters'?p.name:slug==='battery-air-filter'?'EV & Hybrid Battery Cooling Air Filters & Pack Ventilation Media':slug==='cartridge-filter'?'Industrial Dust Collector Cartridge Filters Manufacturer in India':landing?.h1??p.name;
  const pageDescription=landing?.description??p.description;
  const pageIntro=landing?.intro??presentation.context;
- const directAnswer=slug==='panel-filters'
-  ? {question:'How do AHU pre-filters and pleated panel filters work?',answer:'AHU pre-filters and pleated panel filters capture airborne particles ahead of HVAC coils and downstream pocket or HEPA stages. PARK lists synthetic nonwoven media, EN 779 G4 through F9 and ISO 16890 options, with metal or plastic frames. Confirm grade, size, airflow and installation fit.'}
-  : slug==='industrial-bag-filters'
-   ? {question:'What are industrial bag filters used for?',answer:'Industrial bag filters capture airborne dust from process air in industrial dust-collection systems. PARK lists them for cement, steel and metal, power, mining, pharmaceutical and chemical applications.'}
-   : slug==='liquid-bag-filters'
-    ? {question:'What are industrial liquid bag filters?',answer:'Industrial liquid bag filters use polypropylene media to capture suspended solids as liquid flows through a housing. PARK lists 1.5, 2.5, 7.5, 10 and 34 µm options, customer-specific sizes, and polypropylene or stainless-steel sealing rings. Specify fluid, housing fit, required flow and temperature before quotation.'}
-    : slug==='pocket-filters'
-     ? {question:'What are industrial pocket air filters used for?',answer:'Industrial pocket air filters capture dust and airborne particles in HVAC air handling units, paint booths, hospitals and laboratories. PARK lists synthetic media, EN 779 classes G4 through F9, and ISO 16890 options from ISO Coarse 75% to ePM1 80%. Confirm grade, frame, dimensions and airflow for each installation.'}
-     : slug==='battery-air-filter'
-      ? {question:'Why filter EV battery cooling air?',answer:'An air-cooled hybrid or EV battery system uses a filter to limit dust and debris entering the cooling-air path. PARK lists synthetic media, PET fabric frame options and ISO 16890 grades for this application. Engineers should confirm particle class, airflow resistance, envelope dimensions and fit against the vehicle’s thermal-management design.'}
-      : {question:explanation.question,answer:explanation.answer};
  const ctaLabel=slug==='industrial-bag-filters'?'Submit Baghouse Specification / RFQ':slug==='pocket-filters'?'Request cross-reference quote / sample':'Discuss your requirement';
  const productJsonLd=slug==='industrial-bag-filters'
   ? productSchema(p,'/products/'+slug,{includeMaterial:false,description:pageDescription})
@@ -99,7 +88,6 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  <section className="product-introduction" aria-labelledby="product-title"><div className="product-introduction-copy">
   <span className="eyebrow">{p.categories[0].toUpperCase()} FILTRATION</span>
   <h1 id="product-title">{pageTitle}</h1>
-  <div className="pocket-direct-answer"><h2>{directAnswer.question}</h2><p>{directAnswer.answer}</p></div>
   <p className="product-introduction-context">{pageIntro}</p>
   <Link href="#product-enquiry" className="button small">{ctaLabel} <ArrowUpRight size={16}/></Link>
  </div></section>
@@ -122,7 +110,11 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
 
 
 
- <section className="specifications" id="technical-options"><div className="eyebrow">PRODUCT SPECIFICATIONS</div><h2>Technical options</h2>{specifications.length ? <dl>{specifications.map(s=><div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl> : <p>Request confirmation of the selected filter material, dimensions, grade and operating conditions. Send your equipment model and application details for technical confirmation.</p>}<p className="spec-note">Ranges are listed in the supplied PARK product catalogue and describe available options, rather than a single filter specification. Confirm the selected grade, dimensions, test report and operating conditions before ordering. EN 779 references are retained as catalogue terminology.</p></section>
+ <section className="specifications" id="technical-options">
+  <div className="eyebrow">PRODUCT SPECIFICATIONS</div><h2>Technical options</h2>
+  <div className="product-landing-table-scroll"><table><caption>{p.name} catalogue options to confirm</caption><tbody>{technicalRows.map(specification=><tr key={specification.label}><th scope="row">{specification.label}</th><td>{specification.value}</td></tr>)}</tbody></table></div>
+  <p className="spec-note">Ranges are listed in the supplied PARK product catalogue and describe available options, rather than a single filter specification. Confirm the selected grade, dimensions, test report and operating conditions before ordering. EN 779 references are retained as catalogue terminology.</p>
+ </section>
  <section className="application-box" id="product-applications"><div className="eyebrow">DESIGNED FOR YOUR APPLICATION</div><h2>Where it works</h2><div className="application-tags">{applications.map(a=><span key={a}>{a}</span>)}</div><p>Final media grade, dimensions and performance specifications are selected for the application. For liquids, confirm chemical compatibility, temperature, flow rate and the required particle rating. For air systems, confirm airflow, pressure drop and installation fit.</p></section>
  <section className="product-selection"><div><div className="eyebrow">BEFORE YOU SELECT</div><h2>Specify with confidence.</h2><Link href="/resources/filter-selection" className="underlined-link">Read the filter selection guide <ArrowUpRight size={16}/></Link>{landing?.ctaHeading&&<><h3>{landing.ctaHeading}</h3><p>{landing.ctaText}</p></>}</div><ol>{selectionSteps.map(item=><li key={item}>{item}</li>)}</ol></section>{guideLinks.map(guide=><Link className="product-reading-link" key={guide.href} href={guide.href}>{guide.label}<ArrowUpRight size={16}/></Link>)}
  <section className="product-faq"><h2>Before you enquire</h2>{faqItems.map(item=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
