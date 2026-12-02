@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import NextImage from 'next/image';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Header from './Header';
@@ -7,6 +8,8 @@ import Footer from './Footer';
 import StructuredData from './StructuredData';
 import { breadcrumb, faqPageSchema, siteUrl, webPageSchema } from '../lib/seo';
 import type { MarkdownResource } from '../lib/markdown-resources';
+import { products } from '../lib/products';
+import { productHref } from '../lib/product-routes';
 import '../app/markdown-resource.css';
 
 function splitArticle(content: string) {
@@ -21,6 +24,7 @@ function splitArticle(content: string) {
 export default function MarkdownResourceArticle({ post }: { post: MarkdownResource }) {
   const path = `/resources/${post.slug}`;
   const { heading, summary, body, sections } = splitArticle(post.content);
+  const relatedProducts = ['bag-filter', 'cartridge-filter'].map((slug) => products.find((product) => product.slug === slug)).filter((product): product is (typeof products)[number] => Boolean(product));
   let headingIndex = 0;
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -44,7 +48,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
         <div className="resource-takeaways markdown-resource-summary">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
             blockquote({ children }) { return <>{children}</>; },
-            li({ children }) { return <li><Check size={17} aria-hidden="true" /><span>{children}</span></li>; },
+            a({ href, children }) { return href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href}>{children}</a>; },
           }}>{summary}</ReactMarkdown>
         </div>
       </div>
@@ -71,6 +75,14 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
           </div>
         </aside>
       </div>
+      <section className="resource-related markdown-resource-related" aria-labelledby="related-products-title">
+        <div className="section-heading"><div><span className="eyebrow">PARK PRODUCT RANGE</span><h2 id="related-products-title">Explore the related products</h2></div><Link href="/products" className="underlined-link">Compare the range <ArrowRight size={16} /></Link></div>
+        <div className="product-grid">{relatedProducts.map((product) => <Link key={product.slug} href={productHref(product.slug)} className="product-card">
+          <div className="product-image"><NextImage sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 640px" src={`/images/${product.image}.webp`} alt={product.name} width={480} height={360} loading="eager" /></div>
+          <div className="product-info"><h3>{product.name}</h3><p>{product.description}</p><span className="markdown-product-link">View product details <ArrowUpRight size={16} /></span></div>
+        </Link>)}</div>
+        <p className="markdown-resource-related-note">Bag filters and cartridge filters fit different collector designs. Check the existing element and mounting before selecting a replacement.</p>
+      </section>
       <section className="section resource-hub-cta resource-article-cta markdown-resource-cta">
         <h2>Ready to review your baghouse specification?</h2>
         <p>Send the collector drawing, process conditions and quantity for a product-specific discussion.</p>

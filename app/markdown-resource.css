@@ -1,9 +1,10 @@
 .markdown-resource-header{max-width:940px}
 .markdown-resource-summary{margin-top:26px}
-.markdown-resource-summary>p{margin:0 0 12px;color:#1e726b;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
-.markdown-resource-summary ul{margin:0;padding:0;list-style:none}
-.markdown-resource-summary li{display:flex;align-items:flex-start;gap:10px;margin:10px 0;color:#345b61;font-size:13px;line-height:1.7}
-.markdown-resource-summary li svg{flex-shrink:0;margin-top:3px;color:#4b8e66}
+.markdown-resource-summary>p{margin:0 0 12px;color:#345b61;font-size:14px;line-height:1.75}
+.markdown-resource-summary>p:first-child{color:#1e726b;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.markdown-resource-summary>p:last-child{margin-bottom:0}
+.markdown-resource-summary a{display:inline-flex;align-items:center;color:#00747c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.markdown-resource-summary a:hover{color:#123c47}
 .markdown-resource-article{min-width:0;color:var(--ink)}
 .markdown-resource-article>p:first-child{font-size:15px;line-height:1.95;margin:0 0 28px}
 .markdown-resource-article p,.markdown-resource-article li{font-size:15px;line-height:1.95}
@@ -19,5 +20,13 @@
 .markdown-resource-article .resource-table th,.markdown-resource-article .resource-table td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid #dce8e7}
 .markdown-resource-article .resource-table thead th{background:#eaf3f0;color:#123c47;font-size:12px}
 .markdown-resource-article .resource-table tbody tr:first-child td{border-top:0}
-.markdown-resource-cta{margin-top:64px}
+.markdown-resource-related{margin-top:64px}
+.markdown-resource-related .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.markdown-resource-related .product-card{display:block}
+.markdown-resource-related .product-image{height:220px}
+.markdown-resource-related .product-info{padding-bottom:18px}
+.markdown-product-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:#00747c;font-size:12px;font-weight:700}
+.markdown-resource-related-note{margin:20px 0 0;color:#52696f;font-size:13px;line-height:1.7}
+.markdown-resource-cta{margin-top:42px}
 @media(max-width:760px){.markdown-resource-article p,.markdown-resource-article li{font-size:14px}.markdown-resource-article h2{font-size:25px}.markdown-resource-article .resource-section-index{margin-top:36px}}
+@media(max-width:640px){.markdown-resource-related .product-grid{grid-template-columns:1fr}.markdown-resource-related .product-image{height:210px}}
