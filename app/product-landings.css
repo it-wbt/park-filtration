@@ -29,6 +29,8 @@
 .pocket-direct-answer{margin:0 0 18px;padding:16px 20px;background:#f2f7f8;border-left:3px solid var(--blue)}
 .pocket-direct-answer h2{font-size:17px;line-height:1.4;letter-spacing:0;margin:0 0 8px}
 .pocket-direct-answer p{font-size:13px;line-height:1.65;margin:0}
+.product-contact-actions{display:flex;align-items:center;gap:28px;margin:40px 0 12px;padding-top:24px;border-top:1px solid #dce5ea}
+.product-contact-actions .text-link{color:var(--blue);font-size:14px}
 .pocket-top-layout .product-introduction .button{margin-bottom:18px}
 .pocket-reference-section{margin:40px 0;padding:30px;background:#f8fafb}
 .pocket-reference-section h2{margin-bottom:12px}
@@ -38,7 +40,7 @@
 .pocket-reference-section table{min-width:900px}
 .pocket-reference-section table th{width:auto}
 .pocket-reference-section table small{display:block;font-size:11px;font-weight:400;margin-top:5px}
-@media(max-width:760px){.pocket-top-layout .product-introduction{order:-1}.pocket-reference-section{padding:20px 16px}}
+@media(max-width:760px){.pocket-top-layout .product-introduction{order:-1}.pocket-reference-section{padding:20px 16px}.product-contact-actions{align-items:flex-start;flex-wrap:wrap;gap:20px;margin-top:32px;padding-top:20px}}
 .product-landing-applications ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; padding: 0; list-style: none; }
 .product-landing-applications li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
 .product-landing-applications li svg { flex: 0 0 auto; color: #19816f; margin-top: 2px; }
