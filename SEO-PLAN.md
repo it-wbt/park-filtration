@@ -16,7 +16,7 @@ These topics are inferred from actual PARK catalogue products and customer quest
 | --- | --- | --- |
 | `/` | Industrial air and liquid filtration | Introduce range and lead to product discovery |
 | `/products` | Filter range and comparison | Shortlist product families |
-| `/products/panel-filter` | Pleated panel air filters | HVAC format, fit and listed options |
+| `/products/panel-filters` | Pleated panel air filters | HVAC format, fit and listed options |
 | `/products/pocket-filter` | Pocket filters for air handling | Extended-surface format and dimensions |
 | `/products/hepa-filter` | Fine air filtration and HEPA options | Exact grade, seal and supporting evidence |
 | `/products/cabin-air-filter` | Vehicle cabin air filtration | Particle, carbon and finer-filtration variants |

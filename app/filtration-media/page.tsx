@@ -79,7 +79,7 @@ export default function MediaPage() {
         <span className="eyebrow">BUYER QUESTIONS</span><h2 id="media-faq-title">Nonwoven filter-media FAQs</h2>
         {faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
       </section>
-      <section className="section media-related-links"><h2>Explore related product pages</h2><div><Link href="/products/pocket-filters">Pocket filters</Link><Link href="/products/hepa-filters">HEPA filters</Link><Link href="/products/cabin-air-filters">Cabin air filters</Link><Link href="/products/dust-collector-bag-filters">Dust collector bag filters</Link><Link href="/products/liquid-bag-filters">Liquid bag filters</Link></div></section>
+      <section className="section media-related-links"><h2>Explore related product pages</h2><div><Link href="/products/pocket-filters">Pocket filters</Link><Link href="/products/hepa-filters">HEPA filters</Link><Link href="/products/cabin-air-filters">Cabin air filters</Link><Link href="/products/industrial-bag-filters">Dust collector bag filters</Link><Link href="/products/liquid-bag-filters">Liquid bag filters</Link></div></section>
     </main>
     <StructuredData data={filtrationMediaCollectionSchema()} />
     <StructuredData data={faqPageSchema(faqs)} />

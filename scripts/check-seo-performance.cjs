@@ -35,7 +35,7 @@ const fs=require('node:fs');
   await context.close();
  }
  const page=await browser.newPage();
- for(const path of ['/products','/products/panel-filter','/industries/living','/filtration-media','/resources']){
+ for(const path of ['/products','/products/panel-filters','/industries/living','/filtration-media','/resources']){
   await page.goto(base+path);
   const seo=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name="description"]')?.content,h1:document.querySelectorAll('h1').length,images:[...document.images].filter(i=>!i.hasAttribute('alt')).length}));
   assert.equal(seo.h1,1);assert.ok(seo.description);assert.equal(seo.images,0);

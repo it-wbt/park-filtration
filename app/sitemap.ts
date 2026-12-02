@@ -3,6 +3,7 @@ import { buyerResources } from '../lib/buyer-resources';
 import { industries, products, toSlug } from '../lib/products';
 import { siteUrl } from '../lib/seo';
 import { allCanonicalProductSlugs } from '../lib/product-routes';
+import { markdownResourceSlugs } from '../lib/markdown-resources';
 
 const fixedPaths = [
   '/',
@@ -17,7 +18,7 @@ const fixedPaths = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const productPaths = allCanonicalProductSlugs(products.map((product) => product.slug)).map((slug) => `/products/${slug}`);
-  const resourcePaths = buyerResources.map((resource) => `/resources/${resource.slug}`);
+  const resourcePaths = [...buyerResources.map((resource) => `/resources/${resource.slug}`), ...markdownResourceSlugs().map((slug) => `/resources/${slug}`)];
   const industryPaths = industries.map((industry) => `/industries/${toSlug(industry.name)}`);
 
   return [...new Set([...fixedPaths, ...productPaths, ...resourcePaths, ...industryPaths])]

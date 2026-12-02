@@ -12,7 +12,7 @@
 
 ## Product families
 
-- [Panel filters](/products/panel-filter)
+- [Panel filters](/products/panel-filters)
 - [Pocket filters](/products/pocket-filters)
 - [HEPA filters](/products/hepa-filters)
 - [Cabin air filters](/products/cabin-air-filters)
@@ -21,7 +21,7 @@
 - [Car air purifier filters](/products/car-purifier-filter)
 - [Filter mats](/products/filter-mats)
 - [Ceiling filters](/products/ceiling-filter)
-- [Industrial bag filters](/products/dust-collector-bag-filters)
+- [Industrial bag filters](/products/industrial-bag-filters)
 - [Cartridge filters](/products/cartridge-filter)
 - [Liquid bag filters](/products/liquid-bag-filters)
 - [Swimming pool filters](/products/swimming-pool-filter)

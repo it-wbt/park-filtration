@@ -1,6 +1,7 @@
 const productLandingByBaseSlug: Record<string, string> = {
+  'panel-filter': 'panel-filters',
   'pocket-filter': 'pocket-filters',
-  'bag-filter': 'dust-collector-bag-filters',
+  'bag-filter': 'industrial-bag-filters',
   'hepa-filter': 'hepa-filters',
   'cabin-air-filter': 'cabin-air-filters',
   'liquid-filter': 'liquid-bag-filters',

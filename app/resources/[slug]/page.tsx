@@ -9,11 +9,13 @@ import { buyerResources } from '../../../lib/buyer-resources';
 import { products } from '../../../lib/products';
 import { productHref } from '../../../lib/product-routes';
 import { pageMetadata, breadcrumb, faqPageSchema, webPageSchema, siteUrl } from '../../../lib/seo';
+import { getMarkdownResource, markdownResourceSlugs } from '../../../lib/markdown-resources';
+import MarkdownResourceArticle from '../../../components/MarkdownResourceArticle';
 
 const batteryGuideSlug = 'hybrid-ev-battery-cooling-air-filter-selection-guide';
 
 export function generateStaticParams() {
-  return buyerResources.map((resource) => ({ slug: resource.slug }));
+  return [...buyerResources.map((resource) => ({ slug: resource.slug })), ...markdownResourceSlugs().map((slug) => ({ slug }))];
 }
 
 const resourceSeo: Record<string, { title: string; description: string }> = {
@@ -45,6 +47,8 @@ const resourceSeo: Record<string, { title: string; description: string }> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const markdownPost = getMarkdownResource(slug);
+  if (markdownPost) return pageMetadata(markdownPost.title, markdownPost.metaDescription, `/resources/${slug}`);
   const resource = buyerResources.find((item) => item.slug === slug);
   const seo = resourceSeo[slug];
 
@@ -61,6 +65,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const markdownPost = getMarkdownResource(slug);
+  if (markdownPost) return <MarkdownResourceArticle post={markdownPost} />;
   const resource = buyerResources.find((item) => item.slug === slug);
   if (!resource) notFound();
 

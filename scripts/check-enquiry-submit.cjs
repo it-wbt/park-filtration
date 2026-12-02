@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
    assert.equal(data.email,'buyer@example.com');assert.equal(data.name,'Buyer');
    await route.fulfill({status:succeed?200:500,contentType:'application/json',body:JSON.stringify({success:succeed?'true':'false'})});
   });
-  for(const path of ['/','/products/panel-filter']){
+  for(const path of ['/','/products/panel-filters']){
    await page.goto('http://localhost:3100'+path);
    await page.waitForTimeout(1500);
    if(await page.getByRole('button',{name:'Close events'}).isVisible())await page.getByRole('button',{name:'Close events'}).click();

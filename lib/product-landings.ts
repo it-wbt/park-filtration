@@ -21,6 +21,43 @@ export type ProductLandingContent = {
 };
 
 export const productLandings: Record<string, ProductLandingContent> = {
+  'panel-filters': {
+    slug:'panel-filters',baseSlug:'panel-filter',
+    title:'AHU Pre-Filters & Pleated Panel Filters | Park Nonwoven',
+    description:'Pleated synthetic nonwoven panel filters for commercial AHUs and HVAC. PARK lists G4–F9 and ISO 16890 options, metal or plastic frames and special sizes.',
+    h1:'Industrial AHU Pre-Filters & Pleated HVAC Panel Filters',
+    intro:'PARK supplies pleated synthetic nonwoven panel filters for HVAC, AHU and commercial ventilation systems. Contractors and facility teams can select from catalogue-listed grades and metal or plastic frame options. Send the AHU schedule, dimensions, airflow and required filter stage for a product-specific technical review.',
+    sections:[
+      {title:'Panel filters for commercial AHUs',paragraphs:[
+        'A panel filter places pleated synthetic nonwoven media in a frame. PARK lists HVAC, cleanroom, office, school and hospital ventilation among its applications. Specify the intended stage, collector or housing opening, airflow and downstream filter arrangement before choosing a grade.',
+        'For multi-stage air handling, compare the panel specification with the installed pocket or HEPA stage. A catalogue class alone does not establish coil protection, downstream service life or overall system performance; request the selected filter data and review the full AHU schedule.',
+      ]},
+      {title:'Catalogue grades and construction',paragraphs:[
+        'PARK lists EN 779 references G4, M5, M6, F7, F8 and F9, plus ISO 16890 options ISO Coarse 75%, ePM10 55% and 70%, ePM2.5 65%, and ePM1 70% and 80%. Confirm which grade is available for the selected panel construction and size.',
+        'Metal and plastic frames, standard and special sizes, and a 70°C temperature-resistance figure are listed. The catalogue does not define GI, aluminium, cardboard, washable media, progressive-density construction or standard thicknesses for this family.',
+      ]},
+      {title:'Prepare an AHU panel-filter RFQ',paragraphs:[
+        'Send the AHU model and filter schedule, current part reference, outside dimensions, depth, mounting direction, required grade, design airflow, allowable pressure drop, operating temperature and quantity. Include a drawing or photographs of the frame and seal.',
+        'Ask for the technical datasheet and fit confirmation for the quoted assembly. If the project specifies G2, G3, MERV 4–8 or a washable filter, include that requirement explicitly so availability and test evidence can be checked.',
+      ]},
+    ],
+    specifications:[
+      ['Media','Pleated synthetic nonwoven media'],
+      ['EN 779 references','G4, M5, M6, F7, F8, F9; confirm selected grade'],
+      ['ISO 16890 options','ISO Coarse 75%; ePM10 55% / 70%; ePM2.5 65%; ePM1 70% / 80%'],
+      ['Frame options','Metal or plastic; exact material to confirm'],
+      ['Sizes','Standard and special sizes on request'],
+      ['Catalogue temperature resistance','70°C; confirm selected assembly and test basis'],
+    ],
+    applications:['Commercial HVAC and AHUs','Cleanrooms','Offices','Schools','Hospitals','Railway coach ventilation'],
+    faqs:[
+      {question:'Which grades are listed for PARK panel filters?',answer:'The catalogue lists EN 779 G4, M5, M6, F7, F8 and F9 and several ISO 16890 options. Confirm the selected grade, size and test data for the exact panel.'},
+      {question:'Are PARK panel filters washable?',answer:'The supplied catalogue does not state that these panel filters are washable. Request the cleaning and maintenance instructions for the selected construction before reuse.'},
+      {question:'Which frame materials and thicknesses can be specified?',answer:'Metal or plastic frames and standard or special sizes are listed. GI, aluminium, cardboard and 12, 25, 50 or 100 mm thicknesses are not specified; send the AHU drawing for confirmation.'},
+      {question:'What should an AHU panel-filter RFQ include?',answer:'Send the AHU schedule, housing and frame dimensions, required class, design airflow, temperature, existing part reference, quantity and required technical documents.'},
+    ],
+    resources:[{label:'Filter selection guide',href:'/resources/filter-selection'}],
+  },
   'pocket-filters': {
     slug: 'pocket-filters', baseSlug: 'pocket-filter',
     title: 'Industrial HVAC Pocket Filter Manufacturer | Park Nonwoven',
@@ -90,32 +127,32 @@ export const productLandings: Record<string, ProductLandingContent> = {
       { label: 'Paint booth filter selection guide', href: '/resources/paint-booth-filter-guide' },
     ],
   },
-  'dust-collector-bag-filters': {
-    slug: 'dust-collector-bag-filters', baseSlug: 'bag-filter',
-    title: 'Dust Collector Filter Bags Manufacturer | PARK Filtration',
-    description: 'Specify PARK industrial dust-collector filter bags by media, collector dimensions and process conditions. Review listed materials and applications; confirm product-specific limits.',
-    h1: 'Dust Collector Filter Bags Manufacturer for Industrial Systems',
-    intro: 'PARK Nonwoven Filtration offers industrial bag filters for process dust collection. The supplied product information lists multiple media options, standard and special sizes, and metal or plastic ring and frame options. Selection depends on the dust collector, process conditions and exact assembly. Share the collector model, current bag reference and drawing to confirm a suitable construction and obtain product-specific technical details.',
+  'industrial-bag-filters': {
+    slug: 'industrial-bag-filters', baseSlug: 'bag-filter',
+    title: 'Industrial Bag Filter Manufacturer in India | Park Nonwoven',
+    description: 'Industrial dust collector bag filters for cement, steel, power and chemical plants. PET, PPS, PTFE, aramid and PP options. Send your baghouse RFQ.',
+    h1: 'Industrial Dust Collector Bag Filter Manufacturers & OEM Suppliers in India',
+    intro: 'PARK supplies industrial bag filters for process dust collection in cement, steel, power, pharmaceutical and chemical plants. Procurement teams can send the collector model, current bag reference, drawing, dust characteristics, operating conditions and quantity for a technical review. PARK lists multiple media, standard and special sizes, and metal or plastic ring or frame options; the selected construction needs collector-specific confirmation.',
     sections: [
       { title: 'Industrial filter bags for dust collection', paragraphs: [
-        'Industrial bag filters separate particulate matter from process air in dust-collection equipment. The bag, attachment, support and cleaning arrangement must match the collector. PARK lists this family for cement, steel, foundries, power, chemical processing, mining, food, woodworking, material handling, manufacturing, and paint or coating applications.',
-        'An application list is a starting point for discussion, not a guarantee that one bag material is compatible with every process in that sector. Describe the dust, the collection point and the equipment so the media and construction can be reviewed against your actual duty.',
+        'Industrial bag filters separate particulate matter from process air in a bag filter dust collector. The bag, attachment, support and cleaning arrangement must match the collector. PARK lists this family for cement plants, steel and foundries, power generation, chemical and pharmaceutical processing, mining, food, woodworking, material handling and paint or coating applications.',
+        'Plant buyers comparing bag filter suppliers or bag filter manufacturers in India should specify the dust stream and collector duty. A listed industry is a starting point for technical review, not proof that one medium fits every installation.',
       ]},
       { title: 'Catalogue-listed materials', paragraphs: [
         'PARK’s supplied catalogue lists PET (polyester), PPS, PTFE, glass fibre, aramid, polypropylene (PP), homopolymer acrylic (HPA) and P84 among the industrial bag-filter media options. These materials are not interchangeable, and the catalogue does not assign each one to every application, temperature or chemical condition. Request confirmation of the exact medium and finished bag configuration.',
         'Quote the specified material or grade exactly. Include required test documents and ask whether they apply to the proposed assembly; a fibre name alone does not establish performance or operating limits.',
       ]},
       { title: 'Match size and mounting to the collector', paragraphs: [
-        'The catalogue lists standard and special sizes, with metal or plastic ring and frame options. A replacement still needs to match the tube sheet, cage or support arrangement, bag length, attachment and sealing interface. Provide the collector make and model, existing part number, drawing and measured dimensions. Photographs of the top connection and the full bag can clarify the assembly when a drawing is unavailable.',
+        'The catalogue lists standard and special sizes, with metal or plastic ring and frame options. A replacement still needs to match the tube sheet, bag filter cage or support arrangement, bag length, attachment and sealing interface. Provide the collector make and model, existing part number, drawing and measured dimensions. Photographs of the top connection and the full bag can clarify the assembly when a drawing is unavailable.',
         'No universal dimensions or tolerance schedule is published. Use the collector drawing to specify bag diameter, length and attachment details, then verify fit before ordering.',
       ]},
       { title: 'Describe the process conditions', paragraphs: [
         'Useful technical inputs include dust composition, particle characteristics, moisture exposure, normal and peak process temperature, chemical exposure, airflow, cleaning method and operating cycle. These are buyer-side requirements; they are not published PARK performance limits. The selected material and assembly must be checked against the actual collector and process conditions.',
         'If a bag failed early, share a photograph, maintenance history and any process change. Describe damage, blinding or abrasion; a diagnosis still needs evidence from the actual installation.',
       ]},
-      { title: 'Recycling and end-of-life questions', paragraphs: [
-        'Recycling, cleaning or reuse depends on the filter material, construction, collected dust and local waste requirements. PARK’s product information does not confirm those options for used bags; ask about the specific filter and contamination.',
-        '“Bag filters for recycling industry” does not define a dust stream or prove suitability. Describe the operation, dust and collector conditions for review. Ask your waste handler about disposal.',
+      { title: 'Pulse-jet, boiler and cement-plant RFQs', paragraphs: [
+        'For a pulse jet bag filter or boiler bag filter enquiry, include the collector drawing, cleaning sequence, normal and peak temperature, dust composition and any chemical or moisture exposure. These are system requirements; the catalogue does not confirm a universal pulse-jet construction or boiler operating limit.',
+        'For a bag filter in a cement plant, steelworks or pharmaceutical collector, request the media and assembly datasheet for the selected duty. If the project calls for a Nomex bag filter, PARK lists Nomex [aramid] among its media options, but the selected grade, construction and operating limits still need written confirmation.',
       ]},
       { title: 'Prepare a comparable quotation request', paragraphs: [
         'Send the collector reference, current bag specification, dimensions, ring or frame requirements, process description, operating information, requested medium and quantity. Attach the drawing and list any documents required for technical approval. Ask the supplier to confirm the exact assembly, selected material and supporting performance evidence in writing.',
@@ -135,8 +172,8 @@ export const productLandings: Record<string, ProductLandingContent> = {
     applications: ['Cement and construction', 'Steel and metals', 'Foundries', 'Power plants', 'Chemical and pharmaceutical processing', 'Mining and minerals', 'Food processing', 'Wood and furniture', 'Material handling', 'Automotive and general manufacturing', 'Paint and coating'],
     faqs: [
       { question: 'Which materials are listed for PARK dust-collector bags?', answer: 'The supplied catalogue lists PET, PPS, PTFE, glass fibre, aramid, PP, HPA and P84. Confirm which material is available and appropriate for the specific dust, collector and process conditions.' },
-      { question: 'Can used baghouse filter bags be recycled or reused?', answer: 'The PARK catalogue does not confirm recycling or reuse for used bags. Check the exact material and dust contamination with the supplier and your responsible waste handler before selecting an end-of-life route.' },
-      { question: 'Are PARK filter bags listed for recycling-industry applications?', answer: 'The catalogue does not specifically list the recycling industry. Share the process, dust description, operating conditions and collector details so suitability can be reviewed rather than inferred from the industry label.' },
+      { question: 'What continuous temperature can a PARK industrial bag filter withstand?', answer: 'The supplied catalogue does not publish continuous or peak temperature limits by material. Share the normal and peak process temperatures and request the selected bag media datasheet before approval.' },
+      { question: 'Can I specify a Nomex bag for a pulse-jet or boiler collector?', answer: 'PARK lists Nomex [aramid] as a bag-filter media option. Pulse-jet cleaning compatibility, boiler duty, the exact aramid construction and operating limits need confirmation for the selected collector and filter assembly.' },
       { question: 'What should I send for a dust-collector bag quotation?', answer: 'Send the collector make and model, existing bag reference, dimensions or drawing, attachment details, dust and process description, temperature, cleaning method, requested material, quantity and documentation requirements.' },
     ],
     resources: [
@@ -254,13 +291,13 @@ export const productLandings: Record<string, ProductLandingContent> = {
   },
   'liquid-bag-filters': {
     slug: 'liquid-bag-filters', baseSlug: 'liquid-filter',
-    title: 'Industrial Liquid Filter Bags Manufacturer | PARK Filtration',
-    description: 'Specify PARK polypropylene liquid filter bags by listed micron option, fluid, flow, bag size and sealing ring. Confirm compatibility and test basis for your process.',
-    h1: 'Industrial Liquid Filter Bags Manufacturer for Process Filtration',
-    intro: 'PARK Nonwoven Filtration offers polypropylene bags for suspended-particle removal in process applications. A micron-rated liquid filter bag must also match the fluid and housing. The catalogue lists customer-specific sizes, polypropylene or stainless-steel sealing rings, and 1.5, 2.5, 7.5, 10 and 34 micrometre options. Confirm fit, flow, pressure and temperature for your process.',
+    title: 'Liquid Bag Filter Manufacturer in India | Park Nonwoven',
+    description: 'PP liquid filter bags for process water, coolants, chemical, food and pharma applications. Listed ratings: 1.5–34 µm. Send housing details for bulk RFQ.',
+    h1: 'Industrial Liquid Bag Filters & Micron-Rated Filter Bags',
+    intro: 'PARK supplies polypropylene liquid bag filters for suspended-particle removal in industrial process streams. Plant procurement teams can specify a catalogue-listed micron option, customer-specific bag dimensions, and a polypropylene or stainless-steel sealing ring. Send the process fluid, operating conditions, housing drawing and quantity for a technical datasheet and bulk RFQ.',
     sections: [
       { title: 'Liquid bag filtration for process applications', paragraphs: [
-        'A liquid bag filter passes fluid through a filter medium that retains suspended particles. PARK lists polypropylene media for liquid bags and applications that include process water, machine coolants, food and pharmaceutical processing, acids and bases, amines, organic solvents, plating solutions, desalination, RO membrane protection, wastewater and other water-treatment processes.',
+        'A liquid bag filter passes fluid through a filter medium that retains suspended particles. PARK lists polypropylene media for liquid bags and applications that include process water, machine coolants, food and pharmaceutical processing, acids and bases, amines, organic solvents, plating solutions, wastewater and other industrial water-treatment processes.',
         'An application name does not establish chemical compatibility or guarantee a particular treatment result. Describe the actual liquid and the contaminant to be retained. Bag filtration for suspended solids should not be represented as removing dissolved chemicals or every biological contaminant unless a separate product-specific specification supports that function.',
       ]},
       { title: 'Select a listed micron option with its test basis', paragraphs: [
@@ -294,7 +331,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
       ['Bag / ring dimensions', '[INSERT EXACT BAG SIZE AND RING INTERFACE]'],
       ['Performance evidence', '[INSERT SELECTED RATING AND SUPPORTING TEST INFORMATION]'],
     ],
-    applications: ['Process water', 'Machine coolants', 'Food and pharmaceutical processes', 'Acids and bases', 'Amines', 'Organic solvents', 'Plating solutions', 'Desalination and RO / DI systems', 'Wastewater and groundwater treatment'],
+    applications: ['Process water', 'Machine coolants', 'Food and pharmaceutical processes', 'Acids and bases', 'Amines', 'Organic solvents', 'Plating solutions', 'Desalination', 'Wastewater and groundwater treatment'],
     faqs: [
       { question: 'Which micron ratings are listed for PARK liquid filter bags?', answer: 'The supplied catalogue lists 1.5, 2.5, 7.5, 10 and 34 micrometre options. Confirm the selected rating, availability and test basis for the specific bag and process.' },
       { question: 'Which sealing rings can I request?', answer: 'The catalogue lists polypropylene and stainless-steel sealing-ring options. Share the housing model and ring dimensions so the required interface can be checked.' },

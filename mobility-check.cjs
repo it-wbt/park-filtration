@@ -1,4 +1,4 @@
-﻿const { chromium } = require('@playwright/test');
+const { chromium } = require('@playwright/test');
 (async () => {
  const browser = await chromium.launch({headless:true});
  const page = await browser.newPage({viewport:{width:1440,height:1000}});
@@ -14,7 +14,7 @@
  await page.getByRole('button',{name:'Commercial Vehicle',exact:true}).click();
  await page.locator('.mobility-results h3').filter({hasText:'Commercial Vehicle'}).waitFor();
  await page.locator('.mobility-results a').first().click();
- await page.waitForURL('**/products/panel-filter');
+ await page.waitForURL('**/products/panel-filters');
  await page.setViewportSize({width:390,height:844});
  await page.goto('http://localhost:3001',{waitUntil:'networkidle'});
  await page.getByRole('button',{name:'Open menu'}).click();
