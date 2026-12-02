@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import NextImage from 'next/image';
+import { isValidElement, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -11,6 +12,81 @@ import type { MarkdownResource } from '../lib/markdown-resources';
 import { products } from '../lib/products';
 import { productHref } from '../lib/product-routes';
 import '../app/markdown-resource.css';
+
+const cementBoilerSlug = 'cement-boiler-dust-collector-filter-bag-selection';
+const cementBoilerSelectionMessage = "Final filter media grade and bag construction are confirmed against your plant's exact gas temperature, moisture, and dust profile.";
+
+const cementBoilerMedia = [
+  {
+    name: 'Polyester (PET) Needle Felt',
+    temperature: 'About 130–150°C, depending on grade and conditions',
+    applications: 'Cement silos, raw mills and other standard dry-dust points',
+    why: 'A widely used workhorse for dry, moderate-heat service. Check moisture and peak temperature before selection.',
+  },
+  {
+    name: 'Nomex / Meta-Aramid Bag Filter',
+    temperature: 'About 180–200°C, depending on grade and conditions',
+    applications: 'Clinker coolers, kiln bypass and other high-heat exhaust points',
+    why: 'Suited to hotter service within its confirmed operating limit. Check gas chemistry, moisture and temperature swings.',
+  },
+  {
+    name: 'PPS (Ryton) Felt',
+    temperature: 'Around 190°C, depending on grade and conditions',
+    applications: 'Coal or biomass boiler flue gas with sulfur-bearing or acidic moisture',
+    why: 'Considered where gas chemistry matters. Confirm oxygen, moisture, acid exposure and condensation conditions for the selected grade.',
+  },
+  {
+    name: 'PTFE Membrane Laminated',
+    temperature: 'Based on the base felt and its confirmed limit',
+    applications: 'Fine or sticky dust and applications with defined emission-control requirements',
+    why: 'A fine surface layer can help dust release during cleaning. The base fabric and complete bag still need to suit the process.',
+  },
+];
+
+const cementPlantZones = [
+  {
+    name: 'Raw Mill & Silos',
+    detail: 'Often standard dry-dust collection points. Name the collector and report any moisture, condensation risk, and normal or peak temperatures.',
+  },
+  {
+    name: 'Coal Mill',
+    detail: 'Use antistatic or conductive media when required by the plant dust assessment and collector specification. Include grounding and operating details so the assembly can be reviewed for static-related ignition risk.',
+  },
+  {
+    name: 'Clinker Cooler',
+    detail: 'Treat heat as a key selection point. Share normal and peak collector temperatures; high-temperature Nomex or another aramid grade may be needed, subject to confirming its limit against the actual gas conditions.',
+  },
+];
+
+function nodeText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(nodeText).join(' ');
+  if (isValidElement<{ children?: ReactNode }>(node)) return nodeText(node.props.children);
+  return '';
+}
+
+function CementBoilerQuickAnswer() {
+  return <div className="resource-takeaways markdown-resource-summary cement-boiler-quick-answer">
+    <h2>Three Quick Selection Rules</h2>
+    <ul>
+      <li><strong>Temperature Rule:</strong> Standard polyester is a common choice for dry dust up to about 130–150°C; high-heat kiln or clinker exhaust may need Nomex, up to about 180–200°C.</li>
+      <li><strong>Moisture &amp; Acid Rule:</strong> Hot, acidic boiler gas can damage standard felt. Consider PPS or PTFE-laminated media only after checking the full gas chemistry and base fabric.</li>
+      <li><strong>Fitment Rule:</strong> Match bag dimensions, top cuff or snap-band, and cage drawing. Do not reorder by old part name alone.</li>
+    </ul>
+  </div>;
+}
+
+function CementBoilerMediaTable() {
+  return <div className="resource-table-scroll" role="region" aria-label="Industrial filter media comparison" tabIndex={0}>
+    <table className="resource-table">
+      <caption>Common industrial baghouse media and typical selection contexts</caption>
+      <thead><tr><th scope="col">Media</th><th scope="col">Typical temperature</th><th scope="col">Best for</th><th scope="col">Why it may fit</th></tr></thead>
+      <tbody>{cementBoilerMedia.map((media) => <tr key={media.name}>
+        <th scope="row">{media.name}</th><td>{media.temperature}</td><td>{media.applications}</td><td>{media.why}</td>
+      </tr>)}</tbody>
+    </table>
+  </div>;
+}
 
 function splitArticle(content: string) {
   const source = content.trimStart();
@@ -45,16 +121,20 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
       <div className="resource-article-header markdown-resource-header">
         <div className="eyebrow">{post.category.toUpperCase()} / BUYER GUIDE</div>
         <h1>{heading}</h1>
-        <div className="resource-takeaways markdown-resource-summary">
+        {post.slug !== cementBoilerSlug && <div className="resource-takeaways markdown-resource-summary">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
             blockquote({ children }) { return <>{children}</>; },
             a({ href, children }) { return href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href}>{children}</a>; },
           }}>{summary}</ReactMarkdown>
-        </div>
+        </div>}
       </div>
       <div className="resource-article-layout" id="article-content">
         <article className="markdown-resource-article">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+            blockquote({ children }) {
+              if (post.slug === cementBoilerSlug) return <>{children}<CementBoilerQuickAnswer /></>;
+              return <blockquote>{children}</blockquote>;
+            },
             a({ href, children }) {
               return href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
             },
@@ -69,9 +149,31 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
             },
             h2({ children }) {
               const section = sections[headingIndex++];
-              return <><span className="resource-section-index">{String(headingIndex).padStart(2, '0')}</span><h2 id={section?.id}>{children}</h2></>;
+              return <>
+                <span className="resource-section-index">{String(headingIndex).padStart(2, '0')}</span><h2 id={section?.id}>{children}</h2>
+              </>;
             },
-            table({ children }) { return <div className="resource-table-scroll" role="region" aria-label="Filter bag selection table" tabIndex={0}><table className="resource-table">{children}</table></div>; },
+            p({ children }) {
+              const text = nodeText(children).toLowerCase();
+              if (post.slug === cementBoilerSlug && (text.includes('final construction and media selection are confirmed') || text.includes('final filter media grade and bag construction are confirmed'))) {
+                return <p>{cementBoilerSelectionMessage}</p>;
+              }
+              if (post.slug === cementBoilerSlug && text.includes('these are general starting points for industrial baghouse media')) {
+                return <><p className="cement-boiler-media-note">{children}</p><CementBoilerMediaTable /></>;
+              }
+              if (post.slug === cementBoilerSlug && text.includes('a cement plant can have several dust collectors')) {
+                return <><p>{children}</p><ul className="cement-boiler-zones" aria-label="Cement plant collection zones">{cementPlantZones.map((zone) => <li key={zone.name}><strong>{zone.name}:</strong> {zone.detail}</li>)}</ul></>;
+              }
+              return <p>{children}</p>;
+            },
+            table({ children }) {
+              if (post.slug === cementBoilerSlug && nodeText(children).includes('Polyester (PET) Needle Felt')) return null;
+              return <div className="resource-table-scroll" role="region" aria-label="Filter bag selection table" tabIndex={0}><table className="resource-table">{children}</table></div>;
+            },
+            ul({ children }) {
+              if (post.slug === cementBoilerSlug && nodeText(children).toLowerCase().includes('raw mill and silos')) return null;
+              return <ul>{children}</ul>;
+            },
           }}>{body}</ReactMarkdown>
         </article>
         <aside className="resource-sidebar">

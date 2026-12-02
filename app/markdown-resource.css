@@ -4,6 +4,12 @@
 .markdown-resource-summary>p:last-child{margin-bottom:0}
 .markdown-resource-summary a{display:inline-flex;align-items:center;color:#00747c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .markdown-resource-summary a:hover{color:#123c47}
+.cement-boiler-quick-answer h2{font-size:17px;line-height:1.4;letter-spacing:-.2px;margin:0 0 12px;color:#123c47}
+.cement-boiler-quick-answer ul{display:grid;gap:8px;margin:0;padding-left:20px}
+.cement-boiler-quick-answer li{font-size:14px;line-height:1.7;color:#345b61}
+.markdown-resource-article .cement-boiler-media-note{margin:10px 0 0;color:#52696f;font-size:14px}
+.markdown-resource-article .cement-boiler-zones{padding:18px 22px;background:#f4f7f8;border-radius:12px;list-style:none;display:grid;gap:12px;margin:14px 0 24px}
+.markdown-resource-article .cement-boiler-zones li{font-size:14px;line-height:1.75}
 .markdown-resource-article{min-width:0;color:var(--ink)}
 .markdown-resource-article>p:first-child{font-size:15px;line-height:1.95;margin:0 0 28px}
 .markdown-resource-article p,.markdown-resource-article li{font-size:15px;line-height:1.95}

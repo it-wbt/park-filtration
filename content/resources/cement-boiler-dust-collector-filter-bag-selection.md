@@ -10,6 +10,7 @@ secondaryKeywords:
   - "bag filter working principle"
   - "pulse jet bag filter"
   - "boiler bag filter"
+  - "nomex bag filter"
   - "bag filter cement plant"
 faqs:
   - question: "What information should I send for a bag-filter RFQ?"
@@ -21,6 +22,11 @@ faqs:
 ---
 
 # Dust Collector Bag Filter Selection for Cement and Boiler Plants
+
+> ### Three Quick Selection Rules
+> - **Temperature Rule:** Standard polyester is a starting point for dry dust around 130–150°C; high-heat kiln or clinker exhaust may call for Nomex around 180–200°C.
+> - **Moisture & Acid Rule:** Hot, acidic boiler gas can damage standard felt. Consider PPS or PTFE-laminated media only after checking the full gas chemistry and base fabric.
+> - **Fitment Rule:** Match bag dimensions, top cuff or snap-band, and cage drawing. Do not reorder by old part name alone.
 
 > A dust collector bag filter catches particles before process air leaves a baghouse. Choose a replacement by checking the collector, dust, gas conditions and cleaning system together.
 >
@@ -40,17 +46,34 @@ A pulse-jet system sends a short burst of compressed air into a bag to shake off
 
 ![PARK industrial dust collector bag filter](/images/products/bag-filter.webp "PARK industrial bag filter. Click to view the product page and submit your collector details.")
 
-For a pulse-jet replacement, provide the current bag and cage drawing, top attachment, dimensions, cleaning method, airflow and dust description. PARK can review the requested assembly against those details; the catalogue does not publish a universal pulse-jet construction or cleaning-performance figure.
+For a pulse-jet replacement, provide the current bag and cage drawing, top attachment, dimensions, cleaning method, airflow and dust description. Final construction and media selection are confirmed against the collector design and operating conditions.
+
+## Which bag filter media suits your process?
+
+These are general starting points for industrial baghouse media, not specifications for a particular PARK bag. Actual limits depend on the grade, construction and full process conditions.
+
+| Media | Typical temperature | Best For | Why It Works |
+| :--- | :--- | :--- |
+| Polyester (PET) Needle Felt | About 130–150°C, depending on grade and conditions | Cement silos, raw mills and other standard dry-dust points | A widely used workhorse for dry, moderate-heat service. Check moisture and peak temperature before selection. |
+| Nomex / Meta-Aramid Bag Filter | About 180–200°C, depending on grade and conditions | Clinker coolers, kiln bypass and other high-heat exhaust points | Suited to hotter service within its confirmed operating limit. Check gas chemistry, moisture and temperature swings. |
+| PPS (Ryton) Felt | Around 190°C, depending on grade and conditions | Coal or biomass boiler flue gas with sulfur-bearing or acidic moisture | Considered where gas chemistry matters. Confirm oxygen, moisture, acid exposure and condensation conditions for the selected grade. |
+| PTFE Membrane Laminated | Based on the base felt and its confirmed limit | Fine or sticky dust and applications with defined emission-control requirements | A fine surface layer can help dust release during cleaning. The base fabric and complete bag still need to suit the process. |
+
+Use the temperature values as screening guidance, not guaranteed limits for a particular bag. Final filter media grade and bag construction are confirmed against your plant's exact gas temperature, moisture, and dust profile.
 
 ## Boiler bag filter: why do heat and moisture matter together?
 
 A boiler collector may experience changing gas temperature and moisture during start-up, normal running and shutdown. **Acid dew point** is the temperature at which acidic vapour begins to condense, similar to moisture appearing on a cold pipe. Condensation can make dust stick, so include gas conditions and temperature changes in the enquiry.
 
-Send normal and peak temperatures, moisture or acid exposure, dust description and any start-up excursions. The PARK catalogue does not publish a single operating limit for every bag-filter assembly; request confirmation for the specific requirement.
+Send normal and peak temperatures, moisture or acid exposure, dust description and any start-up excursions. Final filter media grade and bag construction are confirmed against your plant's exact gas temperature, moisture, and dust profile.
 
 ## Bag filter cement plant: specify the collection point
 
 A cement plant can have several dust collectors, each connected to a different process. Name the collection point and collector model instead of asking for a general "cement bag." Include the dust source, operating cycle, gas conditions, airflow and cleaning sequence.
+
+- **Raw mill and silos:** These are often standard dry-dust collection points. Name the exact collector and report any moisture, condensation risk and normal or peak temperatures.
+- **Coal mill:** State the coal-dust service and whether the plant requires antistatic or conductive media for its dust and safety controls. Include the collector, grounding and operating details for review.
+- **Clinker cooler:** Treat heat as a key selection point. Share normal and peak collector temperatures; Nomex or another aramid grade may be considered only after confirming its limit against the actual gas conditions.
 
 If a previous bag failed early, add a photo of the failed part and describe what changed in the process or maintenance routine. These details help the team review the installation before discussing a replacement.
 
