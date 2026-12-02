@@ -55,7 +55,7 @@ Send normal and peak gas temperatures, moisture or acid exposure, dust compositi
 
 ## Nomex bag filter: what does the material name tell you?
 
-PARK lists **Nomex [aramid]** among its industrial bag-filter media. That identifies a possible material to discuss, but it does not confirm the exact fibre grade, felt construction, finish, operating temperature or chemical compatibility of a finished bag.
+PARK lists **Nomex as an aramid media option** for industrial bag filters. “Aramid” is the material family named alongside Nomex in the catalogue. The catalogue does not specify the exact fibre grade, felt construction, finish, operating temperature or chemical compatibility of a finished bag.
 
 A **PTFE coating or membrane** is an added surface layer, like a protective skin on a fabric; PTFE fibre itself is a different material choice. PARK's presentation lists PTFE as a material but does not say that a PTFE-coated or membrane-laminated bag is available. If the process specification calls for either finish, put it in the RFQ and ask for construction and test evidence.
 
@@ -96,7 +96,7 @@ Start with the collector location, dust, normal and peak temperature, moisture, 
 
 ### Can I use a Nomex bag filter in a boiler baghouse?
 
-PARK lists Nomex under aramid media. The catalogue does not publish a boiler-specific temperature or chemical limit. Send the flue-gas conditions, collector drawing and cleaning method so the proposed bag can be checked against the actual duty.
+PARK lists Nomex as an aramid media option. The catalogue does not publish a boiler-specific temperature or chemical limit. Send the flue-gas conditions, collector drawing and cleaning method so the proposed bag can be checked against the actual duty.
 
 ### Does PARK supply PTFE-coated or membrane-laminated filter bags?
 
