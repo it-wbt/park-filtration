@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 
 export default function LiquidBagSpecifications() {
   return <section className="pocket-reference-section liquid-bag-specifications" aria-labelledby="liquid-bag-specifications-title">
@@ -17,6 +16,5 @@ export default function LiquidBagSpecifications() {
       </tbody>
     </table></div>
     <p>Use the <Link href="/resources/liquid-bag-filter-selection">liquid bag filter selection guide</Link> and review PARK’s <Link href="/industries/liquid">industrial liquid filtration applications</Link> before submitting your specification.</p>
-    <Link className="button small" href="/contact">Request Sample / Bulk Quote <ArrowUpRight size={16}/></Link>
   </section>;
 }

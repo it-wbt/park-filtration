@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 
 export default function PanelFilterSpecifications() {
   return <section className="pocket-reference-section panel-filter-specifications" aria-labelledby="panel-filter-specifications-title">
@@ -16,6 +15,5 @@ export default function PanelFilterSpecifications() {
       </tbody>
     </table></div>
     <p>For multi-stage AHUs, compare the panel stage with PARK <Link href="/products/pocket-filters">pocket filters</Link> and <Link href="/products/hepa-filters">HEPA filters</Link>. Each stage requires its own grade, fit and airflow review.</p>
-    <Link className="button small" href="/contact">Submit AHU Filter Schedule / RFQ <ArrowUpRight size={16}/></Link>
   </section>;
 }
