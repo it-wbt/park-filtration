@@ -58,6 +58,15 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
             a({ href, children }) {
               return href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
             },
+            img({ src, alt, title }) {
+              if (typeof src !== 'string' || !src.startsWith('/')) return null;
+              return <figure className="markdown-product-figure">
+                <Link href={post.targetProductUrl} aria-label="View PARK industrial bag filter product details">
+                  <NextImage src={src} alt={alt ?? ''} width={1280} height={1280} sizes="(max-width: 760px) 100vw, 640px" />
+                </Link>
+                {title && <figcaption>{title}</figcaption>}
+              </figure>;
+            },
             h2({ children }) {
               const section = sections[headingIndex++];
               return <><span className="resource-section-index">{String(headingIndex).padStart(2, '0')}</span><h2 id={section?.id}>{children}</h2></>;

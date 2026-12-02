@@ -41,6 +41,8 @@ PARK lists industrial bag filters for cement, steel, foundries, power plants, ch
 
 A pulse-jet system sends a short burst of compressed air into a bag to shake off accumulated dust. Picture a quick tap on a dusty cloth: the aim is to release excess dust while keeping the collector working as designed. The collector's pulse settings, bag support and dust characteristics affect the result; the fibre name alone cannot establish cleaning performance. Compare the [industrial bag-filter options](/products/industrial-bag-filters) before sending the current assembly for review.
 
+![PARK industrial dust collector bag filter product image](/images/products/bag-filter.webp "PARK industrial bag filter. View the product page for listed media and collector-fit details.")
+
 For a pulse-jet replacement, send the current bag and cage drawing, top attachment, dimensions, cleaning method, airflow and dust description. Ask PARK to confirm the finished assembly shown on the [industrial bag-filter product page](/products/industrial-bag-filters) against that collector. The supplied PARK catalogue does not specify a universal pulse-jet construction or cleaning efficiency.
 
 ## Boiler bag filter: why do heat and moisture matter together?

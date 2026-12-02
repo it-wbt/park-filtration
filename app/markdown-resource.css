@@ -10,6 +10,10 @@
 .markdown-resource-article p{margin:0 0 18px}
 .markdown-resource-article a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
 .markdown-resource-article a:hover{color:#123c47}
+.markdown-product-figure{max-width:620px;margin:34px auto;padding:16px;border:1px solid #dce8e7;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fff,#edf3f4)}
+.markdown-product-figure>a{display:block;border-radius:8px}
+.markdown-product-figure img{width:100%;height:auto;max-height:480px;object-fit:contain}
+.markdown-product-figure figcaption{margin-top:10px;color:#52696f;font-size:12px;line-height:1.6;text-align:center}
 .markdown-resource-article .resource-section-index{margin-top:42px}
 .markdown-resource-article h2{font-size:28px;letter-spacing:-.7px;line-height:1.3;margin:0 0 19px;scroll-margin-top:115px}
 .markdown-resource-article h3{font-size:18px;line-height:1.4;margin:28px 0 12px}
