@@ -29,6 +29,7 @@
 .product-landing-table-scroll tr:last-child th, .product-landing-table-scroll tr:last-child td, .media-table-scroll tr:last-child th, .media-table-scroll tr:last-child td { border-bottom: 0; }
 .product-contact-actions{display:flex;align-items:center;gap:28px;margin:40px 0 12px;padding-top:24px;border-top:1px solid #dce5ea}
 .product-contact-actions .text-link{color:var(--blue);font-size:14px}
+.pocket-reference-section .product-contact-actions{margin:24px 0 0;padding-top:0;border-top:0}
 .pocket-top-layout .product-introduction .button{margin-bottom:18px}
 .pocket-reference-section{margin:40px 0;padding:30px;background:#f8fafb}
 .pocket-reference-section h2{margin-bottom:12px}
