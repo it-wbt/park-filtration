@@ -78,8 +78,8 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
    <div className="product-top-layout">
     <section className="product-first-view" aria-label={`${p.name} product viewer`}><Product3D slug={p.slug} name={p.name} image={p.image}/></section>
     <section className="product-introduction" aria-labelledby="product-title"><div className="product-introduction-copy">
-     <span className="eyebrow">INDUSTRIAL DUST COLLECTION</span><h1 id="product-title">Industrial Dust Collector Bag Filter Manufacturer in India</h1>
-     <p className="product-introduction-context">PARK industrial bag filters serve cement, power, steel and chemical dust collectors. Share your collector drawing and process conditions to confirm dimensions, attachment and fit.</p>
+     <span className="eyebrow">INDUSTRIAL DUST COLLECTION</span><h1 id="product-title">Industrial Bag Filters</h1>
+     <div className="pocket-direct-answer"><h2>What are industrial bag filters used for?</h2><p>Industrial bag filters capture airborne dust from process air in industrial dust-collection systems. PARK lists them for cement, steel and metal, power, mining, pharmaceutical and chemical applications.</p></div>
      <Link href="/contact" className="button small">Submit Baghouse Specification / RFQ <ArrowUpRight size={16}/></Link>
     </div></section>
    </div>
