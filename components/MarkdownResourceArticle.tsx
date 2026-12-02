@@ -65,6 +65,13 @@ function nodeText(node: ReactNode): string {
   return '';
 }
 
+function containsFigure(node: ReactNode): boolean {
+  if (Array.isArray(node)) return node.some(containsFigure);
+  if (!isValidElement<{ children?: ReactNode }>(node)) return false;
+  if (node.type === 'figure' || node.type === 'img') return true;
+  return containsFigure(node.props.children);
+}
+
 function CementBoilerQuickAnswer() {
   return <div className="resource-takeaways markdown-resource-summary cement-boiler-quick-answer">
     <h2>Three Quick Selection Rules</h2>
@@ -140,12 +147,12 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
             },
             img({ src, alt, title }) {
               if (typeof src !== 'string' || !src.startsWith('/')) return null;
-              return <figure className="markdown-product-figure">
+              return <span className="markdown-product-figure" role="group" aria-label={title ?? alt ?? 'PARK industrial bag filter'}>
                 <Link href={post.targetProductUrl} aria-label="View PARK industrial bag filter product details">
                   <NextImage src={src} alt={alt ?? ''} width={1280} height={1280} sizes="(max-width: 760px) 100vw, 640px" />
                 </Link>
-                {title && <figcaption>{title}</figcaption>}
-              </figure>;
+                {title && <span className="markdown-product-figcaption">{title}</span>}
+              </span>;
             },
             h2({ children }) {
               const section = sections[headingIndex++];
@@ -154,6 +161,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
               </>;
             },
             p({ children }) {
+              if (containsFigure(children)) return <>{children}</>;
               const text = nodeText(children).toLowerCase();
               if (post.slug === cementBoilerSlug && (text.includes('final construction and media selection are confirmed') || text.includes('final filter media grade and bag construction are confirmed'))) {
                 return <p>{cementBoilerSelectionMessage}</p>;
