@@ -1,0 +1,15 @@
+.industrial-bag-page .product-introduction-copy{max-width:690px}
+.industrial-bag-page .product-introduction-copy h1{font-size:clamp(32px,3.2vw,46px);line-height:1.16}
+.industrial-bag-page .product-introduction-context{max-width:630px;font-size:15px;line-height:1.7}
+.industrial-bag-essentials{margin-top:38px}
+.industrial-bag-essentials .eyebrow,.industrial-bag-rfq .eyebrow{margin-bottom:10px}
+.industrial-bag-essentials h2,.industrial-bag-rfq h2{font-size:clamp(27px,2.6vw,34px);margin-bottom:20px}
+.industrial-bag-essentials dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}
+.industrial-bag-essentials dl>div{padding:23px;border:1px solid #dce8e7;border-radius:10px;background:#f7faf9}
+.industrial-bag-essentials dt{color:#123c47;font-size:13px;font-weight:700}
+.industrial-bag-essentials dd{margin:9px 0 0;color:#52696f;font-size:13px;line-height:1.7}
+.industrial-bag-guides{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin-top:28px;padding-top:18px;border-top:1px solid #dce8e7}
+.industrial-bag-guides>span{color:#52696f;font-size:12px;font-weight:650}
+.industrial-bag-guides a{display:inline-flex;align-items:center;gap:6px;color:#00747c;font-size:12px;font-weight:650}
+.industrial-bag-guides a:hover{color:#123c47}
+@media(max-width:760px){.industrial-bag-essentials dl{grid-template-columns:1fr;gap:10px}.industrial-bag-essentials dl>div{padding:18px}.industrial-bag-page .product-introduction-copy h1{font-size:32px}}

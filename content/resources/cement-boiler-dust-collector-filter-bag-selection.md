@@ -25,11 +25,9 @@ faqs:
 
 # Dust Collector Bag Filter Selection for Cement and Boiler Plants
 
-> **In 30 Seconds: What You Need to Know**
+> Match the bag to your collector first, then check dust, heat, moisture and cleaning method. PARK lists several media options; the right one depends on your process and baghouse drawing.
 >
-> A dust collector bag filter catches particles before process air leaves a cement or boiler baghouse. Choose the replacement by collector fit, dust, temperature, moisture and cleaning method. PARK lists several bag media, but the right construction must be checked against your drawing and operating data before approval.
->
-> [View PARK industrial bag filters](/products/industrial-bag-filters) and send your baghouse details for a technical review.
+> [Explore PARK industrial bag filters](/products/industrial-bag-filters) or [discuss your specification](/contact).
 
 A cement mill can be running normally until a bag leak or blocked filter interrupts dust collection. The replacement decision then becomes urgent, but a familiar fibre name alone does not tell procurement whether the new bag will fit or survive the process. Start with the equipment drawing and operating record, then compare [PARK industrial dust collector bag filters](/products/industrial-bag-filters) against that specification.
 

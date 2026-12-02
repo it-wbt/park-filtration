@@ -1,7 +1,6 @@
 .markdown-resource-header{max-width:940px}
 .markdown-resource-summary{margin-top:26px}
 .markdown-resource-summary>p{margin:0 0 12px;color:#345b61;font-size:14px;line-height:1.75}
-.markdown-resource-summary>p:first-child{color:#1e726b;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
 .markdown-resource-summary>p:last-child{margin-bottom:0}
 .markdown-resource-summary a{display:inline-flex;align-items:center;color:#00747c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .markdown-resource-summary a:hover{color:#123c47}
