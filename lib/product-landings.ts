@@ -23,10 +23,10 @@ export type ProductLandingContent = {
 export const productLandings: Record<string, ProductLandingContent> = {
   'pocket-filters': {
     slug: 'pocket-filters', baseSlug: 'pocket-filter',
-    title: 'Pocket Air Filter Manufacturer | Synthetic HVAC Filters',
-    description: 'Synthetic pocket air filters for HVAC and AHU systems. Review PARK-listed grades and frame options; confirm dimensions, airflow and OEM fit for your system.',
-    h1: 'Pocket Air Filter Manufacturer for HVAC and AHU Systems',
-    intro: 'PARK Nonwoven Filtration offers synthetic pocket air filters for HVAC and air-handling applications. A pocket filter uses an extended media surface supported by a frame, but the format alone does not establish efficiency, pressure drop, energy savings or fit for every AHU. When comparing a pocket filter manufacturer for a replacement, specify the required class, design airflow, frame dimensions, pocket arrangement and installation details. PARK lists synthetic media, standard and special sizes, metal or plastic frames, and classification references under EN 779 and ISO 16890. Match the required class to the project documents and confirm fit for the actual system. Send the equipment reference and drawing so the selected configuration can be checked before ordering.',
+    title: 'Industrial HVAC Pocket Filter Manufacturer | Park Nonwoven',
+    description: 'Synthetic pocket filters for HVAC and AHUs. PARK lists EN 779 G4–F9 and ISO 16890 options, with metal or plastic frames. Send your OEM code for a quote.',
+    h1: 'Industrial HVAC Pocket Filters & OEM Replacement Bag Filters',
+    intro: 'PARK supplies synthetic pocket air filters for industrial HVAC and AHU applications. Compare the catalogue grades, metal or plastic frame options, and standard or special sizes. Send your installed filter label, dimensions, airflow and drawing to check an OEM replacement requirement.',
     sections: [
       { title: 'What Is a Pocket Air Filter and How Does It Work?', paragraphs: [
         'A pocket air filter is an HVAC filter with flexible media formed into pockets on a supporting frame. Air passes through the media, which retains particles. Pocket depth, layout, grade, frame and airflow affect selection; the word “pocket” alone states neither efficiency nor pressure drop.',
@@ -38,9 +38,9 @@ export const productLandings: Record<string, ProductLandingContent> = {
       ], paragraphLinks: [
         { before: 'For the role of each air-filter format, see the ', label: 'panel, pocket, and HEPA air filters', href: '/resources/panel-pocket-hepa-air-filters', after: '.' },
       ]},
-      { title: 'PFA, PFAH and HV3: Confirm the Series Before Specification', paragraphs: [
-        'The supplied PARK catalogue does not define PFA pre filter pockets, PFAH pocket filter or HV3 pocket filter as PARK model codes or identify their filtration stages. Treat them as references from a buyer label or equipment schedule until PARK confirms their meaning and availability.',
-        'Send the original label, drawing and system specification. Ask PARK to confirm each code, stage, grade, dimensions and intended application before comparing series.',
+      { title: 'Check OEM Pocket Filter References Before Ordering', paragraphs: [
+        'The supplied PARK catalogue does not define PFA, PFAH, HV2, HV3, HVL, HXA, LHF or PBRH as PARK model codes or verified equivalents. Treat them as buyer-supplied references until the exact assembly is checked.',
+        'Send the original label, drawing and system specification. Ask PARK to confirm each code, grade, dimensions, pocket layout and intended application before comparing products.',
       ]},
       { title: 'Pocket Filter Media and Seam Construction', paragraphs: [
         'PARK identifies synthetic media but does not specify progressive density, electrostatic meltblown, non-shedding test results or ultrasonic welding for pocket filters. If your specification requires these features, request a product-specific datasheet.',
@@ -61,7 +61,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
         'Fan energy depends on the AHU, controls, operating hours and filter loading. Compare pressure-drop data at the same airflow and condition; have the system designer assess energy impact.',
       ]},
       { title: 'Prepare a Manufacturer and OEM Enquiry', paragraphs: [
-        'Send the AHU make and model, installed filter label, grade, airflow, allowable pressure drop, dimensions, pocket layout, seal and quantity. Attach a drawing or photos; include source documents for any PFA, PFAH or HV3 reference.',
+        'Send the AHU make and model, installed filter label, grade, airflow, allowable pressure drop, dimensions, pocket layout, seal and quantity. Attach a drawing or photos for any PFA, PFAH, HV2, HV3, HVL, HXA, LHF or PBRH reference.',
         'Ask the supplier to confirm grade, frame material, dimensions, seam construction and test information. If you need a technical datasheet or sample pocket, request availability and timing; the catalogue does not establish either.',
       ], paragraphLinks: [
         { before: 'Browse the ', label: 'industrial air and liquid filtration products', href: '/products', after: ' catalogue for the wider range.' },
@@ -78,7 +78,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     applications: ['HVAC and air-handling systems', 'Industrial environments', 'Medical facilities and hospitals', 'Laboratories', 'Shopping centres', 'Public institutions', 'Paint booths'],
     faqs: [
       { question: 'What is a pocket air filter?', answer: 'An HVAC filter with flexible media pockets on a support frame. Match its grade, airflow, dimensions and frame to the AHU.' },
-      { question: 'Does PARK offer PFA, PFAH or HV3 pocket-filter series?', answer: 'The catalogue does not define them as PARK codes or identify stages. Send the label and drawing for confirmation.' },
+      { question: 'Can PARK cross-reference PFA, PFAH, HV2, HV3, HVL, HXA, LHF or PBRH?', answer: 'These codes are not defined as PARK models or verified equivalents in the supplied catalogue. Send the original label and drawing so fit and grade can be checked.' },
       { question: 'Which pocket-filter sizes does PARK list?', answer: 'The catalogue lists standard and special sizes. Provide the measured frame dimensions and equipment drawing to confirm the required configuration and fit.' },
       { question: 'How does ultrasonic-welded synthetic media differ from fiberglass pocket media?', answer: 'These terms describe media type and seam method. PARK lists synthetic media but does not specify fiberglass or ultrasonic seams; request construction and test data.' },
     ],
@@ -87,6 +87,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     resources: [
       { label: 'Panel, pocket and HEPA air-filter selection guide', href: '/resources/panel-pocket-hepa-air-filters' },
       { label: 'Industrial filter selection guide', href: '/resources/filter-selection' },
+      { label: 'Paint booth filter selection guide', href: '/resources/paint-booth-filter-guide' },
     ],
   },
   'dust-collector-bag-filters': {

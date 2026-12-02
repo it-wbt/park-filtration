@@ -39,12 +39,17 @@ export function organizationSchema() {
   '@context':'https://schema.org',
   '@type':'Organization',
   '@id':siteUrl+'/#organization',
-  name:'Park Nonwoven Filtration',
-  legalName:'Park Industries Pvt. Ltd.',
-  url:siteUrl,
+  name:'Park Nonwoven Pvt. Ltd.',
+  legalName:'Park Nonwoven Pvt. Ltd.',
+  alternateName:['Park Nonwoven','Park Non Woven','ParkNonwoven Filtration','Park Industries Pvt Ltd'],
+  url:siteUrl+'/',
+  sameAs:['https://www.parknonwoven.com/','https://www.parknonwoven-epp.com/'],
   logo:absoluteUrl('/images/park-nonwoven-logo.png'),
   description:'Industrial nonwoven filtration media and air, dust-collection and liquid-filtration products for commercial and industrial applications.',
-  address:{'@type':'PostalAddress',addressLocality:'Panipat',addressRegion:'Haryana',addressCountry:'IN'},
+  location:[
+   {'@type':'Place',name:'Panipat manufacturing plant',address:{'@type':'PostalAddress',addressLocality:'Panipat',addressRegion:'Haryana',addressCountry:'IN'}},
+   {'@type':'Place',name:'Madurantakam manufacturing plant',address:{'@type':'PostalAddress',addressLocality:'Madurantakam',addressRegion:'Tamil Nadu',addressCountry:'IN'}},
+  ],
  };
 }
 
@@ -68,7 +73,7 @@ export function productSchema(product: Product, canonicalPath = '/products/'+pro
   image:absoluteUrl('/images/'+product.image+'.webp'),
   category:product.categories,
   material:product.material,
-  brand:{'@type':'Brand',name:'Park Nonwoven Filtration'},
+  brand:{'@type':'Brand',name:'Park Nonwoven Pvt. Ltd.'},
   manufacturer:{'@id':siteUrl+'/#organization'},
   ...(product.specifications?.length ? {additionalProperty:product.specifications.map(specification=>({'@type':'PropertyValue',name:specification.label,value:specification.value}))} : {}),
  };

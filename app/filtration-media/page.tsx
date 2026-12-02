@@ -8,7 +8,7 @@ import StructuredData from '../../components/StructuredData';
 import { breadcrumb, faqPageSchema, filtrationMediaCollectionSchema, pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
-  'Nonwoven Filtration Media Rolls Manufacturer | Air & Liquid Filter Media',
+  'Nonwoven Air & Liquid Filter Media Manufacturer in India | Park Nonwoven',
   'Nonwoven filtration media for air and liquid filter applications. Ask about roll goods, GSM, width and cut formats; confirm availability for your selected construction.',
   '/filtration-media',
 );
@@ -42,7 +42,7 @@ export default function MediaPage() {
       <section className="section media-page-intro">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Filtration media</span></nav>
         <div className="eyebrow">NONWOVEN FILTER MEDIA FOR B2B APPLICATIONS</div>
-        <h1>Nonwoven Filtration Media Manufacturer</h1>
+        <h1>Nonwoven Air &amp; Liquid Filter Media Manufacturer in India</h1>
         <p className="lead">PARK Nonwoven Filtration supplies nonwoven filtration media for industrial air-filter applications and offers a broader range of finished air, dust-collection and liquid filters. This page summarizes the materials and processes listed in the supplied product information. Share the filtration stage, material, grade and requested supply format to confirm what is available for your project.</p>
         <p>Searching for an air or liquid filter-media roll or a synthetic filter-media supplier? PARK’s catalogue identifies roll goods for filter mats and ceiling filters, while raw-media widths and GSM values require confirmation for the selected construction. The product pages show where listed materials appear in finished filters.</p>
         <div className="media-path"><span>Fibre / polymer</span><b aria-hidden="true">→</b><span>Nonwoven process</span><b aria-hidden="true">→</b><span>Media construction</span><b aria-hidden="true">→</b><span>Finished filter</span></div>

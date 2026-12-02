@@ -26,6 +26,19 @@
 .product-landing-table-scroll th, .product-landing-table-scroll td, .media-table-scroll th, .media-table-scroll td { padding: 16px 18px; border-bottom: 1px solid #e5ebeb; vertical-align: top; line-height: 1.55; }
 .product-landing-table-scroll th, .media-table-scroll th { width: 30%; color: #183d42; background: #f5f8f7; font-weight: 700; }
 .product-landing-table-scroll tr:last-child th, .product-landing-table-scroll tr:last-child td, .media-table-scroll tr:last-child th, .media-table-scroll tr:last-child td { border-bottom: 0; }
+.pocket-direct-answer{margin:0 0 18px;padding:16px 20px;background:#f2f7f8;border-left:3px solid var(--blue)}
+.pocket-direct-answer h2{font-size:17px;line-height:1.4;letter-spacing:0;margin:0 0 8px}
+.pocket-direct-answer p{font-size:13px;line-height:1.65;margin:0}
+.pocket-top-layout .product-introduction .button{margin-bottom:18px}
+.pocket-reference-section{margin:40px 0;padding:30px;background:#f8fafb}
+.pocket-reference-section h2{margin-bottom:12px}
+.pocket-reference-section>p{font-size:13px;max-width:850px}
+.pocket-reference-section>p:last-child{margin:18px 0 0}
+.pocket-reference-section>p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.pocket-reference-section table{min-width:900px}
+.pocket-reference-section table th{width:auto}
+.pocket-reference-section table small{display:block;font-size:11px;font-weight:400;margin-top:5px}
+@media(max-width:760px){.pocket-top-layout .product-introduction{order:-1}.pocket-reference-section{padding:20px 16px}}
 .product-landing-applications ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; padding: 0; list-style: none; }
 .product-landing-applications li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
 .product-landing-applications li svg { flex: 0 0 auto; color: #19816f; margin-top: 2px; }

@@ -96,6 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="resource-article-header">
         <div className="eyebrow">{resource.kicker} / {resource.readTime}</div>
         <h1>{resource.h1 ?? resource.title}</h1>
+        {slug === 'bag-vs-cartridge-dust-collection' && <div className="resource-direct-answer"><h2>What is the difference between a baghouse filter and a cartridge dust collector?</h2><p>A baghouse uses long filter bags; a cartridge collector uses cartridge elements. PARK lists both for industrial dust collection, but mounting and media must match the collector. Compare air-to-cloth ratio, footprint, operating temperature and pulse-jet cleaning performance using actual equipment and filter data before choosing.</p></div>}
         <p className="lead">{resource.intro}</p>
       </div>
       <div className="resource-article-layout">
