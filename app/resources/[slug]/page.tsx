@@ -107,19 +107,25 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
       <div className="resource-article-layout">
         <article style={{ minWidth: 0 }}>
-          <div className={`resource-takeaways${resource.takeawayCards ? ' resource-takeaways--cards' : ''}`}>
+          <div className={`resource-takeaways${resource.takeawaySteps ? ' resource-takeaways--steps' : ''}`}>
             {resource.takeawayHeading
               ? <h2 className="resource-takeaways-title">{resource.takeawayHeading}</h2>
               : <span className="eyebrow">WHAT TO KEEP IN MIND</span>}
             {resource.takeawayIntro && <p className="resource-takeaways-intro">{resource.takeawayIntro}</p>}
-            {resource.takeawayCards
-              ? <ul className="resource-filter-cards">{resource.takeawayCards.map((card) => <li key={card.name}>
-                <h3>{card.name}</h3>
-                <span>{card.grades}</span>
-                <p className="resource-filter-cards-question">{card.problem}</p>
-                <p>{card.description}</p>
-                <Link href={card.href}>{card.linkLabel} <ArrowUpRight size={15} /></Link>
-              </li>)}</ul>
+            {resource.takeawaySteps
+              ? <ol className="resource-filter-steps">{resource.takeawaySteps.map((step, index) => <li key={step.name}>
+                <span className="resource-filter-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div className="resource-filter-step-content">
+                  <h3>{step.name}</h3>
+                  <span className="resource-filter-step-grades">{step.grades}</span>
+                  <p className="resource-filter-step-question">{step.problem}</p>
+                  <p>{step.description}</p>
+                  <Link className="resource-filter-step-product" href={step.href}>
+                    <span className="resource-filter-step-preview"><NextImage src={step.imageSrc} alt="" width={180} height={180} sizes="180px" /></span>
+                    <span className="resource-filter-step-link-label">{step.linkLabel} <ArrowUpRight size={15} /></span>
+                  </Link>
+                </div>
+              </li>)}</ol>
               : resource.takeaways.map((text) => <p key={text}><Check size={17} />{text}</p>)}
             {resource.takeawayAction && <div className="resource-takeaways-action">
               <p>{resource.takeawayAction.text}</p>

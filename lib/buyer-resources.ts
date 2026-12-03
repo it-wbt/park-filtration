@@ -3,7 +3,7 @@ export type BuyerResource = {
  intro:string; takeaways:string[];
  takeawayHeading?:string;
  takeawayIntro?:string;
- takeawayCards?:{name:string;grades:string;problem:string;description:string;href:string;linkLabel:string}[];
+ takeawaySteps?:{name:string;grades:string;problem:string;description:string;href:string;linkLabel:string;imageSrc:string}[];
  takeawayAction?:{text:string;label:string;href:string};
  trustBlock?:{heading:string;text:string;links:{label:string;href:string}[]};
  sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption?:string;width:number;height:number};table?:{caption:string;headers:string[];rows:string[][]}}[];
@@ -198,13 +198,13 @@ export const buyerResources:BuyerResource[]=[
   description:'Compare panel, pocket and fine-filtration stages for industrial AHUs. Check grades, airflow, sealing and fit before sending a B2B enquiry.',
   kicker:'HVAC & CONTROLLED AIR',readTime:'5 min read',
   intro:'An AHU filter must match its job in the air-handling unit, not just the opening. Check the dust, required grade, airflow and seal at each stage. PARK lists panel, pocket and fine-filtration options for industrial and commercial air systems.',
-  takeawayHeading:'In 30 Seconds: How AHU Filtration Stages Work',
+  takeawayHeading:'How the AHU filter stages work',
   takeawayIntro:'The AHU filter stages move from larger dust to finer particles. For pre filter vs fine filter selection, start with the position and grade shown on your AHU drawing.',
   takeaways:[],
-  takeawayCards:[
-   {name:'Stage 1 — AHU pre-filter / panel filter',grades:'G4 panel; G2–G4 filter mats',problem:'Is larger dust reaching the coils or the next filter?',description:'Catches larger incoming dust first. PARK lists G4 panel filters and G2–G4 filter mats; confirm which format fits your AHU.',href:'/products/panel-filters',linkLabel:'View PARK panel filters'},
-   {name:'Stage 2 — Pocket / bag filter for AHU',grades:'M5–F9; ISO ePM10, ePM2.5 and ePM1 options',problem:'Does the next filter need to catch finer dust?',description:'The larger pocket area catches finer dust and holds more of it. Check the selected filter’s pressure drop at your airflow before assessing fan energy.',href:'/products/pocket-filters',linkLabel:'View PARK pocket filters'},
-   {name:'Stage 3 — HEPA / fine filter',grades:'E10–H14; U15',problem:'Does a cleanroom or lab need a final filter grade?',description:'The final specified grade captures very fine particles. Confirm the housing and seal for cleanrooms, laboratories or pharmaceutical areas.',href:'/products/hepa-filters',linkLabel:'View PARK HEPA filters'},
+  takeawaySteps:[
+   {name:'AHU pre-filter / panel filter',grades:'G4 panel; G2–G4 filter mats',problem:'Is larger dust reaching the coils or the next filter?',description:'Catches larger incoming dust first. PARK lists G4 panel filters and G2–G4 filter mats; confirm which format fits your AHU.',href:'/products/panel-filters',linkLabel:'View PARK panel filters',imageSrc:'/images/products/panel-filter.webp'},
+   {name:'Pocket / bag filter for AHU',grades:'M5–F9; ISO ePM10, ePM2.5 and ePM1 options',problem:'Does the next filter need to catch finer dust?',description:'The larger pocket area catches finer dust and holds more of it. Check the selected filter’s pressure drop at your airflow before assessing fan energy.',href:'/products/pocket-filters',linkLabel:'View PARK pocket filters',imageSrc:'/images/products/pocket-filter.webp'},
+   {name:'HEPA / fine filter',grades:'E10–H14; U15',problem:'Does a cleanroom or lab need a final filter grade?',description:'The final specified grade captures very fine particles. Confirm the housing and seal for cleanrooms, laboratories or pharmaceutical areas.',href:'/products/hepa-filters',linkLabel:'View PARK HEPA filters',imageSrc:'/images/products/hepa-filter.webp'},
   ],
   takeawayAction:{text:'Replacing an existing AHU filter? Share its drawing or photo, frame dimensions, required grade and airflow. Add pocket count and depth if it is a bag filter.',label:'Ask PARK to review your filter',href:'/contact'},
   sections:[
