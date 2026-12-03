@@ -16,6 +16,12 @@ import { productDetails } from '../../../lib/product-details';
 import { products, toSlug } from '../../../lib/products';
 import { pageMetadata, breadcrumb, faqPageSchema, productSchema, webPageSchema } from '../../../lib/seo';
 export function generateStaticParams(){return [...products.map(p=>({slug:p.slug})),...Object.keys(productLandings).map(slug=>({slug}))]}
+const relatedBuyingGuideByProduct:Record<string,{href:string;title:string;description:string}>={
+ 'industrial-bag-filters':{href:'/resources/cement-boiler-dust-collector-filter-bag-selection',title:'Cement and boiler bag-filter selection',description:'Review dust, temperature, moisture and collector fit before specifying a replacement bag.'},
+ 'panel-filters':{href:'/resources/panel-pocket-hepa-air-filters',title:'Panel, pocket and HEPA AHU filter guide',description:'See where a panel pre-filter fits and which size, grade and airflow details to confirm.'},
+ 'pocket-filters':{href:'/resources/panel-pocket-hepa-air-filters',title:'Panel, pocket and HEPA AHU filter guide',description:'Compare the pocket stage with upstream panel and final fine filters before selecting a grade.'},
+ 'hepa-filters':{href:'/resources/panel-pocket-hepa-air-filters',title:'Panel, pocket and HEPA AHU filter guide',description:'Check the upstream stages, final filter grade and housing fit for a controlled-air system.'},
+};
 const productSeo:Record<string,{title:string;description:string}>={
  'panel-filter':{title:'Panel Filter Manufacturer in India | HVAC & Railway | PARK',description:'PARK makes synthetic nonwoven panel air filters for HVAC, railway ventilation, cleanrooms and commercial buildings. Choose listed metal or plastic frames and standard or special sizes.'},
  'pocket-filter':{title:'HVAC Pocket Filter Manufacturer in India | PARK',description:'PARK pocket filters serve HVAC air handling units, hospitals, laboratories, paint booths and industrial ventilation. Review the media, frame, dimensions and airflow for your application.'},
@@ -80,8 +86,9 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   .filter(specification=>slug!=='industrial-bag-filters'||! /media|material|ring|frame/i.test(specification.label));
  const technicalRows=specifications.length?specifications:[{label:'Product-specific details',value:'Share your system model, dimensions, application and operating conditions for technical confirmation.'}];
  const applications=landing?.applications??p.applications;
+ const relatedBuyingGuide=relatedBuyingGuideByProduct[slug];
  const guideLinks=[...(landing?.resources??[]),...(buyingGuide?[{label:buyingGuide.title,href:'/resources/'+buyingGuide.slug}]:[])]
-  .filter((resource,index,resources)=>resources.findIndex(item=>item.href===resource.href)===index);
+  .filter((resource,index,resources)=>resource.href!==relatedBuyingGuide?.href&&resources.findIndex(item=>item.href===resource.href)===index);
  const pageTitle=slug==='industrial-bag-filters'?p.name:slug==='battery-air-filter'?'EV & Hybrid Battery Cooling Air Filters & Pack Ventilation Media':slug==='cartridge-filter'?'Industrial Dust Collector Cartridge Filters Manufacturer in India':landing?.h1??p.name;
  const pageDescription=landing?.description??p.description;
  const pageIntro=landing?.intro??presentation.context;
@@ -123,6 +130,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  <section className="application-box" id="product-applications"><div className="eyebrow">DESIGNED FOR YOUR APPLICATION</div><h2>Where it works</h2><div className="application-tags">{applications.map(a=><span key={a}>{a}</span>)}</div><p>Final media grade, dimensions and performance specifications are selected for the application. For liquids, confirm chemical compatibility, temperature, flow rate and the required particle rating. For air systems, confirm airflow, pressure drop and installation fit.</p></section>
  <section className="product-selection"><div><div className="eyebrow">BEFORE YOU SELECT</div><h2>Specify with confidence.</h2><Link href="/resources/filter-selection" className="underlined-link">Read the filter selection guide <ArrowUpRight size={16}/></Link>{landing?.ctaHeading&&<><h3>{landing.ctaHeading}</h3><p>{landing.ctaText}</p></>}</div><ol>{selectionSteps.map(item=><li key={item}>{item}</li>)}</ol></section>{guideLinks.map(guide=><Link className="product-reading-link" key={guide.href} href={guide.href}>{guide.label}<ArrowUpRight size={16}/></Link>)}
  <section className="product-faq"><h2>Before you enquire</h2>{faqItems.map(item=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
+ {relatedBuyingGuide&&<section className="product-related-guide" aria-labelledby="product-related-guide-title"><span className="eyebrow">RELATED BUYING GUIDE</span><h2 id="product-related-guide-title">{relatedBuyingGuide.title}</h2><p>{relatedBuyingGuide.description}</p><Link href={relatedBuyingGuide.href}>Read the buying guide <ArrowUpRight size={17}/></Link></section>}
  <section id="product-enquiry" className="product-contact-actions" aria-label="Product enquiry options">
   <ProductContactLinks productName={p.name}/>
  </section>

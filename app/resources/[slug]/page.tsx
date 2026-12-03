@@ -111,6 +111,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {resource.takeawayHeading
               ? <h2 className="resource-takeaways-title">{resource.takeawayHeading}</h2>
               : <span className="eyebrow">WHAT TO KEEP IN MIND</span>}
+            {resource.takeawayIntro && <p className="resource-takeaways-intro">{resource.takeawayIntro}</p>}
             {resource.takeawayCards
               ? <ul className="resource-filter-cards">{resource.takeawayCards.map((card) => <li key={card.name}>
                 <h3>{card.name}</h3>
@@ -166,7 +167,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <summary>{resource.faqQuestionHeadings ? <h3 style={{ font: 'inherit', margin: 0 }}>{faq.question}</h3> : faq.question}</summary><p>{faq.answer}</p>
             </details>)}
           </section>
-          {!resource.hideSourceNote && <div className="resource-source-note">Guidance based on the PARK product catalogue. Confirm selected media, fit, grade and operating conditions with the team before ordering.</div>}
+          {!resource.hideSourceNote && <div className="resource-source-note">Final media, fit, grade and operating conditions are confirmed for the selected filter and equipment.</div>}
         </article>
         <aside className="resource-sidebar">
           <span className="eyebrow">IN THIS GUIDE</span>
@@ -188,6 +189,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {(relatedTargets[slug] ?? []).map((target) => <Link key={target.href} href={target.href}>{target.label} <ArrowUpRight size={15} /></Link>)}
         </nav>
       </section>
+      {resource.trustBlock && <section className="resource-manufacturing-trust" aria-labelledby="resource-manufacturing-trust-title">
+        <h2 id="resource-manufacturing-trust-title">{resource.trustBlock.heading}</h2>
+        <p>{resource.trustBlock.text}</p>
+        <nav aria-label="PARK company and certification information">{resource.trustBlock.links.map((link) => <Link key={link.href} href={link.href}>{link.label} <ArrowUpRight size={16} /></Link>)}</nav>
+      </section>}
       {resource.callToAction && <section className="section resource-hub-cta resource-article-cta">
         <h2>{resource.callToAction.title}</h2><p>{resource.callToAction.description}</p>
         <Link href={resource.callToAction.href} className="button">{resource.callToAction.label} <ArrowUpRight size={17} /></Link>
