@@ -5,7 +5,7 @@ export const industries = [
  { name: 'Mobility', image: 'image5', label: 'Filters for cabins, engines and cooling air.', description: 'Manage dust and particles in vehicle cabins, engine intakes and battery cooling air. Explore PARK automotive and railway filters for your system.' },
  { name: 'Manufacturing', image: 'industries/paint-booth-generated', label: 'Keep particles out of your process.', description: 'Address airborne particles and process-liquid contamination with PARK air and liquid filters for production, cleanrooms and paint booths.' },
  { name: 'Heavy Duty Industry', image: 'image4', label: 'Tackle dust in demanding processes.', description: 'Manage industrial dust with PARK bag and cartridge filters. Discuss materials and fit for cement, power and chemical processing systems.' },
- { name: 'Living', image: 'image3', label: 'Choose filters for your indoor air.', description: 'Find PARK HVAC air filters for homes, hotels, hospitals and commercial buildings. Compare filtration stages and sizes for your ventilation system.' },
+ { name: 'Living', image: 'image3', label: 'Choose filters for facility ventilation.', description: 'Find PARK HVAC air filters for hotels, hospitals and commercial buildings. Compare panel, pocket and final filter stages for facility ventilation.' },
  { name: 'Liquid', image: 'industries/liquid-filtration-generated', label: 'Keep unwanted particles out of your liquid.', description: 'Remove suspended solids from process liquids with PARK liquid bag filters. Discuss micron rating, fluid compatibility, flow and housing fit.' },
 ];
 export const products: Product[] = [
