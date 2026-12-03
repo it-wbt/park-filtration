@@ -121,8 +121,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                   <p className="resource-filter-step-question">{step.problem}</p>
                   <p>{step.description}</p>
                   <Link className="resource-filter-step-product" href={step.href}>
-                    <span className="resource-filter-step-preview"><NextImage src={step.imageSrc} alt="" width={180} height={180} sizes="180px" /></span>
                     <span className="resource-filter-step-link-label">{step.linkLabel} <ArrowUpRight size={15} /></span>
+                    <span className="resource-filter-step-preview" aria-hidden="true"><NextImage src={step.imageSrc} alt="" width={180} height={180} sizes="180px" loading="eager" /></span>
                   </Link>
                 </div>
               </li>)}</ol>
