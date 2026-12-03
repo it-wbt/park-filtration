@@ -115,9 +115,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ? <ul className="resource-filter-cards">{resource.takeawayCards.map((card) => <li key={card.name}>
                 <h3>{card.name}</h3>
                 <span>{card.grades}</span>
+                <p className="resource-filter-cards-question">{card.problem}</p>
                 <p>{card.description}</p>
+                <Link href={card.href}>{card.linkLabel} <ArrowUpRight size={15} /></Link>
               </li>)}</ul>
               : resource.takeaways.map((text) => <p key={text}><Check size={17} />{text}</p>)}
+            {resource.takeawayAction && <div className="resource-takeaways-action">
+              <p>{resource.takeawayAction.text}</p>
+              <Link href={resource.takeawayAction.href}>{resource.takeawayAction.label} <ArrowUpRight size={16} /></Link>
+            </div>}
           </div>
           {resource.sections.map((section, index) => <section className="resource-article-section" id={`step-${index + 1}`} key={section.title}>
             <span className="resource-section-index">{String(index + 1).padStart(2, '0')}</span>
