@@ -28,8 +28,8 @@ const resourceSeo: Record<string, { title: string; description: string }> = {
     description: 'Explore PARK PET/PES paint booth filter media, ceiling filters and filter mats. Compare their listed roles, grades and roll or customer-specific cut options, then request a quote.',
   },
   'panel-pocket-hepa-air-filters': {
-    title: 'Panel, Pocket & HEPA Air Filters | Buyer Guide | PARK',
-    description: 'Compare panel, pocket and HEPA air filters for HVAC. Check listed EN 779 and ISO 16890 references, airflow, filter fit and how to verify PFA, PFAH or HV3 codes.',
+    title: 'Types of AHU Filters: Panel, Pocket & HEPA Guide | PARK',
+    description: 'Compare panel, pocket and HEPA AHU filter stages, grades, airflow and fit. Find the right panel pre-filter, pocket air filter or final-stage filter for your system.',
   },
   'bag-vs-cartridge-dust-collection': {
     title: 'Baghouse Filter Bags vs Cartridge Filters | PARK Guide',
@@ -108,8 +108,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="resource-article-layout">
         <article style={{ minWidth: 0 }}>
           <div className="resource-takeaways">
-            <span className="eyebrow">WHAT TO KEEP IN MIND</span>
-            {resource.takeaways.map((text) => <p key={text}><Check size={17} />{text}</p>)}
+            {resource.takeawayHeading
+              ? <h2 className="resource-takeaways-title">{resource.takeawayHeading}</h2>
+              : <span className="eyebrow">WHAT TO KEEP IN MIND</span>}
+            {resource.takeaways.map((text) => {
+              const labelEnd = resource.takeawayHeading ? text.indexOf(':') : -1;
+              return <p key={text}><Check size={17} /><span>{labelEnd > -1 ? <><strong>{text.slice(0, labelEnd + 1)}</strong>{text.slice(labelEnd + 1)}</> : text}</span></p>;
+            })}
           </div>
           {resource.sections.map((section, index) => <section className="resource-article-section" id={`step-${index + 1}`} key={section.title}>
             <span className="resource-section-index">{String(index + 1).padStart(2, '0')}</span>
