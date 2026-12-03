@@ -107,14 +107,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
       <div className="resource-article-layout">
         <article style={{ minWidth: 0 }}>
-          <div className="resource-takeaways">
+          <div className={`resource-takeaways${resource.takeawayCards ? ' resource-takeaways--cards' : ''}`}>
             {resource.takeawayHeading
               ? <h2 className="resource-takeaways-title">{resource.takeawayHeading}</h2>
               : <span className="eyebrow">WHAT TO KEEP IN MIND</span>}
-            {resource.takeaways.map((text) => {
-              const labelEnd = resource.takeawayHeading ? text.indexOf(':') : -1;
-              return <p key={text}><Check size={17} /><span>{labelEnd > -1 ? <><strong>{text.slice(0, labelEnd + 1)}</strong>{text.slice(labelEnd + 1)}</> : text}</span></p>;
-            })}
+            {resource.takeawayCards
+              ? <ul className="resource-filter-cards">{resource.takeawayCards.map((card) => <li key={card.name}>
+                <h3>{card.name}</h3>
+                <span>{card.grades}</span>
+                <p>{card.description}</p>
+              </li>)}</ul>
+              : resource.takeaways.map((text) => <p key={text}><Check size={17} />{text}</p>)}
           </div>
           {resource.sections.map((section, index) => <section className="resource-article-section" id={`step-${index + 1}`} key={section.title}>
             <span className="resource-section-index">{String(index + 1).padStart(2, '0')}</span>

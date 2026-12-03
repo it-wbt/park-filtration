@@ -2,6 +2,7 @@ export type BuyerResource = {
  slug:string; title:string; h1?:string; description:string; kicker:string; readTime:string;
  intro:string; takeaways:string[];
  takeawayHeading?:string;
+ takeawayCards?:{name:string;grades:string;description:string}[];
  sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption?:string;width:number;height:number};table?:{caption:string;headers:string[];rows:string[][]}}[];
  products:string[]; question:string; answer:string;
  faqs?:{question:string;answer:string}[];
@@ -194,11 +195,12 @@ export const buyerResources:BuyerResource[]=[
   description:'Compare panel, pocket and fine-filtration stages for industrial AHUs. Check grades, airflow, sealing and fit before sending a B2B enquiry.',
   kicker:'HVAC & CONTROLLED AIR',readTime:'5 min read',
   intro:'An AHU filter must match its job in the air-handling unit, not just the opening. Check the dust, required grade, airflow and seal at each stage. PARK lists panel, pocket and fine-filtration options for industrial and commercial air systems.',
-  takeawayHeading:'In 30 Seconds: How AHU Filtration Stages Work',
-  takeaways:[
-   'Stage 1 — Panel pre-filter: a G4 panel catches larger dust first. PARK also lists G2–G4 filter mats for pre-filtration; check which format your AHU uses.',
-   'Stage 2 — Pocket or bag AHU filter: M5–F9 and ISO 16890 options capture finer dust across a larger media area. Confirm pressure drop at your airflow before selection.',
-   'Stage 3 — Fine or HEPA filter: E10–H14 and U15 options serve the final stage where the system calls for high particle retention, such as cleanrooms and laboratories.',
+  takeawayHeading:'Where each AHU filter fits',
+  takeaways:[],
+  takeawayCards:[
+   {name:'Panel pre-filter',grades:'G4 panel',description:'Catches larger dust before it reaches coils or finer filters. If your AHU uses filter mats, PARK lists G2–G4 options.'},
+   {name:'Pocket filter',grades:'M5–F9 / ISO 16890',description:'Handles finer dust after pre-filtration. Check the filter’s pressure drop at your operating airflow.'},
+   {name:'Fine / HEPA filter',grades:'E10–H14 / U15',description:'Used where the final position calls for fine particle control, such as cleanrooms or laboratories. Match the housing and seal.'},
   ],
   sections:[
    {title:'Types of AHU filter: start with the air system',paragraphs:['Identify whether the filter serves an outdoor-air intake, railway ventilation, commercial AHU, paint booth or controlled production area. The housing and dust load determine which stage you need.','Record the existing filter reference, the stage being replaced and the performance required by the system designer. Match the selected assembly to those requirements.']},
