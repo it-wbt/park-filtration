@@ -283,7 +283,7 @@ export const buyerResources:BuyerResource[]=[
     table:{
      caption:'AHU filter stages and where they are used',
      compact:true,
-     headers:['AHU Stage','Grades','Main Job (Plain English)','Best Applications'],
+     headers:['AHU Stage','Grades','What it does','Best Applications'],
      rows:[
       ['Stage 1: Panel pre-filter at the intake','G4 panel or G2–G4 mat (EN 779)','Catches coarse dust to protect coils and downstream filters.','Commercial HVAC, railway ventilation'],
       ['Stage 2: Pocket (bag) filter for finer dust','M5–F9 (EN 779) or ISO 16890 options','Holds fine dust. Compare pressure drop and dust capacity at your specified conditions.','Hospitals, paint booths, industrial AHUs'],
