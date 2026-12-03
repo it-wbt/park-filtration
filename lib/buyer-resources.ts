@@ -6,7 +6,7 @@ export type BuyerResource = {
  takeawaySteps?:{name:string;grades:string;problem:string;description:string;href:string;linkLabel:string;imageSrc:string}[];
  takeawayAction?:{text:string;label:string;href:string};
  trustBlock?:{heading:string;text:string;links:{label:string;href:string}[]};
- sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption?:string;width:number;height:number};table?:{caption:string;headers:string[];rows:string[][]}}[];
+ sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption?:string;width:number;height:number;frameless?:boolean};table?:{caption:string;headers:string[];rows:string[][];compact?:boolean}}[];
  products:string[]; question:string; answer:string;
  faqs?:{question:string;answer:string}[];
  faqHeading?:string; faqQuestionHeadings?:boolean; hideSourceNote?:boolean;
@@ -197,31 +197,117 @@ export const buyerResources:BuyerResource[]=[
   h1:'Types of AHU Filters: How to Choose Panel, Pocket, or HEPA Stages',
   description:'Compare panel, pocket and fine-filtration stages for industrial AHUs. Check grades, airflow, sealing and fit before sending a B2B enquiry.',
   kicker:'HVAC & CONTROLLED AIR',readTime:'5 min read',
-  intro:'An AHU filter must match its job in the air-handling unit, not just the opening. Check the dust, required grade, airflow and seal at each stage. PARK lists panel, pocket and fine-filtration options for industrial and commercial air systems.',
-  takeawayHeading:'How the AHU filter stages work',
-  takeawayIntro:'The AHU filter stages move from larger dust to finer particles. For pre filter vs fine filter selection, start with the position and grade shown on your AHU drawing.',
+  intro:'Replacing an industrial AHU filter starts with one question: what does this stage need to catch? Follow the air from the intake to the final filter, then use the AHU drawing to match the filter grade, frame, seal and design airflow.',
+  takeawayHeading:'In 30 Seconds: How AHU Filtration Stages Work',
+  takeawayIntro:'The AHU filter stages move from larger dust to finer particles. Pre filter vs fine filter: the pre-filter protects downstream equipment, while the final filter meets the particle grade in your AHU specification.',
   takeaways:[],
   takeawaySteps:[
-   {name:'AHU pre-filter / panel filter',grades:'G4 panel; G2–G4 filter mats',problem:'Is larger dust reaching the coils or the next filter?',description:'Catches larger incoming dust first. PARK lists G4 panel filters and G2–G4 filter mats; confirm which format fits your AHU.',href:'/products/panel-filters',linkLabel:'View PARK panel filters',imageSrc:'/images/products/panel-filter.webp'},
-   {name:'Pocket / bag filter for AHU',grades:'M5–F9; ISO ePM10, ePM2.5 and ePM1 options',problem:'Does the next filter need to catch finer dust?',description:'The larger pocket area catches finer dust and holds more of it. Check the selected filter’s pressure drop at your airflow before assessing fan energy.',href:'/products/pocket-filters',linkLabel:'View PARK pocket filters',imageSrc:'/images/products/pocket-filter.webp'},
-   {name:'HEPA / fine filter',grades:'E10–H14; U15',problem:'Does a cleanroom or lab need a final filter grade?',description:'The final specified grade captures very fine particles. Confirm the housing and seal for cleanrooms, laboratories or pharmaceutical areas.',href:'/products/hepa-filters',linkLabel:'View PARK HEPA filters',imageSrc:'/images/products/hepa-filter.webp'},
+   {
+    name:'AHU pre-filter / panel filter',
+    grades:'G4 panel or G2–G4 filter mat',
+    problem:'How do I keep outdoor dust away from the coils?',
+    description:'Catch coarse dust and lint at the intake to protect coils and slow dust buildup on downstream filters.',
+    href:'/products/panel-filters',
+    linkLabel:'View PARK panel filters',
+    imageSrc:'/images/products/panel-filter.webp',
+   },
+   {
+    name:'Pocket / bag filter for AHU',
+    grades:'M5–F9 or ISO 16890 ePM10, ePM2.5 and ePM1 options',
+    problem:'How do I capture finer dust and reduce change-outs?',
+    description:'Extended pockets spread the dust load across more media. Compare pressure drop at the same airflow and dust-holding capacity at the same change-out limit to assess fan electricity and service life.',
+    href:'/products/pocket-filters',
+    linkLabel:'View PARK pocket filters',
+    imageSrc:'/images/products/pocket-filter.webp',
+   },
+   {
+    name:'HEPA / fine filter',
+    grades:'E10, E11, E12, H13, H14 and U15 (EN 1822)',
+    problem:'Which filter handles very fine particles at the final stage?',
+    description:'Match the specified final grade and housing seal for pharmaceutical cleanrooms, laboratories and medical equipment.',
+    href:'/products/hepa-filters',
+    linkLabel:'View PARK HEPA filters',
+    imageSrc:'/images/products/hepa-filter.webp',
+   },
   ],
   takeawayAction:{text:'Replacing an existing AHU filter? Share its drawing or photo, frame dimensions, required grade and airflow. Add pocket count and depth if it is a bag filter.',label:'Ask PARK to review your filter',href:'/contact'},
   sections:[
-   {title:'Types of AHU filter: match the stage to the dust problem',paragraphs:['If larger dust is reaching the coils, check the first filter. If finer dust is reaching later stages, review the pocket-filter position. If a cleanroom or lab needs final-stage filtration, use the grade shown in the system specification.','PARK offers panel, pocket and fine or HEPA filters for these different positions. The right replacement depends on the required grade, frame, seal and operating airflow. Share the existing filter label or drawing so the team can review the fit.']},
-   {title:'AHU pre filter: when a panel filter fits',paragraphs:['Panel filters use pleated synthetic media within a supporting frame. PARK lists metal or plastic frames and standard or special sizes. Applications include HVAC, railway ventilation, commercial buildings and cleanroom ventilation.','For a panel pre-filter, confirm width, height, depth, frame, seal, airflow and required grade. PARK lists G4 among panel grades; G2 and G3 appear in its filter-mat range.'],paragraphLinks:[{before:'Review PARK ',label:'panel filters',href:'/products/panel-filters',after:' for listed grades and frame options.'}]},
-   {title:'Pocket air filter: bag filter for AHU systems',paragraphs:['A pocket air filter has a larger media area than a flat panel. It holds dust as air moves through the pockets, making it a common second stage in an AHU. Confirm the selected filter’s pressure drop at the required airflow.','Check frame size, pocket count and depth. PARK lists hospitals, laboratories, paint booths and industrial ventilation among pocket-filter applications. An AHU pocket filter fits a different housing from an industrial dust-collection bag.'],paragraphLinks:[{before:'Review PARK ',label:'pocket filters',href:'/products/pocket-filters',after:' for the listed frame options and grade references.'}]},
-   {title:'HEPA AHU filter: confirm the final stage',paragraphs:['PARK lists E10, E11, E12, H13, H14 and U15 options under EN 1822, alongside ISO 29463 references. Choose the grade required for the system and request the selected assembly’s supporting test report.','Confirm housing, seal, dimensions and operating airflow so air passes through the filter rather than around it. PARK lists cleanrooms, laboratories, pharmacy and medical equipment among fine-filter applications.'],paragraphLinks:[{before:'See PARK ',label:'HEPA air filters',href:'/products/hepa-filters',after:' for the listed grade and seal options.'}]},
-   {title:'Compare panel, pocket and HEPA AHU filters',paragraphs:['The types of AHU filter below have different jobs. Use the equipment design to confirm which stages are installed and which class each stage needs.','Share the current arrangement, required airflow, acceptable pressure drop and maintenance plan with PARK before changing a filter grade or format.'],table:{caption:'AHU filter stages and where they are used',headers:['AHU Stage','Grades (EN 779 / ISO 16890 / EN 1822)','Main Benefit','Best Applications'],rows:[['Stage 1 — Panel Pre-Filter','G4 panel; G2–G4 filter mats','Catches larger dust before it reaches coils and later filters.','Commercial HVAC, railway ventilation'],['Stage 2 — Pocket (Bag) AHU Filter','M5–F9; ISO 16890 ePM10, ePM2.5 and ePM1 options','Catches finer dust across a larger media area; check pressure drop at your airflow.','Hospitals, paint booths, AHUs'],['Stage 3 — HEPA / Fine Filter','E10–H14, U15 (EN 1822)','Retains very fine particles at the final specified stage.','Cleanrooms, pharmacy, laboratories']]},checks:['Overall frame size, depth and sealing arrangement','Required airflow and acceptable pressure drop','Selected grade and filter-specific technical evidence','System drawing or existing part reference','Quantity and standard or custom format']},
+   {
+    title:'What do the different types of AHU filter do?',
+    paragraphs:[
+     'An air handling unit (AHU) draws in air, filters it and sends it through ductwork to the areas it serves. In a staged system, air can pass through a panel pre-filter first and a pocket filter next. The pre-filter catches larger dust before it loads the finer media.',
+     'A cleanroom or other controlled area may also need a final filter. Its position and grade come from the project’s filter schedule. For a replacement, record the filter position and copy the grade from that schedule.',
+    ],
+    illustration:{
+     src:'/images/ahu-filter-stages-horizontal.webp',
+     alt:'Left-to-right AHU airflow diagram. Incoming air passes through a panel pre-filter that catches coarse dust, a pocket filter that catches finer dust, and a HEPA filter if specified, before leaving as filtered air.',
+     caption:'Air moves left to right through an example AHU filter sequence. Check your AHU drawing for the required stages and the location of the final filter.',
+     width:1536,
+     height:1024,
+     frameless:true,
+    },
+   },
+   {
+    title:'AHU pre filter: protect coils and downstream filters',
+    paragraphs:[
+     'The Stage 1 AHU pre-filter catches coarse dust and lint at the intake. This keeps coils cleaner and slows dust buildup on higher-grade pocket and final filters.',
+     'PARK manufactures pleated synthetic panel filters with metal or plastic frames. For Stage 1, specify a G4 panel or a G2–G4 filter mat according to the AHU drawing. Match the width, height, depth, seal and design airflow before ordering.',
+    ],
+    paragraphLinks:[
+     {before:'Review PARK ',label:'panel filters',href:'/products/panel-filters',after:' for grades and frame options.'},
+     {before:'If the intake uses roll media or cut pads, review PARK ',label:'filter mats',href:'/products/filter-mats',after:'.'},
+    ],
+   },
+   {
+    title:'Bag filter for AHU systems: capture finer dust',
+    paragraphs:[
+     'A pocket air filter uses extended pockets to spread the dust load over more media. At the same airflow, a lower pressure drop reduces the resistance the fan works against. Higher dust-holding capacity extends the time between changes at a given pressure-drop limit. Use the selected filter’s test data at your design airflow to compare these benefits.',
+     'PARK manufactures synthetic pocket filters for applications including hospitals, paint booths and industrial ventilation. Confirm frame dimensions, pocket count and depth, and the required grade. An HVAC pocket filter fits an air handling unit. An industrial dust-collection bag filter fits a process dust collector.',
+    ],
+    paragraphLinks:[{before:'Review PARK ',label:'pocket filters',href:'/products/pocket-filters',after:' for frame and grade options.'}],
+   },
+   {
+    title:'HEPA AHU filter: match the final grade and seal',
+    paragraphs:[
+     'PARK manufactures fine filters for controlled air in pharmaceutical cleanrooms, laboratories and medical equipment. The EN 1822 range from E10 to U15 includes E10, E11, E12, H13, H14 and U15. PARK also offers grades under ISO 29463. Specify the exact grade and standard from the project and request the test report for your selected filter.',
+     'Match the filter dimensions and seal to the housing, then check the seal around the full frame. A sound seal directs air through the filter media and prevents bypass around the edges.',
+    ],
+    paragraphLinks:[{before:'See PARK ',label:'HEPA air filters',href:'/products/hepa-filters',after:' for grade and seal options.'}],
+   },
+   {
+    title:'Compare the whole filtration stage',
+    paragraphs:[
+     'Use this comparison to match each AHU position to its job. Check the drawing for the stages your system uses and the grade for each one.',
+     'Before changing filter grade or format, share the installed arrangement, required airflow and pressure-drop limit with PARK.',
+    ],
+    table:{
+     caption:'AHU filter stages and where they are used',
+     compact:true,
+     headers:['AHU Stage','Grades','Main Job (Plain English)','Best Applications'],
+     rows:[
+      ['Stage 1: Panel pre-filter at the intake','G4 panel or G2–G4 mat (EN 779)','Catches coarse dust to protect coils and downstream filters.','Commercial HVAC, railway ventilation'],
+      ['Stage 2: Pocket (bag) filter for finer dust','M5–F9 (EN 779) or ISO 16890 options','Holds fine dust. Compare pressure drop and dust capacity at your specified conditions.','Hospitals, paint booths, industrial AHUs'],
+      ['Stage 3: HEPA / fine filter at the final position','E10, E11, E12, H13, H14 and U15 (EN 1822)','Captures very fine particles, including particles smaller than one micron.','Pharmaceutical cleanrooms, laboratories, medical equipment'],
+     ],
+    },
+    checks:['Overall frame size, depth and sealing arrangement','Required airflow and acceptable pressure drop','Selected grade and filter-specific technical evidence','System drawing or existing part reference','Quantity and standard or custom format'],
+   },
+   {
+    title:'How do you know when an AHU filter needs replacing?',
+    paragraphs:[
+     'Measure pressure drop across each filter bank at the specified airflow. Record the reading after a filter change and compare later readings against the change-out limit in the approved filter or AHU documentation.',
+     'If airflow drops, inspect the intake filter and check the pressure drop at each stage to locate the restriction. If you find dust downstream, check for gaps around the frame, damaged media or a loose seal. Note what you find and share it with the filter schedule when you request a replacement.',
+    ],
+   },
   ],products:['panel-filter','pocket-filter','hepa-filter','filter-mats'],question:'Can I upgrade to a finer filter without changing anything else?',answer:'Suitability depends on the housing, airflow, fan capability, pressure-drop allowance and required grade. Share the current filter and system details so these can be checked before selecting a replacement.',
   faqs:[
-   {question:'What do PFA, PFAH, HV2 and HV3 mean on a pocket-filter specification?',answer:'PFA, PFAH, HV2 and HV3 are OEM pocket-filter reference codes used in buyer specifications. Share your frame dimensions, pocket count and depth, and required grade (G4–F9) so PARK’s engineering team can confirm whether a direct B2B replacement fits your AHU.'},
-   {question:'Which EN 779 or ISO 16890 class should I specify for a PARK pocket filter?',answer:'PARK lists EN 779 grades G4, M5, M6, F7, F8 and F9, plus ISO 16890 options ISO Coarse 75%, ePM10 55% and 70%, ePM2.5 65%, and ePM1 70% and 80%. Send the class written in your AHU specification and request test data for the selected filter.'},
-   {question:'Can I replace my pocket filter with a finer class?',answer:'Check the housing, seal, airflow, fan capacity and pressure-drop allowance against the required class. Share the existing filter reference and system requirements so the selected option can be confirmed.'},
-   {question:'What details should I send for a pocket-filter quotation?',answer:'Include the equipment model, current filter reference, frame dimensions, pocket depth and arrangement, required class, airflow, quantity and a drawing or photo if available.'},
+   {question:'Can PARK match a PFA, PFAH, HV2 or HV3 pocket filter?',answer:'Use the OEM pocket-filter reference code from your existing unit. Send that code, the frame dimensions, pocket count and depth, and required grade (G4–F9). PARK’s engineering team will check those details for a drop-in replacement.'},
+   {question:'Which EN 779 or ISO 16890 class should I specify for a PARK pocket filter?',answer:'PARK manufactures pocket filters in EN 779 grades G4, M5, M6, F7, F8 and F9, with ISO 16890 options including ISO Coarse 75%, ePM10 55% and 70%, ePM2.5 65%, and ePM1 70% and 80%. Specify the class and standard from your AHU drawing and request test data for the selected filter.'},
+   {question:'Can I replace my pocket filter with a finer class?',answer:'Check the housing, seal, design airflow, fan capacity and pressure-drop limit against the new grade. Send the existing filter reference and system requirements for a technical review.'},
+   {question:'What details should I send for a pocket-filter enquiry?',answer:'Include the equipment model, current filter reference, frame dimensions, pocket count and depth, required class, airflow and quantity. Attach a drawing or photo.'},
    {question:'Pre filter vs fine filter: which comes first in an AHU?',answer:'The pre filter catches larger incoming dust before the pocket or fine-filter position. A fine or HEPA filter serves the final specified particle grade. Check the AHU filter stages on your drawing before changing the filter order or class.'},
   ],hideSourceNote:true,
-  trustBlock:{heading:'PARK manufacturing and technical review',text:'Founded in 1997, PARK Group has more than 12 manufacturing plants in India and in-house laboratory testing. Its range includes synthetic nonwoven panel and pocket media plus micro-glass and synthetic fine-filter media. Review certificates for the named group sites and request test data for the selected filter.',links:[{label:'About PARK Group',href:'/about'},{label:'View plant certificates',href:'/certifications'}]},
+  trustBlock:{heading:'PARK manufacturing and in-house testing',text:'Founded in 1997, PARK Group operates 12+ manufacturing plants in India and uses in-house laboratory testing. PARK manufactures industrial filters with synthetic nonwoven and glass-fibre media options. Review the ISO certificates for individual plants.',links:[{label:'About PARK Group',href:'/about'},{label:'View plant certificates',href:'/certifications'}]},
   callToAction:{title:'Need to replace an AHU filter?',description:'Send the current filter reference or drawing, frame dimensions, airflow and required grade. Include pocket count and depth for a bag filter so PARK can review the fit and suitable product range.',label:'Send your AHU filter details',href:'/contact'},
  },
  {

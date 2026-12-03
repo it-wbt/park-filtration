@@ -29,7 +29,7 @@ const resourceSeo: Record<string, { title: string; description: string }> = {
   },
   'panel-pocket-hepa-air-filters': {
     title: 'Types of AHU Filters: Panel, Pocket & HEPA Guide | PARK',
-    description: 'Compare panel, pocket and HEPA AHU filter stages, grades, airflow and fit. Find the right panel pre-filter, pocket air filter or final-stage filter for your system.',
+    description: 'Compare panel, pocket and HEPA AHU filter stages for industrial systems. Match the filter grade, airflow, pressure drop and housing seal before ordering.',
   },
   'bag-vs-cartridge-dust-collection': {
     title: 'Baghouse Filter Bags vs Cartridge Filters | PARK Guide',
@@ -143,7 +143,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 : <Link href={link.href}>{link.label}</Link>}
               {link.after}
             </p>)}
-            {section.table && <div className="resource-table-scroll" role="region" aria-label={section.table.caption} tabIndex={0}>
+            {section.table && <div className={section.table.compact ? 'resource-table-scroll resource-table-scroll--compact' : 'resource-table-scroll'} role="region" aria-label={section.table.caption} tabIndex={0}>
               <table className="resource-table">
                 <caption>{section.table.caption}</caption>
                 <thead><tr>{section.table.headers.map((header) => <th scope="col" key={header}>{header}</th>)}</tr></thead>
@@ -157,14 +157,25 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {section.checks && <ul className="resource-checklist">{section.checks.map((check) => <li key={check}><Check size={16} />{check}</li>)}</ul>}
             {section.numberedChecks && <ol className="resource-checklist">{section.numberedChecks.map((check, itemIndex) => <li key={check}><span aria-hidden="true">{itemIndex + 1}.</span>{check}</li>)}</ol>}
             {section.productLink && <Link className="underlined-link" href={section.productLink.href}>{section.productLink.label} <ArrowUpRight size={16} /></Link>}
-            {section.illustration && <figure className="resource-table-scroll">
+            {section.illustration && <figure className={section.illustration.frameless ? 'resource-illustration' : 'resource-table-scroll'}>
               {section.illustration.mobileSrc
                 ? <picture>
                   <source media="(max-width: 760px)" srcSet={section.illustration.mobileSrc} width={360} height={510} />
                   <img src={section.illustration.src} alt={section.illustration.alt} width={section.illustration.width} height={section.illustration.height} style={{ width: '100%', height: 'auto' }} />
                 </picture>
-                : <NextImage src={section.illustration.src} alt={section.illustration.alt} width={section.illustration.width} height={section.illustration.height} sizes="(max-width: 760px) 90vw, 620px" style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }} />}
-              {section.illustration.caption && <figcaption className="resource-source-note" style={{ padding: '12px 18px', margin: 0, background: '#f6f9f8' }}>{section.illustration.caption}</figcaption>}
+                : <NextImage
+                  src={section.illustration.src}
+                  alt={section.illustration.alt}
+                  width={section.illustration.width}
+                  height={section.illustration.height}
+                  sizes={section.illustration.frameless ? '(max-width: 580px) 88vw, 520px' : '(max-width: 760px) 90vw, 620px'}
+                  style={{ maxWidth: '100%', height: 'auto', margin: '0 auto' }}
+                />}
+              {section.illustration.caption && (
+                section.illustration.frameless
+                  ? <figcaption>{section.illustration.caption}</figcaption>
+                  : <figcaption className="resource-source-note" style={{ padding: '12px 18px', margin: 0, background: '#f6f9f8' }}>{section.illustration.caption}</figcaption>
+              )}
             </figure>}
           </section>)}
           <section className="resource-question">
