@@ -60,10 +60,10 @@ export const productLandings: Record<string, ProductLandingContent> = {
   },
   'pocket-filters': {
     slug: 'pocket-filters', baseSlug: 'pocket-filter',
-    title: 'Pocket Air Filter Manufacturer in India | PARK',
-    description: 'Specify a pocket air filter or replacement bag filter for an AHU. Compare EN 779 and ISO 16890 options, frame sizes and pocket depths.',
+    title: 'Industrial HVAC Pocket Air Filter Manufacturer India | PFA, PFAH, HV2 & HV3',
+    description: 'B2B OEM manufacturer of synthetic HVAC pocket filters. PARK lists ISO 16890 and EN 779 options; submit your filter code, drawing and airflow for grade and fit review.',
     h1: 'Pocket Air Filters for Industrial HVAC and AHUs',
-    intro: 'PARK manufactures synthetic pocket air filters with metal or plastic frames. If you need a replacement bag filter for an AHU, share the filter label, frame size, pocket count and depth, required grade and design airflow. For an OEM or bulk enquiry, include the drawing and quantity.',
+    intro: 'PARK manufactures synthetic pocket filters for industrial HVAC and air handling units. The catalogue lists ISO 16890 and EN 779 classification options, metal or plastic frames, and standard or special sizes. Share the required class, airflow, dimensions, pocket layout and quantity. Buyer-supplied series codes need confirmation against the original label and drawing.',
     sections: [
       { title: 'What Is a Pocket Air Filter and How Does It Work?', paragraphs: [
         'A pocket air filter is an HVAC filter with flexible media formed into pockets on a supporting frame. Air passes through the media, which retains particles. Pocket depth, layout, grade, frame and airflow affect selection; the word “pocket” alone states neither efficiency nor pressure drop.',

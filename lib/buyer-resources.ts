@@ -5,6 +5,8 @@ export type BuyerResource = {
  takeawayIntro?:string;
  takeawaySteps?:{name:string;grades:string;problem:string;description:string;href:string;linkLabel:string;imageSrc:string}[];
  takeawayAction?:{text:string;label:string;href:string};
+ directAnswer?:{heading:string;text:string};
+ topTable?:{caption:string;headers:string[];rows:string[][]};
  trustBlock?:{heading:string;text:string;links:{label:string;href:string}[]};
  sections:{title:string;paragraphs:string[];checks?:string[];numberedChecks?:string[];productLink?:{href:string;label:string};paragraphLinks?:{before:string;label:string;href:string;after?:string;external?:boolean}[];illustration?:{src:string;mobileSrc?:string;alt:string;caption?:string;width:number;height:number;frameless?:boolean};table?:{caption:string;headers:string[];rows:string[][];compact?:boolean}}[];
  products:string[]; question:string; answer:string;
@@ -193,13 +195,19 @@ export const buyerResources:BuyerResource[]=[
   },
  },
  {
-  slug:'panel-pocket-hepa-air-filters',title:'Types of AHU Filters: Panel, Pocket & HEPA Guide',
-  h1:'Types of AHU Filters: How to Choose Panel, Pocket, or HEPA Stages',
-  description:'Compare panel, pocket and fine-filtration stages for industrial AHUs. Check grades, airflow, sealing and fit before sending a B2B enquiry.',
+  slug:'panel-pocket-hepa-air-filters',title:'Panel vs Pocket vs HEPA Filters: HVAC Selection Chart',
+  h1:'Panel vs Pocket vs HEPA Filters: HVAC Selection Chart',
+  description:'Compare panel, pocket and HEPA air filters for industrial AHUs by stage, classification standard, particle target, pressure drop and system fit.',
   kicker:'HVAC & CONTROLLED AIR',readTime:'5 min read',
-  intro:'Replacing an industrial AHU filter starts with one question: what does this stage need to catch? Follow the air from the intake to the final filter, then use the AHU drawing to match the filter grade, frame, seal and design airflow.',
+  intro:'For an industrial air handling unit (AHU), choose panel, pocket and HEPA filters by the stage and class specified for the system. Keep ISO 16890 and EN 1822 references distinct, then confirm the selected filter’s pressure drop, dimensions, seal and airflow before changing the arrangement.',
+  directAnswer:{heading:'How do panel, pocket and HEPA filters differ in an AHU?',text:'Panel filters typically serve as the upstream coarse stage, pocket filters provide a larger media area for finer general-ventilation filtration, and HEPA filters are installed where the specified final particle classification requires them. Select each stage from the AHU schedule; verify the exact grade, pressure drop at design airflow, dimensions, seal and housing suitability before changing a filter.'},
+  topTable:{caption:'Panel, pocket and HEPA air filters: compare by AHU stage and project specification',headers:['Filter type','Catalogue-listed classification references','Particle target','Pressure drop','Typical AHU stage'],rows:[
+   ['Panel filter','ISO Coarse 75% and EN 779 references including G4 are listed separately; do not infer a direct conversion.','Coarser airborne dust at the pre-filter position, as specified in the AHU schedule.','Request data for the selected size, grade and design airflow.','Upstream or intake pre-filter where the AHU schedule specifies it.'],
+   ['Pocket filter','ISO Coarse 75%, ePM10 55% / 70%, ePM2.5 65%, ePM1 70% / 80%; EN 779 G4, M5, M6, F7, F8 and F9 are listed separately.','General-ventilation particle class required by the project; use the stated ISO or EN reference.','Request data for the selected pocket configuration and design airflow.','Intermediate or fine-filtration stage where specified in the AHU schedule.'],
+   ['HEPA filter','EN 1822 classes E10, E11, E12, H13, H14 and U15 are listed; H13 and H14 are shown here as examples, not the full range.','Very fine particles at the specified final filtration class; confirm the required test evidence.','Confirm filter-specific data at the required airflow and housing arrangement.','Final filtration position in a housing designed for the selected filter and seal.'],
+  ]},
   takeawayHeading:'In 30 Seconds: How AHU Filtration Stages Work',
-  takeawayIntro:'The AHU filter stages move from larger dust to finer particles. Pre filter vs fine filter: the pre-filter protects downstream equipment, while the final filter meets the particle grade in your AHU specification.',
+  takeawayIntro:'The AHU filter stages move from larger dust toward the final particle class. A pre-filter protects downstream stages; the specified final filter meets the project’s required classification.',
   takeaways:[],
   takeawaySteps:[
    {
@@ -213,7 +221,7 @@ export const buyerResources:BuyerResource[]=[
    },
    {
     name:'Pocket / bag filter for AHU',
-    grades:'M5–F9 or ISO 16890 ePM10, ePM2.5 and ePM1 options',
+    grades:'ISO 16890 and EN 779 options are listed separately; confirm the required reference.',
     problem:'How do I capture finer dust and reduce change-outs?',
     description:'Extended pockets spread the dust load across more media. Compare pressure drop at the same airflow and dust-holding capacity at the same change-out limit to assess fan electricity and service life.',
     href:'/products/pocket-filters',
@@ -222,7 +230,7 @@ export const buyerResources:BuyerResource[]=[
    },
    {
     name:'HEPA / fine filter',
-    grades:'E10, E11, E12, H13, H14 and U15 (EN 1822)',
+    grades:'EN 1822 options include E10, E11, E12, H13, H14 and U15.',
     problem:'Which filter handles very fine particles at the final stage?',
     description:'Match the specified final grade and housing seal for pharmaceutical cleanrooms, laboratories and medical equipment.',
     href:'/products/hepa-filters',
@@ -277,20 +285,11 @@ export const buyerResources:BuyerResource[]=[
    {
     title:'Compare the whole filtration stage',
     paragraphs:[
-     'Use this comparison to match each AHU position to its job. Check the drawing for the stages your system uses and the grade for each one.',
-     'Before changing filter grade or format, share the installed arrangement, required airflow and pressure-drop limit with PARK.',
+     'Use the comparison above to match each AHU position to the project specification. PARK’s catalogue lists ISO 16890 and EN 779 options for panel and pocket filters, and EN 1822 and ISO 29463 options for HEPA filters. These references are listed separately; do not assume a direct grade conversion.',
+     'Before changing filter grade or format, share the installed arrangement, required airflow and pressure-drop limit with PARK. Confirm media construction for the selected filter rather than assuming a listed material applies to every grade.',
     ],
-    table:{
-     caption:'AHU filter stages and where they are used',
-     compact:true,
-     headers:['AHU Stage','Grades','What it does','Best Applications'],
-     rows:[
-      ['Stage 1: Panel pre-filter at the intake','G4 panel or G2–G4 mat (EN 779)','Catches coarse dust to protect coils and downstream filters.','Commercial HVAC, railway ventilation'],
-      ['Stage 2: Pocket (bag) filter for finer dust','M5–F9 (EN 779) or ISO 16890 options','Holds fine dust. Compare pressure drop and dust capacity at your specified conditions.','Hospitals, paint booths, industrial AHUs'],
-      ['Stage 3: HEPA / fine filter at the final position','E10, E11, E12, H13, H14 and U15 (EN 1822)','Captures very fine particles, including particles smaller than one micron.','Pharmaceutical cleanrooms, laboratories, medical equipment'],
-     ],
-    },
     checks:['Overall frame size, depth and sealing arrangement','Required airflow and acceptable pressure drop','Selected grade and filter-specific technical evidence','System drawing or existing part reference','Quantity and standard or custom format'],
+    paragraphLinks:[{before:'Send the AHU drawing and filter requirements through the ',label:'contact form',href:'/contact',after:' for a product-specific review.'},{before:'Review PARK’s ',label:'nonwoven filtration media',href:'/filtration-media',after:' page for the listed materials and processes.'}],
    },
    {
     title:'How do you know when an AHU filter needs replacing?',
@@ -301,34 +300,43 @@ export const buyerResources:BuyerResource[]=[
    },
   ],products:['panel-filter','pocket-filter','hepa-filter','filter-mats'],question:'Can I upgrade to a finer filter without changing anything else?',answer:'Suitability depends on the housing, airflow, fan capability, pressure-drop allowance and required grade. Share the current filter and system details so these can be checked before selecting a replacement.',
   faqs:[
-   {question:'Can PARK match a PFA, PFAH, HV2 or HV3 pocket filter?',answer:'Use the OEM pocket-filter reference code from your existing unit. Send that code, the frame dimensions, pocket count and depth, and required grade (G4–F9). PARK’s engineering team will check those details for a drop-in replacement.'},
-   {question:'Which EN 779 or ISO 16890 class should I specify for a PARK pocket filter?',answer:'PARK manufactures pocket filters in EN 779 grades G4, M5, M6, F7, F8 and F9, with ISO 16890 options including ISO Coarse 75%, ePM10 55% and 70%, ePM2.5 65%, and ePM1 70% and 80%. Specify the class and standard from your AHU drawing and request test data for the selected filter.'},
-   {question:'Can I replace my pocket filter with a finer class?',answer:'Check the housing, seal, design airflow, fan capacity and pressure-drop limit against the new grade. Send the existing filter reference and system requirements for a technical review.'},
-   {question:'What details should I send for a pocket-filter enquiry?',answer:'Include the equipment model, current filter reference, frame dimensions, pocket count and depth, required class, airflow and quantity. Attach a drawing or photo.'},
-   {question:'Pre filter vs fine filter: which comes first in an AHU?',answer:'The pre filter catches larger incoming dust before the pocket or fine-filter position. A fine or HEPA filter serves the final specified particle grade. Check the AHU filter stages on your drawing before changing the filter order or class.'},
+   {question:'How do panel, pocket and HEPA filters differ in an AHU?',answer:'A panel filter is commonly used as an upstream pre-filter, a pocket filter as a general-ventilation fine-filter stage, and a HEPA filter where the design specifies a final high-efficiency class. Follow the AHU schedule and verify filter, housing and airflow data.'},
+   {question:'How should I compare ISO 16890 and EN 1822 classifications?',answer:'Use the classification standard specified for the filter position. PARK lists ISO 16890 and EN 779 references for panel and pocket filters, and EN 1822 and ISO 29463 references for HEPA filters. Do not assume a direct conversion between standards.'},
+   {question:'How can I compare pressure drop across AHU filters?',answer:'Request pressure-drop data for the selected filter at the design airflow and compare filters under the same conditions. Confirm the allowable limit with the AHU schedule and system designer.'},
+   {question:'What should an OEM include in an AHU filter enquiry?',answer:'Provide the AHU model or drawing, filter stage, dimensions, required grade and standard, design airflow, allowable pressure drop, seal details and quantity. Include the existing filter label or reference when available.'},
   ],hideSourceNote:true,
   trustBlock:{heading:'PARK manufacturing and in-house testing',text:'Founded in 1997, PARK Group operates 12+ manufacturing plants in India and uses in-house laboratory testing. PARK manufactures industrial filters with synthetic nonwoven and glass-fibre media options. Review the ISO certificates for individual plants.',links:[{label:'About PARK Group',href:'/about'},{label:'View plant certificates',href:'/certifications'}]},
   callToAction:{title:'Need to replace an AHU filter?',description:'Send the current filter reference or drawing, frame dimensions, airflow and required grade. Include pocket count and depth for a bag filter so PARK can review the fit and suitable product range.',label:'Send your AHU filter details',href:'/contact'},
  },
  {
-  slug:'bag-vs-cartridge-dust-collection',title:'Bag vs Cartridge Filters for Industrial Dust Collection',
-  description:'Compare industrial bag and cartridge filter formats. Learn which dust, temperature, media and collector details to confirm before requesting a quotation.',
+  slug:'bag-vs-cartridge-dust-collection',title:'Baghouse vs Cartridge Filters: Industrial Selection Guide',
+  h1:'Baghouse Filter vs. Cartridge Dust Collector: Industrial Selection Guide',
+  description:'Compare baghouse bags and cartridge filters for dust type, airflow, temperature, cleaning, footprint and collector fit. For industrial B2B teams.',
   kicker:'INDUSTRIAL DUST COLLECTION',readTime:'5 min read',
-  intro:'Dust collection is a process-equipment decision. A bag and a cartridge both retain particles, but their construction and mounting need to match the collector and the process. Start with the dust characteristics and equipment details, then confirm the media and assembly.',
+  intro:'Baghouse filter bags and cartridge dust collector filters differ in shape, media area, mounting and collector requirements. The better fit depends on dust behavior, airflow, temperature, cleaning method and available space. Compare data for the actual collector and operating conditions, then confirm dimensions, media and fit before specifying a replacement.',
+  directAnswer:{heading:'How do baghouse filter bags compare with cartridge filters?',text:'Baghouse filter bags and cartridge dust collector filters differ in shape, media area, mounting and collector requirements. The better fit depends on dust behavior, airflow, temperature, cleaning method and available space. Compare data for the actual collector and operating conditions, then confirm dimensions, media and fit before specifying a replacement.'},
+  topTable:{caption:'Industrial baghouse filter bags vs cartridge dust collector filters',headers:['Selection factor','Baghouse filter bags','Cartridge dust collector filters'],rows:[
+   ['Form and collector fit','Tubular bag assembly; confirm length, diameter, support and mounting.','Pleated element; confirm dimensions, end-cap, seal and collector mounting.'],
+   ['Airflow and sizing','Confirm collector airflow, filter area and design air-to-cloth ratio.','Confirm collector airflow, element count, filter area and operating limits.'],
+   ['Dust characteristics','Describe particle size, loading, moisture, stickiness and abrasiveness; verify the selected media.','Describe particle size, loading, moisture, stickiness and abrasiveness; verify the selected media and cleaning arrangement.'],
+   ['Operating temperature','Confirm the process conditions and limits for the selected bag medium and assembly.','Confirm the process conditions and limits for the selected cartridge medium and assembly.'],
+   ['Footprint and access','Check housing space, access for bag removal and replacement clearance.','Check housing space, access for element removal and replacement clearance.'],
+   ['Pressure drop and cleaning','Request data for the selected bag and collector at the specified airflow and cleaning conditions.','Request data for the selected cartridge and collector at the specified airflow and cleaning conditions.'],
+  ]},
   takeaways:['Choose for the collector, not the product name alone.','Dust properties and operating conditions guide media selection.','Neither format is a universal replacement for the other.'],
   sections:[
    {title:'Understand the dust and the collection point',paragraphs:['Describe where the dust is generated: cement handling, power generation, chemical processing, metalworking, powder handling or another production process. Include whether conditions vary during start-up, normal operation or cleaning.','Record the dust characteristics and the operating information you have. If the process has a documented fire, combustible-dust or other safety requirement, include that specification in the enquiry so equipment and media suitability can be assessed by the responsible system specialist.']},
    {title:'Industrial bag filters: media shaped for the collector',paragraphs:['PARK lists industrial bag filters for continuous industrial dust collection. The catalogue includes PET, PPS, PTFE, glass fibre, aramid, polypropylene, homopolymer acrylic and P84 media options. Availability of a material does not confirm its suitability for a particular process.','A bag assembly needs the correct dimensions, mounting, ring and supporting arrangement. Share a drawing or existing part details. Confirm the selected medium against the actual process conditions rather than assuming all listed media have the same operating limits.'],paragraphLinks:[{before:'Review the ',label:'industrial dust-collector bag filters',href:'/products/industrial-bag-filters',after:' page for the listed media and frame options.'}]},
    {title:'Cartridge filters: match the collector',paragraphs:['PARK lists cartridge filters for industrial dust collection and high-dust-load applications, including cement, steel and metals, power plants, chemical processing and general manufacturing.','Confirm the selected cartridge construction with our team. The fit and performance depend on the collector design, dust load, cleaning method and chosen media. Confirm the mounting and seal as well as the overall diameter and length.'],paragraphLinks:[{before:'Review PARK ',label:'industrial dust collector cartridge filters',href:'/products/cartridge-filter',after:' and send the collector model for a fit check.'}]},
-   {title:'Compare what the collector can actually accept',paragraphs:['A bag collector and a cartridge collector can have different mounting and cleaning arrangements. A filter that appears similar may still be incompatible with the support, end cap, seal or available installation clearance.','Provide the collector manufacturer or model where known, the existing filter reference and the cleaning arrangement. Ask for a confirmed assembly rather than treating the two formats as interchangeable. An HVAC pocket filter is also a separate product family, despite the similar bag-shaped appearance.'],table:{caption:'Filter bags and cartridge filters: collector-specific comparison',headers:['Selection factor','Filter bags (woven/nonwoven felt as specified)','Pleated cartridge filters (construction to confirm)'],rows:[['Maximum operating temperature (°C)','No universal limit stated; confirm the selected bag medium and collector conditions.','No universal limit stated; confirm the selected cartridge medium and collector conditions.'],['Dust load capacity','PARK lists bag filters for continuous, high-dust-load applications; verify the chosen assembly.','PARK lists cartridge filters for high-dust-load applications; verify the chosen assembly.'],['Collector footprint','Depends on collector design and required media area; request equipment dimensions.','Depends on collector design and required media area; request equipment dimensions.'],['Filter changeout time','No universal time stated; check access, mounting and site procedure.','No universal time stated; check access, mounting and site procedure.'],['Air-to-cloth ratio and pulse-jet cleaning','Request collector design ratio and cleaning-system details.','Request collector design ratio and cleaning-system details.']]},paragraphLinks:[{before:'Use the ',label:'dust collector filter bag selection guide',href:'/resources/dust-collector-filter-bag-selection',after:' to prepare bag media and fit details.'}]},
+   {title:'Compare what the collector can actually accept',paragraphs:['A bag collector and a cartridge collector can have different mounting and cleaning arrangements. A filter that appears similar may still be incompatible with the support, end cap, seal or available installation clearance.','Use the comparison above as an RFQ checklist. Provide the collector manufacturer or model, existing filter reference and cleaning arrangement, then confirm the assembly rather than treating the two formats as interchangeable. An HVAC pocket filter is a separate product family, despite the similar bag-shaped appearance.'],paragraphLinks:[{before:'Use the ',label:'dust collector filter bag selection guide',href:'/resources/dust-collector-filter-bag-selection',after:' to prepare bag media and fit details.'},{before:'Share your drawing and process details through the ',label:'contact page',href:'/contact',after:' for a product-specific review.'},{before:'Review PARK’s ',label:'filtration media overview',href:'/filtration-media',after:' for listed materials and processes.'}]},
    {title:'Build a complete enquiry',paragraphs:['The quotation should identify both the assembly and the process conditions. This gives the team a useful basis for selecting an available medium and confirming the construction.','Plan inspection and replacement around the equipment guidance and operating evidence. Dust loads and conditions vary; a catalogue description cannot establish a fixed service interval for every site.'],checks:['Dust or process description and collector model','Existing filter dimensions, mounting and seal details','Temperature and relevant chemical exposure','Flow requirement and pressure conditions, if available','Cleaning method, quantity and an existing drawing'],paragraphLinks:[{before:'For a cartridge replacement, send the existing element details with a ',label:'cartridge filter enquiry',href:'/products/cartridge-filter',after:'.'}]},
   ],products:['bag-filter','cartridge-filter'],question:'Which format lasts longer?',answer:'Service life depends on the selected media, dust load, operating conditions, cleaning arrangement and maintenance. A universal bag-versus-cartridge life comparison would be misleading. Compare the assemblies under the conditions of your collector.',
   callToAction:{title:'Review your dust collector specification',description:'Share the collector model, dust, current filter drawing, temperature and cleaning arrangement for a product-specific review.',label:'Request Industrial Dust Filter Audit / Quote',href:'/contact'},
   faqs:[
-   {question:'Can used baghouse filter bags be recycled or reused?',answer:'PARK’s product catalogue lists filter-bag media but does not state whether a used bag can be recycled, cleaned or reused. Confirm the selected medium and the dust it has collected with the filter supplier and your responsible waste handler before choosing a disposal route.'},
-   {question:'Are baghouse bags more recyclable than cartridge filters?',answer:'The PARK product information does not establish recyclability for either format. Ask about the composition and handling requirements of the specific used filter rather than assuming recyclability from the bag or cartridge format.'},
-   {question:'Can a cartridge filter replace a bag in the same dust collector?',answer:'Bag and cartridge formats are not interchangeable by default. Confirm the collector design, mounting, seal, clearance, cleaning arrangement and selected media before specifying a replacement.'},
-   {question:'What details should I send for a baghouse bag or cartridge quotation?',answer:'Include the collector make and model, current filter reference, dimensions, mounting and seal, cleaning method, dust or process description, temperature, relevant chemical exposure, quantity and any available drawing.'},
+   {question:'How do I choose between baghouse and cartridge dust collector filters?',answer:'Start with the collector design, dust characteristics, airflow, process conditions, cleaning method and available space. Confirm the selected filter assembly and media against the equipment specification rather than choosing by format name alone.'},
+   {question:'Can a cartridge filter replace a bag in the same dust collector?',answer:'Not by default. Confirm collector compatibility, mounting, support, seal, clearance, cleaning arrangement and the selected media before specifying a replacement.'},
+   {question:'How should I compare airflow and pressure drop?',answer:'Use product-specific data at the required airflow and collector conditions. For bag collectors, confirm the design air-to-cloth ratio; for cartridges, check the collector and element configuration. Compare values under the same operating conditions.'},
+   {question:'What should an industrial dust filter RFQ include?',answer:'Include the collector make and model, existing filter reference, dimensions, mounting and seal, airflow, dust description and loading, process temperature, cleaning method, quantity and available drawing.'},
   ]
  },
  {

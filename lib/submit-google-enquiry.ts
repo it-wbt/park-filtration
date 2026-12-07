@@ -1,4 +1,5 @@
 export type GoogleEnquiry = {name: string; email: string; phone: string; message: string; product?: string; website?: string};
+export const salesEmail = 'sales@parknonwoven.com';
 export const googleEnquiryEndpoint=process.env.NEXT_PUBLIC_GOOGLE_ENQUIRY_URL || 'https://script.google.com/macros/s/AKfycbzFzTpdcN-nm45LYeysTsBj3HEcUYT-BskK2Cv7SmAiMcp7ELS00txWFG2lBfiQdlC7/exec';
 
 // Post directly from the browser to Apps Script. The hidden iframe lets us

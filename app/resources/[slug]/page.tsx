@@ -28,12 +28,12 @@ const resourceSeo: Record<string, { title: string; description: string }> = {
     description: 'Explore PARK PET/PES paint booth filter media, ceiling filters and filter mats. Compare their listed roles, grades and roll or customer-specific cut options, then request a quote.',
   },
   'panel-pocket-hepa-air-filters': {
-    title: 'Types of AHU Filters: Panel, Pocket & HEPA Guide | PARK',
-    description: 'Compare panel, pocket and HEPA AHU filter stages for industrial systems. Match the filter grade, airflow, pressure drop and housing seal before ordering.',
+    title: 'Panel vs Pocket vs HEPA Filters: HVAC Selection Chart',
+    description: 'Compare panel, pocket and HEPA air filters for industrial AHUs by stage, classification standard, particle target, pressure drop and system fit.',
   },
   'bag-vs-cartridge-dust-collection': {
-    title: 'Baghouse Filter Bags vs Cartridge Filters | PARK Guide',
-    description: 'Compare industrial dust-collector bags and cartridge filters by fit, media and process. Learn what to confirm before asking about reuse or recycling.',
+    title: 'Baghouse vs Cartridge Filters: Industrial Selection Guide',
+    description: 'Compare baghouse bags and cartridge filters for dust type, airflow, temperature, cleaning, footprint and collector fit. For industrial B2B teams.',
   },
   'dust-collector-filter-bag-selection': {
     title: 'Dust Collector Filter Bag Selection | PARK Filtration',
@@ -80,15 +80,20 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   };
   const faqs = resource.faqs ?? [{ question: resource.question, answer: resource.answer }];
   const faqSchema = faqPageSchema(faqs);
-  const articleSchema = slug === batteryGuideSlug ? {
+  const articleImage: Record<string, string> = {
+    [batteryGuideSlug]: '/images/products/battery-air-filter.webp',
+    'panel-pocket-hepa-air-filters': '/images/ahu-filter-stages-horizontal.webp',
+    'bag-vs-cartridge-dust-collection': '/images/products/bag-filter.webp',
+  };
+  const articleSchema = articleImage[slug] ? {
     '@context': 'https://schema.org',
     '@type': 'Article',
     '@id': `${siteUrl}/resources/${slug}#article`,
     headline: resource.h1 ?? resource.title,
-    description: resourceSeo[slug].description,
+    description: resourceSeo[slug]?.description ?? resource.description,
     url: `${siteUrl}/resources/${slug}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/resources/${slug}#webpage` },
-    image: `${siteUrl}/images/products/battery-air-filter.webp`,
+    image: `${siteUrl}${articleImage[slug]}`,
     author: { '@type': 'Organization', name: 'PARK Nonwoven Filtration', url: siteUrl },
     publisher: { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'PARK Nonwoven Filtration', url: siteUrl },
   } : null;
@@ -102,7 +107,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="resource-article-header">
         <div className="eyebrow">{resource.kicker} / {resource.readTime}</div>
         <h1>{resource.h1 ?? resource.title}</h1>
-        {slug === 'bag-vs-cartridge-dust-collection' && <div className="resource-direct-answer"><h2>What is the difference between a baghouse filter and a cartridge dust collector?</h2><p>A baghouse uses long filter bags; a cartridge collector uses cartridge elements. PARK lists both for industrial dust collection, but mounting and media must match the collector. Compare air-to-cloth ratio, footprint, operating temperature and pulse-jet cleaning performance using actual equipment and filter data before choosing.</p></div>}
+        {resource.directAnswer && <div className="resource-direct-answer"><h2>{resource.directAnswer.heading}</h2><p>{resource.directAnswer.text}</p></div>}
+        {resource.topTable && <div className="resource-table-scroll resource-top-comparison" role="region" aria-label={resource.topTable.caption} tabIndex={0}><table className="resource-table"><caption>{resource.topTable.caption}</caption><thead><tr>{resource.topTable.headers.map((header)=><th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{resource.topTable.rows.map((row,rowIndex)=><tr key={rowIndex}>{row.map((cell,cellIndex)=>cellIndex===0?<th scope="row" key={cellIndex}>{cell}</th>:<td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}
         <p className="lead">{resource.intro}</p>
       </div>
       <div className="resource-article-layout">

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import useEnquirySend from './useEnquirySend';
 import { ArrowUpRight, UserRound, Mail, Send, Check, MessageSquareText, X, CircleCheck } from 'lucide-react';
 import { formatEnquiryContext } from '../lib/enquiry-context';
+import { salesEmail } from '../lib/submit-google-enquiry';
 
 export default function Contact({id = 'contact', product}: {id?: string; product?: string} = {}){
   const [message,setMessage]=useState('');const [showSuccess,setShowSuccess]=useState(false);const {status,error,send,reset}=useEnquirySend();
@@ -11,7 +12,7 @@ export default function Contact({id = 'contact', product}: {id?: string; product
   return <section id={id} className="contact-section section contact-shared">
     <div className="contact-introduction"><div className="eyebrow">TELL US YOUR FILTRATION PROBLEM</div><h2>Need help choosing?<br/>Talk to PARK.</h2><p>Whether you are replacing a filter or selecting one for a new system, tell us what you need to remove and how your equipment works. We can discuss suitable product options and the details needed for your enquiry.</p>
       <div className="contact-topics">{['Find a filter for your application','Discuss dimensions and custom formats','Explore media and grade options'].map(text=><div key={text}><span><Check size={15}/></span>{text}</div>)}</div>
-      <a className="contact-email" href="#contact-enquiry-form"><span className="contact-email-icon"><Mail size={18}/></span><span><small>HAVE A SPECIFICATION?</small>Send it using the enquiry form</span><ArrowUpRight size={18}/></a>
+      <a className="contact-email" href={`mailto:${salesEmail}`}><span className="contact-email-icon"><Mail size={18}/></span><span><small>B2B SALES EMAIL</small>{salesEmail}</span><ArrowUpRight size={18}/></a>
     </div>
     <form id="contact-enquiry-form" className="contact-enquiry-card" onSubmit={async event=>{
       event.preventDefault();const form=event.currentTarget;const data=new FormData(form);

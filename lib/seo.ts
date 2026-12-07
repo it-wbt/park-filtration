@@ -43,7 +43,6 @@ export function organizationSchema() {
   legalName:'Park Nonwoven Pvt. Ltd.',
   alternateName:['Park Nonwoven','Park Non Woven','ParkNonwoven Filtration','Park Industries Pvt Ltd'],
   url:siteUrl+'/',
-  sameAs:['https://www.parknonwoven.com/','https://www.parknonwoven-epp.com/'],
   logo:absoluteUrl('/images/park-nonwoven-logo.png'),
   description:'Industrial nonwoven filtration media and air, dust-collection and liquid-filtration products for commercial and industrial applications.',
   location:[

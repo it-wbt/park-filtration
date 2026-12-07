@@ -8,8 +8,8 @@ import StructuredData from '../../components/StructuredData';
 import { breadcrumb, faqPageSchema, filtrationMediaCollectionSchema, pageMetadata } from '../../lib/seo';
 
 export const metadata = pageMetadata(
-  'Nonwoven Filter Media Manufacturer in India | PARK',
-  'Specify nonwoven filter media for industrial air filtration. Explore filter mats and ceiling filter rolls or share your fabric grade, width and GSM with PARK.',
+  'Nonwoven Filter Media Manufacturer India | Synthetic HVAC & Dust Media',
+  'B2B manufacturer of nonwoven media and industrial filters for HVAC and dust collection, plus automotive OEM filters. Ask about media formats and product fit.',
   '/filtration-media',
 );
 
@@ -43,9 +43,21 @@ export default function MediaPage() {
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Filtration media</span></nav>
         <div className="eyebrow">NONWOVEN FILTER MEDIA FOR B2B APPLICATIONS</div>
         <h1>Nonwoven Filter Media Manufacturer in India</h1>
-        <p className="lead">PARK Nonwoven Filtration supplies nonwoven filtration media for industrial air-filter applications and offers a broader range of finished air, dust-collection and liquid filters. This page summarizes the materials and processes listed in the supplied product information. Share the filtration stage, material, grade and requested supply format to confirm what is available for your project.</p>
+        <p className="lead">PARK manufactures nonwoven filtration media for industrial filter applications. The catalogue lists processes including spunlaid, meltblown, needle punch and thermo bonding. Finished filters serve HVAC, dust collection, liquid filtration and mobility applications. Share the required construction, grade, dimensions and end use so the available material format and product fit can be confirmed for your OEM specification.</p>
         <p>For a nonwoven filter cloth or air filter media roll enquiry, give the application, fabric weight (GSM), width, grade and required supply format. PARK offers roll goods and custom cuts for <Link href="/products/filter-mats">pre-filter mats</Link> and <Link href="/products/ceiling-filter">paint booth ceiling filters</Link>.</p>
         <div className="media-path"><span>Fibre / polymer</span><b aria-hidden="true">→</b><span>Nonwoven process</span><b aria-hidden="true">→</b><span>Media construction</span><b aria-hidden="true">→</b><span>Finished filter</span></div>
+      </section>
+      <section className="section media-specifications" aria-labelledby="media-applications-title">
+        <h2 id="media-applications-title">Nonwoven media processes and application scope</h2>
+        <p>The catalogue lists these processes and finished-filter applications. It does not assign each process to every application below; confirm the material, construction and supply format for the selected product.</p>
+        <div className="media-table-scroll" role="region" aria-label="Nonwoven processes and application scope" tabIndex={0}>
+          <table><thead><tr><th scope="col">Catalogue-listed process or material</th><th scope="col">Finished-filter application scope</th><th scope="col">Specification to confirm</th></tr></thead><tbody>
+            <tr><th scope="row">Spunlaid, meltblown, needle punch and thermo bonding</th><td>HVAC panel and pocket filters; confirm the exact process used for the selected filter.</td><td>Media grade, construction, dimensions and airflow data.</td></tr>
+            <tr><th scope="row">PET / polyester; PP / polypropylene; glass fibre</th><td>Industrial air filtration and selected dust-collection products; material availability varies by product family.</td><td>Product family, required media, grade and collector fit.</td></tr>
+            <tr><th scope="row">Catalogue-listed mobility filters</th><td>Automotive cabin, engine intake and battery cooling air; product configurations are listed separately from generic media rolls.</td><td>Vehicle or module drawing, filter stage, grade and requested format.</td></tr>
+            <tr><th scope="row">Liquid filtration products</th><td>Process-liquid bag filters are listed as finished products; the catalogue does not establish a generic liquid-media roll programme.</td><td>Fluid, particle rating, flow, housing and sealing-ring details.</td></tr>
+          </tbody></table>
+        </div>
       </section>
       <MediaProcessFilm />
       <MediaArchitecture />
@@ -78,7 +90,7 @@ export default function MediaPage() {
         <span className="eyebrow">BUYER QUESTIONS</span><h2 id="media-faq-title">Nonwoven filter-media FAQs</h2>
         {faqs.map((faq, index) => <details key={faq.question} open={index === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
       </section>
-      <section className="section media-related-links"><h2>Explore related product pages</h2><div><Link href="/products/pocket-filters">Pocket filters</Link><Link href="/products/hepa-filters">HEPA filters</Link><Link href="/products/cabin-air-filters">Cabin air filters</Link><Link href="/products/industrial-bag-filters">Dust collector bag filters</Link><Link href="/products/liquid-bag-filters">Liquid bag filters</Link></div></section>
+      <section className="section media-related-links"><h2>Explore related product pages</h2><div><Link href="/products/pocket-filters">Pocket filters</Link><Link href="/products/hepa-filters">HEPA filters</Link><Link href="/products/cabin-air-filters">Cabin air filters</Link><Link href="/products/industrial-bag-filters">Dust collector bag filters</Link><Link href="/products/liquid-bag-filters">Liquid bag filters</Link><Link href="/industries/mobility">Mobility filtration</Link><Link href="/contact">OEM media enquiry</Link></div></section>
     </main>
     <StructuredData data={filtrationMediaCollectionSchema()} />
     <StructuredData data={faqPageSchema(faqs)} />
