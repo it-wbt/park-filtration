@@ -234,7 +234,7 @@ export const buyerResources:BuyerResource[]=[
     problem:'Which filter handles very fine particles at the final stage?',
     description:'Match the specified final grade and housing seal for pharmaceutical cleanrooms, laboratories and medical equipment.',
     href:'/products/hepa-filters',
-    linkLabel:'View PARK HEPA filters',
+    linkLabel:'Industrial HEPA Air Filters',
     imageSrc:'/images/products/hepa-filter.webp',
    },
   ],

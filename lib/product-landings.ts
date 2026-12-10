@@ -184,10 +184,10 @@ export const productLandings: Record<string, ProductLandingContent> = {
   },
   'hepa-filters': {
     slug: 'hepa-filters', baseSlug: 'hepa-filter',
-    title: 'Cleanroom HEPA Air Filter Manufacturer | PARK India',
-    description: 'Specify a cleanroom HEPA air filter with PARK. Share the EN 1822 or ISO 29463 grade, dimensions, housing seal and design airflow for technical review.',
-    h1: 'HEPA Air Filters for Cleanrooms and Controlled Environments',
-    intro: 'PARK manufactures fine filters for pharmaceutical cleanrooms, laboratories and other controlled environments. For a cleanroom HEPA filter replacement, match the grade, housing seal and design airflow. PARK’s EN 1822 range includes E10, E11, E12, H13, H14 and U15. Specify the exact grade and request test data for the selected filter.',
+    title: 'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',
+    description: 'Pure B2B OEM manufacturer of industrial HEPA filters for pharma cleanrooms, HVAC AHUs & critical facilities. Custom sizes, EN 1822 / ISO 29463 grades & bulk supply.',
+    h1: 'Industrial HEPA Filters for Cleanrooms and Critical Facilities',
+    intro: 'PARK supplies HEPA filters for pharmaceutical cleanrooms, laboratories, medical facilities and HVAC air handling units. This industrial product family is specified for fine-particle filtration using catalogue-listed EN 1822 and ISO 29463 references, with different seal types and standard or special sizes. We support OEM and bulk B2B enquiries; confirm the grade, housing fit and product-specific documentation before ordering.',
     sections: [
       { title: 'Fine-filtration filters for controlled air', paragraphs: [
         'The PARK HEPA product family is listed for cleanrooms, laboratories, pharmacy, medical equipment, data centres and the food industry. These application areas can have different system requirements and approval processes. Identify the filter stage, the process requirement and the equipment design before choosing a grade or construction.',
