@@ -25,7 +25,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     slug:'panel-filters',baseSlug:'panel-filter',
     title:'Panel Air Filters & AHU Pre-Filters | PARK India',
     description:'Specify a pleated panel air filter for an AHU or industrial HVAC duct. Compare grades, metal or plastic frames and sizes with PARK India.',
-    h1:'Panel Air Filters for AHU Pre-Filtration',
+    h1:'Panel Filters',
     intro:'PARK manufactures pleated synthetic nonwoven panel air filters for commercial air handling units, HVAC ducts and railway ventilation. For an AHU pre-filter or commercial AC duct filter replacement, send the frame dimensions, filter grade, seal and design airflow for a fit review.',
     sections:[
       {title:'Panel filters for commercial AHUs',paragraphs:[
@@ -62,7 +62,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     slug: 'pocket-filters', baseSlug: 'pocket-filter',
     title: 'Industrial HVAC Pocket Air Filter Manufacturer India | PFA, PFAH, HV2 & HV3',
     description: 'B2B OEM manufacturer of synthetic HVAC pocket filters. PARK lists ISO 16890 and EN 779 options; submit your filter code, drawing and airflow for grade and fit review.',
-    h1: 'Pocket Air Filters for Industrial HVAC and AHUs',
+    h1: 'Pocket Filters',
     intro: 'PARK manufactures synthetic pocket filters for industrial HVAC and air handling units. The catalogue lists ISO 16890 and EN 779 classification options, metal or plastic frames, and standard or special sizes. Share the required class, airflow, dimensions, pocket layout and quantity. Buyer-supplied series codes need confirmation against the original label and drawing.',
     sections: [
       { title: 'What Is a Pocket Air Filter and How Does It Work?', paragraphs: [
@@ -131,7 +131,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     slug: 'industrial-bag-filters', baseSlug: 'bag-filter',
     title: 'Dust Collector Filter Bag Manufacturer in India | PARK',
     description: 'Specify industrial dust collector filter bags for cement plants, boiler systems and other process dust duties. Send collector dimensions and operating data.',
-    h1: 'Industrial Dust Collector Bag Filter Manufacturer in India',
+    h1: 'Industrial Bag Filters',
     intro: 'PARK supplies industrial bag filters for factory dust collectors in cement, steel, power, pharmaceutical and chemical plants. For a replacement dust collector filter bag, share the size, attachment and collector drawing. If the drawing calls for a nonwoven filter bag, include the media and any finish. For boiler dust filter bags, add the dust type, moisture and normal and peak temperatures.',
     sections: [
       { title: 'Industrial filter bags for dust collection', paragraphs: [
@@ -186,7 +186,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     slug: 'hepa-filters', baseSlug: 'hepa-filter',
     title: 'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',
     description: 'Pure B2B OEM manufacturer of industrial HEPA filters for pharma cleanrooms, HVAC AHUs & critical facilities. Custom sizes, EN 1822 / ISO 29463 grades & bulk supply.',
-    h1: 'Industrial HEPA Filters for Cleanrooms and Critical Facilities',
+    h1: 'HEPA Filters',
     intro: 'PARK supplies HEPA filters for pharmaceutical cleanrooms, laboratories, medical facilities and HVAC air handling units. This industrial product family is specified for fine-particle filtration using catalogue-listed EN 1822 and ISO 29463 references, with different seal types and standard or special sizes. We support OEM and bulk B2B enquiries; confirm the grade, housing fit and product-specific documentation before ordering.',
     sections: [
       { title: 'Fine-filtration filters for controlled air', paragraphs: [
@@ -240,7 +240,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     slug: 'cabin-air-filters', baseSlug: 'cabin-air-filter',
     title: 'Car Cabin Air Filter Manufacturer for OEMs | PARK',
     description: 'Compare car cabin air filters and cabin filter media for OEM programmes. Send the vehicle platform, filter drawing and required airflow to PARK.',
-    h1: 'Car Cabin Air Filters for Automotive OEMs',
+    h1: 'Cabin Air Filters',
     intro: 'PARK manufactures car cabin air filters for passenger vehicle ventilation and AC systems. Cabin filter media options include particulate, activated carbon, PM2.5, bio-functional and HEPA variants. Share the vehicle platform, filter drawing and airflow requirement for an OEM or replacement programme.',
     sections: [
       { title: 'Cabin filtration for vehicle ventilation', paragraphs: [
@@ -293,7 +293,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     slug: 'liquid-bag-filters', baseSlug: 'liquid-filter',
     title: 'PP Liquid Filter Bag Manufacturer in India | PARK',
     description: 'Specify a polypropylene liquid filter bag for process water, coolant or chemical filtration. Choose from listed micron ratings and share your housing details.',
-    h1: 'Polypropylene Liquid Filter Bags for Industrial Filtration',
+    h1: 'Liquid Bag Filters',
     intro: 'PARK supplies polypropylene (PP) filter bags for process water, coolants and chemical filtration. The listed micron filter bag ratings are 1.5, 2.5, 7.5, 10 and 34 µm. Send your fluid, target micron rating, flow, bag dimensions, sealing ring and quantity for a bulk technical enquiry.',
     sections: [
       { title: 'Liquid bag filtration for process applications', paragraphs: [

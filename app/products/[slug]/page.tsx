@@ -15,7 +15,6 @@ import { productPresentation } from '../../../lib/product-presentation';
 import { productDetails } from '../../../lib/product-details';
 import { products, toSlug } from '../../../lib/products';
 import { pageMetadata, breadcrumb, faqPageSchema, productSchema, webPageSchema } from '../../../lib/seo';
-import { salesEmail } from '../../../lib/submit-google-enquiry';
 export function generateStaticParams(){return [...products.map(p=>({slug:p.slug})),...Object.keys(productLandings).map(slug=>({slug}))]}
 const relatedBuyingGuideByProduct:Record<string,{href:string;title:string;description:string}>={
  'industrial-bag-filters':{href:'/resources/cement-boiler-dust-collector-filter-bag-selection',title:'Cement and boiler bag-filter selection',description:'Review dust, temperature, moisture and collector fit before specifying a replacement bag.'},
@@ -26,58 +25,56 @@ const relatedBuyingGuideByProduct:Record<string,{href:string;title:string;descri
 const productSeo:Record<string,{title:string;description:string;h1?:string;intro?:string}>={
  'panel-filter':{title:'Panel Filter Manufacturer in India | HVAC & Railway | PARK',description:'PARK makes synthetic nonwoven panel air filters for HVAC, railway ventilation, cleanrooms and commercial buildings. Choose listed metal or plastic frames and standard or special sizes.'},
  'pocket-filter':{title:'HVAC Pocket Filter Manufacturer in India | PARK',description:'PARK pocket filters serve HVAC air handling units, hospitals, laboratories, paint booths and industrial ventilation. Review the media, frame, dimensions and airflow for your application.'},
- 'hepa-filter':{title:'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',description:'Pure B2B OEM manufacturer of industrial HEPA filters for pharma cleanrooms, HVAC AHUs & critical facilities. Custom sizes, EN 1822 / ISO 29463 grades & bulk supply.',h1:'Industrial HEPA Filters for Cleanrooms and Critical Facilities',intro:'PARK supplies HEPA filters for pharmaceutical cleanrooms, laboratories, medical facilities and HVAC air handling units. This industrial product family is specified for fine-particle filtration using catalogue-listed EN 1822 and ISO 29463 references, with different seal types and standard or special sizes. We support OEM and bulk B2B enquiries; confirm the grade, housing fit and product-specific documentation before ordering.'},
+ 'hepa-filter':{title:'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',description:'Pure B2B OEM manufacturer of industrial HEPA filters for pharma cleanrooms, HVAC AHUs & critical facilities. Custom sizes, EN 1822 / ISO 29463 grades & bulk supply.',h1:'HEPA Filters',intro:'PARK supplies HEPA filters for pharmaceutical cleanrooms, laboratories, medical facilities and HVAC air handling units. This industrial product family is specified for fine-particle filtration using catalogue-listed EN 1822 and ISO 29463 references, with different seal types and standard or special sizes. We support OEM and bulk B2B enquiries; confirm the grade, housing fit and product-specific documentation before ordering.'},
  'cabin-air-filter':{title:'Cabin Air Filter Manufacturer in India | PARK',description:'Compare particulate, activated carbon, fine-dust PM2.5, bio-functional and HEPA cabin air filter options for passenger vehicles. Share your vehicle fitment and requirement.'},
  'engine-air-filter':{
   title:'Car Engine Air Filter Manufacturer for OEMs | PARK',
   description:'Specify automotive engine air filters for passenger cars and two-wheelers. Share the engine intake housing, drawing and airflow with PARK.',
-  h1:'Automotive Engine Air Filters for Cars and Two-Wheelers',
+  h1:'Engine Air Filters',
   intro:'PARK offers cellulose car engine air filters for passenger vehicles and synthetic nonwoven engine intake filters for two-wheelers. Share the housing drawing, existing filter reference, dimensions and airflow for an automotive OEM or replacement enquiry.',
  },
  'battery-air-filter':{
   title:'EV & Hybrid Battery Cooling Air Filters | PARK',
   description:'Specify an EV or hybrid battery air filter for a filtered cooling-air path. Send the module drawing, airflow, grade and dimensions for OEM review.',
-  h1:'EV and Hybrid Battery Cooling Air Filters',
+  h1:'Hybrid / EV Battery Filters',
   intro:'PARK supplies synthetic EV battery air filters for air-cooled battery systems. To specify a hybrid battery air filter or an EV cooling filter, share the battery module drawing, filter location, design airflow, grade and frame dimensions.',
  },
  'car-purifier-filter':{
   title:'Car Air Purifier Filter Manufacturer for OEMs | PARK',
   description:'Specify a car air purifier filter for an in-vehicle console. Compare particulate and activated carbon options and send your OEM housing drawing.',
-  h1:'Car Air Purifier Filters for OEM Console Units',
+  h1:'Car Air Purifier Filters',
   intro:'PARK offers car air purifier filters for passenger vehicle console units. Share the purifier housing drawing, frame dimensions and filtration requirement to review particulate or activated carbon media options for your OEM programme.',
  },
  'filter-mats':{
   title:'Paint Booth Air Filter Mats & Pre-Filter Rolls | PARK',
   description:'Specify nonwoven paint booth air filter mats in rolls or custom cuts. Share the required grade, media thickness, roll width and airflow with PARK.',
-  h1:'Paint Booth Air Filter Mats and Pre-Filter Media Rolls',
+  h1:'Filter Mats',
   intro:'PARK offers PET/PES nonwoven air filter mats for paint booths, railway ventilation and control cabinets. If your pre-filter uses a filter media roll or cut pads, send the grade, material thickness, roll width, airflow and quantity.',
  },
  'ceiling-filter':{
   title:'Paint Booth Ceiling Filters & Media Rolls | PARK',
   description:'Specify a paint booth ceiling filter for industrial spray booth supply air. PARK offers PET/PES filter media in roll goods and custom cuts.',
-  h1:'Ceiling Filters for Industrial Paint and Spray Booths',
+  h1:'Ceiling Filters',
   intro:'A paint booth ceiling filter serves as the final filter on the supply-air side of a spray booth. PARK offers synthetic PET/PES ceiling filter media in rolls or custom cuts. Send your spray booth filter grade, roll or cut size, and design airflow for review.',
  },
  'bag-filter':{title:'Industrial Bag Filter Manufacturer in India | PARK',description:'Industrial dust collector filter bags for cement, mining, metals, power and chemical processes. Send collector dimensions and operating conditions for an RFQ.'},
  'cartridge-filter':{
   title:'Dust Collector Cartridge Filter Manufacturer | PARK',
   description:'Specify a dust collector cartridge filter for factory dust. Send the collector drawing, dust type, air filter cartridge dimensions and seal to PARK.',
-  h1:'Industrial Dust Collector Cartridge Filters',
+  h1:'Cartridge Filters',
   intro:'PARK supplies cartridge filters for factory dust collection in cement, steel, power and chemical processes. To match a replacement air filter cartridge, send the collector model, cartridge dimensions, mounting and seal, dust data and cleaning method.',
  },
  'liquid-filter':{title:'Liquid Bag Filter Manufacturer in India | PARK',description:'PARK polypropylene liquid bag filters support suspended-particle removal in process water, coolants, wastewater, food and pharmaceutical applications. Check micron rating and housing fit.'},
  'swimming-pool-filter':{
   title:'Swimming Pool Water Filters for Facility Buyers | PARK',
   description:'Discuss a swimming pool water filter for a facility or pool-system project. Send the circulation system, housing details, flow and quantity to PARK.',
-  h1:'Swimming Pool Water Filters for Facility Projects',
+  h1:'Swimming Pool Filters',
   intro:'Specify a swimming pool water filter around the circulation system. For an original equipment or replacement enquiry, send the housing model, existing filter dimensions, operating flow and quantity so PARK can review the required configuration.',
  },
 };
-function ProductContactLinks({productName}:{productName:string}){
+function ProductContactLinks(){
  return <>
   <Link href="/contact#contact-enquiry-form" className="button">Get a quote <ArrowRight size={18}/></Link>
-  {productName==='HEPA Filters'&&<Link href="/contact#contact-enquiry-form" className="text-link">Request Technical Datasheet</Link>}
-  <a className="text-link" href={`mailto:${salesEmail}?subject=${encodeURIComponent(productName+' enquiry')}`}>Email {salesEmail}</a>
  </>;
 }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
@@ -153,7 +150,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   <span className="eyebrow">{p.categories[0].toUpperCase()} FILTRATION</span>
   <h1 id="product-title">{pageTitle}</h1>
   <p className="product-introduction-context">{pageIntro}</p>
-  <div className="product-contact-actions product-introduction-actions"><ProductContactLinks productName={p.name}/></div>
+  <div className="product-contact-actions product-introduction-actions"><ProductContactLinks/></div>
  </div></section>
  </div>
  {slug==='hepa-filters'&&<section className="specifications" aria-labelledby="hepa-options-title"><div className="eyebrow">CATALOGUE-VERIFIED OPTIONS</div><h2 id="hepa-options-title">HEPA filter specifications and applications</h2><div className="product-landing-table-scroll"><table><caption>PARK HEPA catalogue options; confirm the selected configuration for the project</caption><thead><tr><th scope="col">Specification</th><th scope="col">Catalogue-listed option or application</th><th scope="col">Project selection note</th></tr></thead><tbody><tr><th scope="row">Media</th><td>Borosilicate micro-glass fibres and synthetic components</td><td>Confirm the offered construction for the selected filter.</td></tr><tr><th scope="row">EN 1822 references</th><td>E10, E11, E12, H13, H14 and U15</td><td>Request confirmation and supporting documentation for the selected grade.</td></tr><tr><th scope="row">ISO 29463 references</th><td>ISO 15–30 E; ISO 35–45 H; ISO 50 U</td><td>These are catalogue references; confirm the exact classification required by the project.</td></tr><tr><th scope="row">Size and seals</th><td>Standard and special sizes; different seal types</td><td>Provide the drawing, housing interface and seal requirement.</td></tr><tr><th scope="row">Listed applications</th><td>Cleanrooms, laboratories, pharmacy, medical equipment, data centres and food industry</td><td>For HVAC AHUs, electronics or battery manufacturing, submit the project specification for suitability review.</td></tr></tbody></table></div><p>Compare <Link href="/products/pocket-filters">PARK pocket filters</Link> for an upstream AHU stage, read the <Link href="/resources/panel-pocket-hepa-air-filters">panel, pocket and HEPA selection guide</Link>, explore <Link href="/filtration-media">filtration media</Link>, or <Link href="/contact">contact PARK</Link> about an OEM requirement.</p></section>}
@@ -185,7 +182,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  <section className="product-faq"><h2>Before you enquire</h2>{faqItems.map(item=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
  {relatedBuyingGuide&&<section className="product-related-guide" aria-labelledby="product-related-guide-title"><span className="eyebrow">RELATED BUYING GUIDE</span><h2 id="product-related-guide-title">{relatedBuyingGuide.title}</h2><p>{relatedBuyingGuide.description}</p><Link href={relatedBuyingGuide.href}>Read the buying guide <ArrowUpRight size={17}/></Link></section>}
  <section id="product-enquiry" className="product-contact-actions" aria-label="Product enquiry options">
-  <ProductContactLinks productName={p.name}/>
+  <ProductContactLinks/>
  </section>
 
 
