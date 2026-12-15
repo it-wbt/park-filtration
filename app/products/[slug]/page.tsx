@@ -21,6 +21,7 @@ const relatedBuyingGuideByProduct:Record<string,{href:string;title:string;descri
  'panel-filters':{href:'/resources/panel-pocket-hepa-air-filters',title:'Panel, pocket and HEPA AHU filter guide',description:'See where a panel pre-filter fits and which size, grade and airflow details to confirm.'},
  'pocket-filters':{href:'/resources/panel-pocket-hepa-air-filters',title:'Panel, pocket and HEPA AHU filter guide',description:'Compare the pocket stage with upstream panel and final fine filters before selecting a grade.'},
  'hepa-filters':{href:'/resources/panel-pocket-hepa-air-filters',title:'Panel, pocket and HEPA AHU filter guide',description:'Check the upstream stages, final filter grade and housing fit for a controlled-air system.'},
+ 'cabin-air-filters':{href:'/resources/automotive-cabin-air-filter-media-railway-hvac',title:'Automotive cabin filter media guide',description:'Compare the listed cabin variants and prepare an OEM media and filter specification.'},
 };
 const productSeo:Record<string,{title:string;description:string;h1?:string;intro?:string}>={
  'panel-filter':{title:'Panel Filter Manufacturer in India | HVAC & Railway | PARK',description:'PARK makes synthetic nonwoven panel air filters for HVAC, railway ventilation, cleanrooms and commercial buildings. Choose listed metal or plastic frames and standard or special sizes.'},

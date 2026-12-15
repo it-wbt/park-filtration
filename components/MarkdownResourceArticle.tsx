@@ -14,6 +14,7 @@ import { productHref } from '../lib/product-routes';
 import '../app/markdown-resource.css';
 
 const cementBoilerSlug = 'cement-boiler-dust-collector-filter-bag-selection';
+const cabinGuideSlug = 'automotive-cabin-air-filter-media-railway-hvac';
 const cementBoilerSelectionMessage = "Final filter media grade and bag construction are confirmed against your plant's exact gas temperature, moisture, and dust profile.";
 
 const cementBoilerMedia = [
@@ -69,7 +70,15 @@ function containsFigure(node: ReactNode): boolean {
   if (Array.isArray(node)) return node.some(containsFigure);
   if (!isValidElement<{ children?: ReactNode }>(node)) return false;
   if (node.type === 'figure' || node.type === 'img') return true;
+  if (typeof (node.props as { src?: unknown }).src === 'string') return true;
   return containsFigure(node.props.children);
+}
+
+function containsTechnicalImage(node: ReactNode): boolean {
+  if (Array.isArray(node)) return node.some(containsTechnicalImage);
+  if (!isValidElement<{ children?: ReactNode; src?: unknown }>(node)) return false;
+  if (typeof node.props.src === 'string' && node.props.src.startsWith('/images/blog/')) return true;
+  return containsTechnicalImage(node.props.children);
 }
 
 function CementBoilerQuickAnswer() {
@@ -107,15 +116,18 @@ function splitArticle(content: string) {
 export default function MarkdownResourceArticle({ post }: { post: MarkdownResource }) {
   const path = `/resources/${post.slug}`;
   const { heading, summary, body, sections } = splitArticle(post.content);
-  const relatedProducts = ['bag-filter', 'cartridge-filter'].map((slug) => products.find((product) => product.slug === slug)).filter((product): product is (typeof products)[number] => Boolean(product));
+  const isCabinGuide = post.slug === cabinGuideSlug;
+  const relatedSlugs = isCabinGuide ? ['cabin-air-filter', 'panel-filter', 'filter-mats'] : ['bag-filter', 'cartridge-filter'];
+  const relatedProducts = relatedSlugs.map((slug) => products.find((product) => product.slug === slug)).filter((product): product is (typeof products)[number] => Boolean(product));
   let headingIndex = 0;
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     '@id': `${siteUrl}${path}#article`,
-    headline: post.title,
+    headline: heading,
     description: post.metaDescription,
     datePublished: post.publishedAt,
+    ...(isCabinGuide ? { image: `${siteUrl}/images/resources/automotive-cabin-air-filter-media.webp` } : {}),
     mainEntityOfPage: { '@id': `${siteUrl}${path}#webpage` },
     author: { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
     publisher: { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
@@ -143,16 +155,16 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
               return <blockquote>{children}</blockquote>;
             },
             a({ href, children }) {
-              return href?.startsWith('/') ? <Link href={href}>{children}</Link> : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
+              if (href?.startsWith('/')) return <Link href={href}>{children}</Link>;
+              if (href?.startsWith('mailto:')) return <a href={href}>{children}</a>;
+              return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
             },
-            img({ src, alt, title }) {
+            img({ src, alt }) {
               if (typeof src !== 'string' || !src.startsWith('/')) return null;
-              return <span className="markdown-product-figure" role="group" aria-label={title ?? alt ?? 'PARK industrial bag filter'}>
-                <Link href={post.targetProductUrl} aria-label="View PARK industrial bag filter product details">
-                  <NextImage src={src} alt={alt ?? ''} width={1280} height={1280} sizes="(max-width: 760px) 100vw, 640px" />
-                </Link>
-                {title && <span className="markdown-product-figcaption">{title}</span>}
-              </span>;
+              const imageSrc = isCabinGuide ? `${src}?v=transparent-2` : src;
+              const image = <NextImage src={imageSrc} alt={alt ?? ''} width={isCabinGuide ? 1378 : 1280} height={isCabinGuide ? 775 : 1280} sizes="(max-width: 760px) 100vw, 700px" unoptimized={isCabinGuide} />;
+              if (isCabinGuide) return image;
+              return <span className="markdown-product-figure" role="group" aria-label={alt ?? 'Resource illustration'}><Link href={post.targetProductUrl} aria-label="View PARK industrial bag filter product details">{image}</Link></span>;
             },
             h2({ children }) {
               const section = sections[headingIndex++];
@@ -161,7 +173,11 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
               </>;
             },
             p({ children }) {
-              if (containsFigure(children)) return <>{children}</>;
+              if (containsFigure(children)) {
+                return isCabinGuide
+                  ? <figure className={`markdown-product-figure cabin-resource-image${containsTechnicalImage(children) ? ' cabin-resource-technical-figure' : ''}`}>{children}</figure>
+                  : <>{children}</>;
+              }
               const text = nodeText(children).toLowerCase();
               if (post.slug === cementBoilerSlug && (text.includes('final construction and media selection are confirmed') || text.includes('final filter media grade and bag construction are confirmed'))) {
                 return <p>{cementBoilerSelectionMessage}</p>;
@@ -176,7 +192,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
             },
             table({ children }) {
               if (post.slug === cementBoilerSlug && nodeText(children).includes('Polyester (PET) Needle Felt')) return null;
-              return <div className="resource-table-scroll" role="region" aria-label="Filter bag selection table" tabIndex={0}><table className="resource-table">{children}</table></div>;
+              return <div className="resource-table-scroll" role="region" aria-label="Filter selection table" tabIndex={0}><table className="resource-table">{children}</table></div>;
             },
             ul({ children }) {
               if (post.slug === cementBoilerSlug && nodeText(children).toLowerCase().includes('raw mill and silos')) return null;
@@ -189,7 +205,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
           <nav aria-label="Guide contents">{sections.map((section, index) => <a key={section.id} href={`#${section.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{section.title}</a>)}</nav>
           <div className="resource-sidebar-enquiry">
             <h3>Move from a question<br />to a specification.</h3>
-            <p>Share your collector drawing and operating conditions to discuss a suitable bag assembly.</p>
+            <p>{isCabinGuide ? 'Share your vehicle or HVAC drawing, media requirement and airflow for a cabin or railway filter review.' : 'Share your collector drawing and operating conditions to discuss a suitable bag assembly.'}</p>
             <Link href="/contact">Discuss your specification <ArrowUpRight size={16} /></Link>
           </div>
         </aside>
@@ -200,12 +216,12 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
           <div className="product-image"><NextImage sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 640px" src={`/images/${product.image}.webp`} alt={product.name} width={480} height={360} loading="eager" /></div>
           <div className="product-info"><h3>{product.name}</h3><p>{product.description}</p><span className="markdown-product-link">View product details <ArrowUpRight size={16} /></span></div>
         </Link>)}</div>
-        <p className="markdown-resource-related-note">Bag filters and cartridge filters fit different collector designs. Check the existing element and mounting before selecting a replacement.</p>
+        <p className="markdown-resource-related-note">{isCabinGuide ? 'Automotive cabin filters and railway panel filters serve different ventilation assemblies. Confirm the drawing and filter position before selecting a format.' : 'Bag filters and cartridge filters fit different collector designs. Check the existing element and mounting before selecting a replacement.'}</p>
       </section>
       <section className="section resource-hub-cta resource-article-cta markdown-resource-cta">
-        <h2>Ready to review your baghouse specification?</h2>
-        <p>Send the collector drawing, process conditions and quantity for a product-specific discussion.</p>
-        <Link href="/contact" className="button">Discuss Your Baghouse Specification <ArrowUpRight size={17} /></Link>
+        <h2>{isCabinGuide ? 'Ready to review your cabin filter specification?' : 'Ready to review your baghouse specification?'}</h2>
+        <p>{isCabinGuide ? 'Send the vehicle or HVAC drawing, target media function, airflow and quantity for a product-specific discussion.' : 'Send the collector drawing, process conditions and quantity for a product-specific discussion.'}</p>
+        <Link href="/contact" className="button">{isCabinGuide ? 'Discuss Your Cabin Filter Specification' : 'Discuss Your Baghouse Specification'} <ArrowUpRight size={17} /></Link>
       </section>
       <Link className="underlined-link" href="/resources">Explore more buying guides <ArrowRight size={17} /></Link>
     </main>
