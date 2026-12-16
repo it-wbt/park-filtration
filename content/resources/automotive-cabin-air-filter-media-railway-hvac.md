@@ -27,6 +27,8 @@ A cabin air filter cleans outside or recirculated air before it reaches the pass
 
 Railway heating, ventilation and air conditioning (HVAC) systems use separate panel filter and filter mat product families. To request a quote for either application, share the filter drawing, operating airflow and required test reports.
 
+![Automotive cabin air filtration media for OEM and converter programmes](/images/resources/automotive-cabin-air-filter-media.webp)
+
 ## Compare the five automotive cabin filter variants
 
 Start with what the filter needs to catch, then test the selected media or finished assembly against the vehicle programme’s requirements.
