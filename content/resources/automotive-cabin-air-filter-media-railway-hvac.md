@@ -82,6 +82,8 @@ PARK lists framed panel filters and filter mats for railway ventilation. Use the
 
 For framed railway filter requirements, review [panel filters](/products/panel-filters/). For roll goods or cut-to-size filter media requirements, review [filter mats](/products/filter-mats/). General-ventilation grading may reference ISO 16890 or, where retained by an existing specification, legacy EN 779 requirements. Confirm the relevant test standard and grade with the equipment owner.
 
+![Passengers in a railway coach alongside illustrations of air filters](/images/resources/railway-hvac-filter.webp)
+
 ## Prepare a quote-ready OEM or converter RFQ
 
 Include the vehicle platform or railway HVAC unit, existing filter reference, drawing, width, height and depth, frame and seal details, airflow in m³/h, allowable pressure drop, target particle or gas, test standard, annual volume, validation timeline and required approval documents. For converters, add media format, slit widths, GSM tolerance, pleat design and edge-sealing process.
