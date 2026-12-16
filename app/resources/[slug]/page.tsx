@@ -48,7 +48,7 @@ const resourceSeo: Record<string, { title: string; description: string }> = {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const markdownPost = getMarkdownResource(slug);
-  if (markdownPost) return pageMetadata(markdownPost.title, markdownPost.metaDescription, `/resources/${slug}`, slug === 'automotive-cabin-air-filter-media-railway-hvac' ? '/images/resources/automotive-cabin-air-filter-media.webp' : undefined);
+  if (markdownPost) return pageMetadata(markdownPost.title, markdownPost.metaDescription, `/resources/${slug}`, slug === 'automotive-cabin-air-filter-media-railway-hvac' ? '/images/blog/automotive-cabin-air-filter-media-layers.webp' : undefined);
   const resource = buyerResources.find((item) => item.slug === slug);
   const seo = resourceSeo[slug];
 

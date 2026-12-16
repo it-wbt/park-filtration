@@ -127,7 +127,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
     headline: heading,
     description: post.metaDescription,
     datePublished: post.publishedAt,
-    ...(isCabinGuide ? { image: `${siteUrl}/images/resources/automotive-cabin-air-filter-media.webp` } : {}),
+    ...(isCabinGuide ? { image: `${siteUrl}/images/blog/automotive-cabin-air-filter-media-layers.webp` } : {}),
     mainEntityOfPage: { '@id': `${siteUrl}${path}#webpage` },
     author: { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
     publisher: { '@type': 'Organization', '@id': `${siteUrl}/#organization` },
