@@ -1,5 +1,6 @@
 'use client';
 import {useRef,useState} from 'react';
+import {trackGoogleAdsEnquiry} from '../lib/google-ads';
 import {googleEnquiryEndpoint,submitGoogleEnquiry} from '../lib/submit-google-enquiry';
 
 export default function useEnquirySend() {
@@ -16,8 +17,10 @@ export default function useEnquirySend() {
    const enquiry={name:String(data.get('name')||''),email:String(data.get('email')||''),phone:String(data.get('phone')||''),message,product,website:String(data.get('siteDomain')||''),requirement:String(data.get('requirement')||'')};
    const body=JSON.stringify(enquiry);
    if(request.current?.body!==body)request.current={body,id:crypto.randomUUID()};
-   await submitGoogleEnquiry(googleEnquiryEndpoint,enquiry,request.current!.id);
+   const requestId=request.current.id;
+   await submitGoogleEnquiry(googleEnquiryEndpoint,enquiry,requestId);
    setStatus('sent');
+   trackGoogleAdsEnquiry(requestId);
    return {saved:true,sent:true};
   }catch{
    setError('Your enquiry could not be submitted. Please try again.');
