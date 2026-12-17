@@ -7,67 +7,80 @@ category: "Automotive & Railway Filtration"
 targetProductUrl: "/products/cabin-air-filters/"
 faqs:
   - question: "What do Cabin Air Filters capture?"
-    answer: "Cabin Air Filters help improve cabin air quality by catching dust, pollen and fine particles such as PM2.5."
+    answer: "Cabin Air Filters help improve cabin air quality by catching airborne dust, pollen and fine particles, including PM2.5."
   - question: "What do Activated Carbon Filters do?"
-    answer: "Activated Carbon Filters capture unpleasant odours, VOCs and selected gaseous pollutants by holding them on the filter material’s surface. This is called adsorption."
+    answer: "Activated Carbon Filters help remove unpleasant odours, volatile organic compounds (VOCs) and selected gaseous pollutants. They work by holding those substances on the carbon surface, a process called adsorption."
   - question: "Do Anti-Allergen Filters help capture pollen?"
-    answer: "Yes. Anti-Allergen Filters help catch pollen and other particles in the air that carry allergens."
+    answer: "Yes. Pollen is one of the airborne allergens Anti-Allergen Filters help capture, along with other particles that carry allergens."
 ---
 
 # Automotive Cabin Air Filters and Railway HVAC
-> An automotive cabin air filter helps improve cabin air quality by catching dust, pollen and fine particulate matter (PM2.5).
->
-> Whether they’re on busy city roads or long-distance railway journeys, passengers in cars, buses, trucks and trains can also encounter unpleasant odours, airborne allergens and gaseous pollutants.
+> An automotive cabin air filter helps improve the air inside a vehicle by catching dust, pollen and fine particles such as PM2.5. Odours, certain gases and airborne allergens also matter. Understanding what each filter is designed to catch makes it easier to compare cabin filtration options.
+
+Clean cabin air matters whether you’re in a car, bus or truck on a busy city road or on a train travelling long distances. On any of these journeys, people can encounter dust, pollen, fine particulate matter (PM2.5), unpleasant odours, allergens and gaseous pollutants.
+
+Some of those concerns overlap. Pollen, for example, is both a particle in the air and an allergen. An unpleasant odour brings up a different question about what the filter can capture. These differences explain why cabin filtration has several filter types, each with a particular role.
 
 ![Car passengers alongside illustrations of cabin air filters](/images/resources/automotive-cabin-air-filter-media.webp)
 
 ## Key Filter Types
 
-Start with what you want to capture from the cabin air. Each filter type below has a different role.
+The easiest way to compare these filters is to ask what you want to catch. Take a closer look at particle capture if dust is the concern, at gas and odour capture if the cabin smells unpleasant, and at allergen filtration if pollen is a priority.
 
 | Filter type | What it does |
 | --- | --- |
-| Cabin Air Filters | Catch dust, pollen and fine particles in the air, including PM2.5. This helps improve cabin air quality. |
-| Activated Carbon Filters | Adsorb unpleasant odours, volatile organic compounds (VOCs) and selected gaseous pollutants. Adsorption means capturing and holding them on the filter material’s surface. |
-| Anti-Allergen Filters | Help catch pollen and other airborne particles that carry allergens, supporting a healthier cabin environment. |
+| Cabin Air Filters | Catch airborne dust, pollen and fine particles, including PM2.5, to help improve cabin air quality. |
+| Activated Carbon Filters | Capture unpleasant odours, volatile organic compounds (VOCs) and selected gaseous pollutants. |
+| Anti-Allergen Filters | Help catch airborne allergens, including pollen and other particles that carry allergens. |
+
+The term **adsorption** describes how activated carbon captures those substances. In plain English, they stick to the carbon surface. It’s the term used here for capturing gases and odours, while particle filtration describes catching airborne matter such as dust or pollen.
 
 ![Layers of automotive cabin air filter media](/images/blog/automotive-cabin-air-filter-media-layers.webp)
 
 ## Why Nonwoven Filtration Media Matters
 
-At PARK Industries, the focus is on developing nonwoven filtration media and filter solutions for cleaner cabin air. Here’s what the six design priorities mean in practice.
+Filtration media is the material in a filter that captures what you want to remove from the air. At PARK Industries, we develop nonwoven filtration media and filter solutions with two questions in mind. What does the filter need to catch, and how easily does air need to pass through it?
 
-- **High Particle Filtration Efficiency** helps the filter catch airborne particles.
-- **Effective Gas & Odour Adsorption** helps capture unpleasant odours and selected gases.
-- **Enhanced Allergen Filtration** helps catch pollen and other airborne allergens.
-- **Low Airflow Resistance (Pressure Drop)** lets air pass through the filter more easily.
-- **Excellent Dust-Holding Capacity** is about how much dust the filter can hold.
-- **Consistent Quality & Reliable Performance** means the filter is designed to perform dependably and consistently.
+### What the filter captures
+
+- **High Particle Filtration Efficiency** describes how well the filter catches airborne dust and other fine particles.
+- **Effective Gas & Odour Adsorption** describes how well the filter captures unpleasant odours and selected gases.
+- **Enhanced Allergen Filtration** focuses on capturing airborne allergens, including pollen and particles that carry allergens.
+
+### How the filter handles airflow and dust
+
+- **Low Airflow Resistance (Pressure Drop)** means air can move through the filter more easily. Pressure drop is the difference in air pressure across the filter as air passes through it.
+- **Excellent Dust-Holding Capacity** is about how much dust the filter can hold after it catches it.
+- **Consistent Quality & Reliable Performance** means designing the filter to do its job dependably and consistently.
+
+Taken together, these priorities explain why it helps to look at more than what a filter captures. How much dust it can hold and how easily air can pass through it are also part of the picture.
 
 ## Growing Importance in Automotive and Railway HVAC
 
 ![An air filter and filtration media for railway HVAC](/images/blog/railway-hvac-panel-filter-filter-mat.webp)
 
-As demand for cleaner, healthier travel grows, nonwoven filtration media is becoming more important in automotive and railway HVAC. HVAC stands for heating, ventilation and air conditioning.
+HVAC stands for heating, ventilation and air conditioning. Cabin filtration is part of the conversation about the air people breathe inside both road vehicles and trains. As more people look for cleaner, healthier travel, advanced nonwoven filtration media is becoming more important to automotive and railway HVAC.
 
 ![Passengers in a railway coach alongside illustrations of air filters](/images/resources/railway-hvac-filter.webp)
+
+In both automotive and railway filtration, start with the air quality concern. Then consider what the filter is designed to capture and how easily air can pass through it.
 
 ## Frequently Asked Questions
 
 ### What do Cabin Air Filters capture?
 
-Cabin Air Filters help improve cabin air quality by catching dust, pollen and fine particles such as PM2.5.
+Cabin Air Filters help improve cabin air quality by catching airborne dust, pollen and fine particles, including PM2.5.
 
 ### What do Activated Carbon Filters do?
 
-Activated Carbon Filters capture unpleasant odours, VOCs and selected gaseous pollutants by holding them on the filter material’s surface. This is called adsorption.
+Activated Carbon Filters help remove unpleasant odours, volatile organic compounds (VOCs) and selected gaseous pollutants. They work by holding those substances on the carbon surface, a process called adsorption.
 
 ### Do Anti-Allergen Filters help capture pollen?
 
-Yes. Anti-Allergen Filters help catch pollen and other particles in the air that carry allergens.
+Yes. Pollen is one of the airborne allergens Anti-Allergen Filters help capture, along with other particles that carry allergens.
 
-**Because Every Journey Deserves Cleaner, Fresher & Healthier Air!**
+Because Every Journey Deserves Cleaner, Fresher & Healthier Air!
 
-**PARK Nonwoven | Better Filtration. Cleaner Air. Healthier Journeys.**
+PARK Nonwoven | Better Filtration. Cleaner Air. Healthier Journeys.
 
 **Tags** — PARK Nonwoven, Cabin Air Filter, Activated Carbon Filter, Anti-Allergen Filter, Automotive Filtration, Railway Filtration, Nonwoven Technology, Clean Air, Filtration Media, Filtration Materials, Healthy Mobility
