@@ -22,6 +22,28 @@ import ProductNavigationScroll from '../components/ProductNavigationScroll';
 import { siteUrl, websiteSchema } from '../lib/seo';
 import StructuredData from '../components/StructuredData';
 export const metadata: Metadata = { metadataBase:new URL(siteUrl), title:{default:'Park Nonwoven Filtration | Industrial Air & Liquid Filters',template:'%s'},description:'Industrial filtration media and air, dust-collection and liquid filters from Park Nonwoven Filtration for B2B applications.',verification:{google:'b-l4NlmHUK1ssxXQf0qRI2nMpV8jJthASOCGARUCPJk'} };
+
+const googleTagInit = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+`;
+
 export default function RootLayout({children}:Readonly<{children:React.ReactNode}>) {
- return <html lang="en"><body><a href="#main-content" className="skip-link">Skip to content</a>{children}<ProductNavigationScroll/><SiteMotion/><ParkChat/><StructuredData data={websiteSchema()}/></body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=AW-17104297762" />
+        <script dangerouslySetInnerHTML={{ __html: googleTagInit }} />
+      </head>
+      <body>
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        {children}
+        <ProductNavigationScroll />
+        <SiteMotion />
+        <ParkChat />
+        <StructuredData data={websiteSchema()} />
+      </body>
+    </html>
+  );
 }
