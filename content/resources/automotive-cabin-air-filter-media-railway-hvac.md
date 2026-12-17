@@ -78,9 +78,3 @@ Activated Carbon Filters help remove unpleasant odours, volatile organic compoun
 ### Do Anti-Allergen Filters help capture pollen?
 
 Yes. Pollen is one of the airborne allergens Anti-Allergen Filters help capture, along with other particles that carry allergens.
-
-Because Every Journey Deserves Cleaner, Fresher & Healthier Air!
-
-PARK Nonwoven | Better Filtration. Cleaner Air. Healthier Journeys.
-
-**Tags** — PARK Nonwoven, Cabin Air Filter, Activated Carbon Filter, Anti-Allergen Filter, Automotive Filtration, Railway Filtration, Nonwoven Technology, Clean Air, Filtration Media, Filtration Materials, Healthy Mobility
