@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import type { Product } from './products';
 
 const standaloneOrigin = 'https://www.parknonwoven-filtration.com';
 const configuredSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL || standaloneOrigin).replace(/\/$/, '');
@@ -26,7 +25,11 @@ export function pageMetadata(title: string, description: string, path: string, i
 }
 
 export function breadcrumb(items: {name:string;path:string}[]) {
- return {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.name,item:absoluteUrl(item.path)}))};
+ return {'@context':'https://schema.org',...breadcrumbList(items)};
+}
+
+function breadcrumbList(items: {name:string;path:string}[]) {
+ return {'@type':'BreadcrumbList',itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.name,item:absoluteUrl(item.path)}))};
 }
 
 export function webPageSchema(name: string, description: string, path: string) {
@@ -36,18 +39,19 @@ export function webPageSchema(name: string, description: string, path: string) {
 
 export function organizationSchema() {
  return {
-  '@context':'https://schema.org',
   '@type':'Organization',
   '@id':siteUrl+'/#organization',
-  name:'Park Nonwoven Pvt. Ltd.',
-  legalName:'Park Nonwoven Pvt. Ltd.',
-  alternateName:['Park Nonwoven','Park Non Woven','ParkNonwoven Filtration','Park Industries Pvt Ltd'],
+  name:'Park Nonwoven Filtration',
+  legalName:'Park Industries Pvt. Ltd.',
   url:siteUrl+'/',
-  logo:absoluteUrl('/images/park-nonwoven-logo.png'),
-  description:'Industrial nonwoven filtration media and air, dust-collection and liquid-filtration products for commercial and industrial applications.',
-  location:[
-   {'@type':'Place',name:'Panipat manufacturing plant',address:{'@type':'PostalAddress',addressLocality:'Panipat',addressRegion:'Haryana',addressCountry:'IN'}},
-   {'@type':'Place',name:'Madurantakam manufacturing plant',address:{'@type':'PostalAddress',addressLocality:'Madurantakam',addressRegion:'Tamil Nadu',addressCountry:'IN'}},
+  email:'sales@parknonwoven.com',
+  foundingDate:'1997',
+  address:{'@type':'PostalAddress',addressLocality:'Panipat',addressRegion:'Haryana',addressCountry:'IN'},
+  sameAs:[
+   'https://in.linkedin.com/company/park-non-woven-pvt-ltd',
+   'https://www.youtube.com/@parknonwoven5472',
+   'https://www.facebook.com/parknonwovenofficial/',
+   'https://x.com/ParkWoven',
   ],
  };
 }
@@ -57,24 +61,38 @@ export function websiteSchema() {
 }
 
 export function faqPageSchema(faqs: {question:string;answer:string}[]) {
- return {'@context':'https://schema.org','@type':'FAQPage','mainEntity':faqs.map(faq=>({'@type':'Question',name:faq.question,acceptedAnswer:{'@type':'Answer',text:faq.answer}}))};
+ return {'@context':'https://schema.org',...faqPageNode(faqs)};
 }
 
-export function productSchema(product: Product, canonicalPath = '/products/'+product.slug, options: { includeMaterial?: boolean; description?: string } = {}) {
- const url = absoluteUrl(canonicalPath);
+function faqPageNode(faqs: {question:string;answer:string}[]) {
+ return {'@type':'FAQPage',mainEntity:faqs.map(faq=>({'@type':'Question',name:faq.question,acceptedAnswer:{'@type':'Answer',text:faq.answer}}))};
+}
+
+export function productPageSchema(options: {
+ name: string;
+ description: string;
+ path: string;
+ image: string;
+ breadcrumbs: {name:string;path:string}[];
+ faqs?: {question:string;answer:string}[];
+}) {
+ const {name,description,path,image,breadcrumbs,faqs=[]}=options;
  return {
   '@context':'https://schema.org',
-  '@type':'Product',
-  '@id':url+'#product',
-  name:product.name,
-  url,
-  description:options.description ?? product.description,
-  image:absoluteUrl('/images/'+product.image+'.webp'),
-  category:product.categories,
-  ...(options.includeMaterial === false ? {} : { material:product.material }),
-  brand:{'@type':'Brand',name:'Park Nonwoven Pvt. Ltd.'},
-  manufacturer:{'@id':siteUrl+'/#organization'},
-  ...(product.specifications?.length ? {additionalProperty:product.specifications.map(specification=>({'@type':'PropertyValue',name:specification.label,value:specification.value}))} : {}),
+  '@graph':[
+   organizationSchema(),
+   {
+    '@type':'WebPage',
+    '@id':absoluteUrl(path)+'#webpage',
+    url:absoluteUrl(path),
+    name,
+    description,
+    publisher:{'@id':siteUrl+'/#organization'},
+    primaryImageOfPage:{'@type':'ImageObject',url:absoluteUrl(image)},
+   },
+   breadcrumbList(breadcrumbs),
+   ...(faqs.length?[faqPageNode(faqs)]:[]),
+  ],
  };
 }
 

@@ -14,7 +14,7 @@ import { baseProductSlugByLandingSlug, productHref } from '../../../lib/product-
 import { productPresentation } from '../../../lib/product-presentation';
 import { productDetails } from '../../../lib/product-details';
 import { products, toSlug } from '../../../lib/products';
-import { pageMetadata, breadcrumb, faqPageSchema, productSchema, webPageSchema } from '../../../lib/seo';
+import { pageMetadata, productPageSchema } from '../../../lib/seo';
 export function generateStaticParams(){return [...products.map(p=>({slug:p.slug})),...Object.keys(productLandings).map(slug=>({slug}))]}
 const relatedBuyingGuideByProduct:Record<string,{href:string;title:string;description:string}>={
  'industrial-bag-filters':{href:'/resources/cement-boiler-dust-collector-filter-bag-selection',title:'Cement and boiler bag-filter selection',description:'Review dust, temperature, moisture and collector fit before specifying a replacement bag.'},
@@ -141,9 +141,13 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  const pageTitle=landing?.h1??seo?.h1??p.name;
  const pageDescription=landing?.description??seo?.description??p.description;
  const pageIntro=landing?.intro??seo?.intro??presentation.context;
- const productJsonLd=productSchema(p,'/products/'+slug,{
-  includeMaterial:slug!=='industrial-bag-filters',
+ const productPageJsonLd=productPageSchema({
+  name:pageTitle,
   description:pageDescription,
+  path:'/products/'+slug,
+  image:'/images/'+p.image+'.webp',
+  breadcrumbs:[{name:'Home',path:'/'},{name:'Products',path:'/products'},{name:p.name,path:'/products/'+slug}],
+  faqs:faqItems,
  });
  return <><Header/><main id="main-content" className="section detail-page"><nav aria-label="Breadcrumb" className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span>{p.name}</span></nav>
  <div className={`product-top-layout${slug==='hepa-filters'?' hepa-product-top-layout':''}`}><section className="product-first-view" aria-label={p.name+" product viewer"}><Product3D slug={p.slug} name={p.name} image={p.image}/></section>
@@ -187,5 +191,5 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  </section>
 
 
- </main><StructuredData data={breadcrumb([{name:'Home',path:'/'},{name:'Products',path:'/products'},{name:p.name,path:'/products/'+slug}])}/><StructuredData data={webPageSchema(pageTitle,pageDescription,'/products/'+slug)}/><StructuredData data={productJsonLd}/><StructuredData data={faqPageSchema(faqItems)}/><Footer/></>;
+ </main><StructuredData data={productPageJsonLd}/><Footer/></>;
 }
