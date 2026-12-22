@@ -25,8 +25,8 @@ const relatedBuyingGuideByProduct:Record<string,{href:string;title:string;descri
 };
 const productSeo:Record<string,{title:string;description:string;h1?:string;intro?:string}>={
  'panel-filter':{title:'Panel Filter Manufacturer in India | HVAC & Railway | PARK',description:'PARK makes synthetic nonwoven panel air filters for HVAC, railway ventilation, cleanrooms and commercial buildings. Choose listed metal or plastic frames and standard or special sizes.'},
- 'pocket-filter':{title:'HVAC Pocket Filter Manufacturer in India | PARK',description:'PARK pocket filters serve HVAC air handling units, hospitals, laboratories, paint booths and industrial ventilation. Review the media, frame, dimensions and airflow for your application.'},
- 'hepa-filter':{title:'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',description:'Pure B2B OEM manufacturer of industrial HEPA filters for pharma cleanrooms, HVAC AHUs & critical facilities. Custom sizes, EN 1822 / ISO 29463 grades & bulk supply.',h1:'HEPA Filters',intro:'PARK supplies HEPA filters for pharmaceutical cleanrooms, laboratories, medical facilities and HVAC air handling units. This industrial product family is specified for fine-particle filtration using catalogue-listed EN 1822 and ISO 29463 references, with different seal types and standard or special sizes. We support OEM and bulk B2B enquiries; confirm the grade, housing fit and product-specific documentation before ordering.'},
+ 'pocket-filter':{title:'Industrial HVAC Pocket Air Filter Manufacturer India | PFA, PFAH, HV2 & HV3',description:'Synthetic HVAC pocket & AHU bag filters (G4–F9, ISO 16890). Metal or plastic frames, custom sizes. Send dimensions & airflow for B2B quotes.',h1:'Pocket & Pre-Filter Air Filters for HVAC & AHUs'},
+ 'hepa-filter':{title:'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',description:'Cleanroom & AHU HEPA filters (E10–U15, EN 1822 & ISO 29463). Standard & custom sizes with multiple seal options. B2B & OEM enquiries in India.',h1:'Industrial & Cleanroom HEPA Filters (H13/H14, E10–U15)'},
  'cabin-air-filter':{title:'Cabin Air Filter Manufacturer in India | PARK',description:'Compare particulate, activated carbon, fine-dust PM2.5, bio-functional and HEPA cabin air filter options for passenger vehicles. Share your vehicle fitment and requirement.'},
  'engine-air-filter':{
   title:'Car Engine Air Filter Manufacturer for OEMs | PARK',
@@ -35,10 +35,10 @@ const productSeo:Record<string,{title:string;description:string;h1?:string;intro
   intro:'PARK offers cellulose car engine air filters for passenger vehicles and synthetic nonwoven engine intake filters for two-wheelers. Share the housing drawing, existing filter reference, dimensions and airflow for an automotive OEM or replacement enquiry.',
  },
  'battery-air-filter':{
-  title:'EV & Hybrid Battery Cooling Air Filters | PARK',
-  description:'Specify an EV or hybrid battery air filter for a filtered cooling-air path. Send the module drawing, airflow, grade and dimensions for OEM review.',
-  h1:'Hybrid / EV Battery Filters',
-  intro:'PARK supplies synthetic EV battery air filters for air-cooled battery systems. To specify a hybrid battery air filter or an EV cooling filter, share the battery module drawing, filter location, design airflow, grade and frame dimensions.',
+  title:'EV & Hybrid Battery Cooling Air Filter India | PARK',
+  description:'Synthetic air-cooled EV & hybrid battery air filters (not liquid coolant). ISO Coarse 75% to ePM1, custom sizes & PET frames. B2B OEM enquiries.',
+  h1:'EV & Hybrid Battery Cooling Air Filters',
+  intro:'PARK supplies synthetic cooling-air filters for air-cooled EV and hybrid battery systems, not liquid coolant circuits. To specify an EV filter, share the battery module drawing, filter location, design airflow, grade and frame dimensions. These mobility filters support filtered battery cooling air; confirm suitability against the OEM design.',
  },
  'car-purifier-filter':{
   title:'Car Air Purifier Filter Manufacturer for OEMs | PARK',
@@ -58,14 +58,14 @@ const productSeo:Record<string,{title:string;description:string;h1?:string;intro
   h1:'Ceiling Filters',
   intro:'A paint booth ceiling filter serves as the final filter on the supply-air side of a spray booth. PARK offers synthetic PET/PES ceiling filter media in rolls or custom cuts. Send your spray booth filter grade, roll or cut size, and design airflow for review.',
  },
- 'bag-filter':{title:'Industrial Bag Filter Manufacturer in India | PARK',description:'Industrial dust collector filter bags for cement, mining, metals, power and chemical processes. Send collector dimensions and operating conditions for an RFQ.'},
+ 'bag-filter':{title:'Dust Collector Filter Bags Manufacturer India | PARK',description:'Industrial dust collector bag filters for cement, steel, power, pharma & chemical plants. Custom sizes & collector fit. Send drawings for quote.'},
  'cartridge-filter':{
   title:'Dust Collector Cartridge Filter Manufacturer | PARK',
   description:'Specify a dust collector cartridge filter for factory dust. Send the collector drawing, dust type, air filter cartridge dimensions and seal to PARK.',
   h1:'Cartridge Filters',
   intro:'PARK supplies cartridge filters for factory dust collection in cement, steel, power and chemical processes. To match a replacement air filter cartridge, send the collector model, cartridge dimensions, mounting and seal, dust data and cleaning method.',
  },
- 'liquid-filter':{title:'Liquid Bag Filter Manufacturer in India | PARK',description:'PARK polypropylene liquid bag filters support suspended-particle removal in process water, coolants, wastewater, food and pharmaceutical applications. Check micron rating and housing fit.'},
+ 'liquid-filter':{title:'Liquid Bag Filter Manufacturer in India | PARK',description:'Polypropylene liquid bag filters (1.5–34 µm catalogue options) for food, beverage & pharma processes. Confirm micron, ring & housing fit.'},
  'swimming-pool-filter':{
   title:'Swimming Pool Water Filters for Facility Buyers | PARK',
   description:'Discuss a swimming pool water filter for a facility or pool-system project. Send the circulation system, housing details, flow and quantity to PARK.',
@@ -113,7 +113,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   {question:'Which bag sizes does PARK list?',answer:'Standard and special sizes are listed. Send the existing bag reference, dimensions and collector drawing so the required format can be checked.'},
   {question:'What should I include in a bag-filter enquiry?',answer:'Include the collector model, bag dimensions, attachment and support details, process conditions, cleaning arrangement and required quantity.'},
  ] : slug==='pocket-filters' ? [
-  {question:'Do PFA or PFAH and HV2 or HV3 codes identify specific pocket-filter types?',answer:'PFA, PFAH, HV2 and HV3 are buyer-supplied reference codes; PARK’s catalogue does not map those codes to product types or verified equivalents. The catalogue lists synthetic pocket filters and several filtration classes. Share the original labels and specifications so the selected product and grade can be confirmed.'},
+  {question:'Do PFA or PFAH and HV2 or HV3 codes identify specific pocket-filter types?',answer:'PFA, PFAH, HV2 and HV3 are buyer-supplied reference codes; PARK\'s catalogue does not map those codes to product types or verified equivalents. Share the original label, frame dimensions, pocket count and depth, required grade (G4–F9), airflow, and drawing so our team can review compatibility and propose a suitable synthetic pocket filter.'},
   {question:'How should an ISO 16890 grade be selected for an AHU pocket filter?',answer:'Use the grade required by the AHU schedule and confirm it for the selected size and construction. PARK’s pocket-filter catalogue lists ISO Coarse 75%, ePM10 55% and 70%, ePM2.5 65%, and ePM1 70% and 80%. These options are not a substitute for product-specific data.'},
   {question:'Can PARK make a pocket filter to a custom OEM size?',answer:'The catalogue lists standard and special sizes. Send the frame dimensions, pocket layout and depth, mounting details, required grade, airflow and drawing so the requested construction can be reviewed.'},
   {question:'What information is needed for a bulk pocket-filter enquiry?',answer:'Include the AHU or OEM reference, current filter label, dimensions, pocket count and depth, required classification, design airflow and quantity. Request the datasheet and product-specific pressure-drop information for the quoted configuration.'},
@@ -152,7 +152,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  return <><Header/><main id="main-content" className="section detail-page"><nav aria-label="Breadcrumb" className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span>{p.name}</span></nav>
  <div className={`product-top-layout${slug==='hepa-filters'?' hepa-product-top-layout':''}`}><section className="product-first-view" aria-label={p.name+" product viewer"}><Product3D slug={p.slug} name={p.name} image={p.image}/></section>
  <section className="product-introduction" aria-labelledby="product-title"><div className="product-introduction-copy">
-  <span className="eyebrow">{p.categories[0].toUpperCase()} FILTRATION</span>
+  <span className="eyebrow">{slug==='panel-filters'?'HVAC & MOBILITY FILTRATION':p.categories[0].toUpperCase()+' FILTRATION'}</span>
   <h1 id="product-title">{pageTitle}</h1>
   <p className="product-introduction-context">{pageIntro}</p>
   <div className="product-contact-actions product-introduction-actions"><ProductContactLinks/></div>
@@ -182,7 +182,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   <div className="product-landing-table-scroll"><table><caption>{p.name} catalogue options to confirm</caption><tbody>{technicalRows.map(specification=><tr key={specification.label}><th scope="row">{specification.label}</th><td>{specification.value}</td></tr>)}</tbody></table></div>
   <p className="spec-note">Ranges are listed in the supplied PARK product catalogue and describe available options, rather than a single filter specification. Confirm the selected grade, dimensions, test report and operating conditions before ordering. EN 779 references are retained as catalogue terminology.</p>
  </section>
- <section className="application-box" id="product-applications"><div className="eyebrow">DESIGNED FOR YOUR APPLICATION</div><h2>Where it works</h2><div className="application-tags">{applications.map(a=><span key={a}>{a}</span>)}</div><p>Final media grade, dimensions and performance specifications are selected for the application. For liquids, confirm chemical compatibility, temperature, flow rate and the required particle rating. For air systems, confirm airflow, pressure drop and installation fit.</p></section>
+ <section className="application-box" id="product-applications"><div className="eyebrow">DESIGNED FOR YOUR APPLICATION</div><h2>Where it works</h2><div className="application-tags">{applications.map(a=><span key={a}>{a}</span>)}</div><p>Final media grade, dimensions and performance specifications are selected for the application. {(productSlug==='liquid-filter'||productSlug==='swimming-pool-filter')&&<>For liquids, confirm chemical compatibility, temperature, flow rate and the required particle rating. </>}For air systems, confirm airflow, pressure drop and installation fit.</p></section>
  <section className="product-selection"><div><div className="eyebrow">BEFORE YOU SELECT</div><h2>Specify with confidence.</h2><Link href="/resources/filter-selection" className="underlined-link">Read the filter selection guide <ArrowUpRight size={16}/></Link>{landing?.ctaHeading&&<><h3>{landing.ctaHeading}</h3><p>{landing.ctaText}</p></>}</div><ol>{selectionSteps.map(item=><li key={item}>{item}</li>)}</ol></section>{guideLinks.map(guide=><Link className="product-reading-link" key={guide.href} href={guide.href}>{guide.label}<ArrowUpRight size={16}/></Link>)}
  <section className="product-faq"><h2>Before you enquire</h2>{faqItems.map(item=><details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>
  {relatedBuyingGuide&&<section className="product-related-guide" aria-labelledby="product-related-guide-title"><span className="eyebrow">RELATED BUYING GUIDE</span><h2 id="product-related-guide-title">{relatedBuyingGuide.title}</h2><p>{relatedBuyingGuide.description}</p><Link href={relatedBuyingGuide.href}>Read the buying guide <ArrowUpRight size={17}/></Link></section>}

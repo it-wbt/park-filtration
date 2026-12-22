@@ -7,7 +7,7 @@ import StructuredData from '../../components/StructuredData';
 import {pageMetadata, breadcrumb, organizationSchema} from '../../lib/seo';
 import './about.css';
 
-export const metadata = pageMetadata('Industrial Filter Manufacturing in India | PARK','PARK manufactures nonwoven media and industrial filters in India, including at Panipat, Haryana, and Madurantakam, Tamil Nadu.','/about');
+export const metadata = pageMetadata('About Park Nonwoven Filtration | Industrial Filters India','PARK Nonwoven Filtration (Panipat, Haryana — est. 1997, 12+ plants). Nonwoven filtration media & B2B air, dust & liquid filters in India.','/about');
 
 // Company facts: reference/company-content-sources.json.
 export default function AboutPage() {

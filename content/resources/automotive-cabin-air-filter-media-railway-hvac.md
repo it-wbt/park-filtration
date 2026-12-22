@@ -63,7 +63,7 @@ HVAC stands for heating, ventilation and air conditioning. Cabin filtration is p
 
 ![Passengers in a railway coach alongside illustrations of air filters](/images/resources/railway-hvac-filter.webp)
 
-In both automotive and railway filtration, start with the air quality concern. Then consider what the filter is designed to capture and how easily air can pass through it.
+In both automotive and railway filtration, start with the air quality concern. Then consider what the filter is designed to capture and how easily air can pass through it. For listed product options, see PARK’s <a href="/products/cabin-air-filters">automotive cabin air filters</a> and share the vehicle platform and filter dimensions for an OEM fit review.
 
 ## Frequently Asked Questions
 

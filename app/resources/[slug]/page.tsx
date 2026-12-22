@@ -28,8 +28,8 @@ const resourceSeo: Record<string, { title: string; description: string }> = {
     description: 'Explore PARK PET/PES paint booth filter media, ceiling filters and filter mats. Compare their listed roles, grades and roll or customer-specific cut options, then request a quote.',
   },
   'panel-pocket-hepa-air-filters': {
-    title: 'Panel vs Pocket vs HEPA Filters: HVAC Selection Chart',
-    description: 'Compare panel, pocket and HEPA air filters for industrial AHUs by stage, classification standard, particle target, pressure drop and system fit.',
+    title: 'AHU Filter Types & Name List: Panel, Pocket & HEPA | PARK',
+    description: 'Plain-English AHU filter guide (G4–F9, ISO 16890, E10–U15). Compare panel, pocket & HEPA stages, pressure drop & sizing before you enquire.',
   },
   'bag-vs-cartridge-dust-collection': {
     title: 'Baghouse vs Cartridge Filters: Industrial Selection Guide',
@@ -113,6 +113,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
       <div className="resource-article-layout">
         <article style={{ minWidth: 0 }}>
+          {slug === 'panel-pocket-hepa-air-filters' && <section className="resource-article-section"><h2>AHU Filter Name List (Stage 1 to Stage 3)</h2><ul><li>Stage 1 — Pre-Filter / Panel Filter (G4) or Filter Mat (G2–G4): First intake filter that catches coarse dust and lint to protect coils and downstream stages.</li><li>Stage 2 — Secondary / Pocket (Bag) Filter (M5–F9 or ISO 16890): Extended-surface filter inside the AHU that captures finer airborne dust.</li><li>Stage 3 — Final / HEPA Filter (E10–U15, EN 1822 / ISO 29463): High-efficiency final-stage filter for controlled air in cleanrooms, laboratories, and medical equipment.</li></ul></section>}
           <div className={`resource-takeaways${resource.takeawaySteps ? ' resource-takeaways--steps' : ''}`}>
             {resource.takeawayHeading
               ? <h2 className="resource-takeaways-title">{resource.takeawayHeading}</h2>
@@ -184,6 +185,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               )}
             </figure>}
           </section>)}
+          {slug === 'panel-pocket-hepa-air-filters' && <section className="resource-article-section"><h2>Panel HEPA Filter vs Pocket Filter: Which Stage Fits?</h2><p>A pocket filter (M5–F9 / ISO 16890) sits in the middle AHU stage to hold larger dust volumes before air reaches the final bank. A rigid panel-style HEPA filter (E10–U15, EN 1822 or ISO 29463) serves as the final controlled-air stage where very fine particle capture and a tight housing seal are required. Always confirm frame depth, seal type, and airflow from the AHU drawing before ordering.</p><p>See <Link href="/products/hepa-filters">industrial &amp; cleanroom HEPA filters</Link>, <Link href="/products/panel-filters">pleated AHU panel pre-filters</Link>, <Link href="/products/pocket-filters">HVAC pocket and pre-filter pockets</Link>, and <Link href="/products/filter-mats">nonwoven filter mats</Link>.</p></section>}
           <section className="resource-question">
             <h2>{resource.faqHeading ?? 'Frequently asked questions'}</h2>
             {faqs.map((faq, index) => <details key={faq.question} open={index === 0}>
