@@ -43,8 +43,8 @@ faqs:
 > **In 30 seconds**
 >
 > - PARK lists EN 1822 references from E10 to U15 and selected ISO 29463 classes. Confirm the grade and construction for your project.
-> - Match the named standard and edition before substituting grades. ISO 40 H falls below the EN H14 efficiency threshold.
-> - Particle filtration does not provide gas or odour adsorption or serve as a standalone guarantee of infection prevention.
+> - Match the named standard and edition before substituting grades. ISO 40 H (≥ 99.99%) falls below the EN H14 threshold (≥ 99.995%).
+> - HEPA filters capture airborne particles only; specify carbon/chemical stages separately if gas or odour removal is required.
 > - PARK reviews OEM and bulk requirements by RFQ. Share the housing drawing, airflow and required test documents.
 
 ## Types of HEPA Filter: EPA, HEPA & ULPA (EN 1822 vs ISO 29463)
@@ -58,6 +58,18 @@ The **most penetrating particle size** (MPPS) is the size a filter captures leas
 MPPS is often around **0.1–0.3 µm** for fibrous filters, depending on the media and airflow. The common “0.3 micron” shorthand describes a particle size used in some testing contexts. Particles below that size can still be captured. Ask which standard, measured MPPS and airflow support the stated efficiency. ISO 29463-5 covers filter element efficiency testing at MPPS.
 
 ### EN 1822 HEPA filter grades and ISO 29463 HEPA filter classes
+
+| Filter Group | EN 1822-1:2019 | ISO 29463-1:2024 | Min. Overall Efficiency @ MPPS | Test / Leak-Check Basis |
+| --- | --- | --- | ---: | --- |
+| EPA | E10 | ISO 05 E | ≥ 85% | Statistical sample test; no leak-test classification |
+| EPA | — | ISO 10 E | ≥ 90% | Statistical sample test; no leak-test classification |
+| EPA | E11–E12 | ISO 15–30 E | Class-specific threshold; confirm the standard edition | Statistical sample test; no leak-test classification |
+| HEPA | H13 | — | ≥ 99.95% | Individual classification; use the specified leak-test method |
+| HEPA | — | ISO 40 H | ≥ 99.99% | Individual classification; method depends on class and standard |
+| HEPA | H14 | ISO 45 H | ≥ 99.995% | Individual classification and leak test; H14 has a stricter local leak limit |
+| ULPA | U15 | ISO 50 U | Class-specific threshold; confirm the standard edition | Individual scan under ISO 29463-4 |
+
+The side-by-side class references are not one-to-one equivalencies. A threshold is shown only where this guide states a verified value; confirm each selected class against its standard edition and test report.
 
 EN 1822-1:2019 and ISO 29463-1:2024 both classify filters by measured efficiency at MPPS, but their class labels do not map one-to-one. The 2017 ISO edition began at ISO 15 E. The 2024 edition added ISO 05 E at ≥ 85% and ISO 10 E at ≥ 90%. ISO 05 E shares E10’s overall efficiency threshold. ISO 10 E has no matching EN 1822 class. PARK’s catalogue lists EN classes E10–U15 and ISO classes ISO 15–30 E, ISO 35–45 H and ISO 50 U. For a project, follow the specified class, standard edition and test method rather than converting by name alone.
 
@@ -112,7 +124,7 @@ In hospital operation theatre (OT) HVAC, a HEPA filter can be part of the final 
 | Shallow panel or terminal type | 610 × 610 or 610 × 1,220 mm | Actual face dimensions, frame depth, gasket location and clearance for removal |
 | Compact or box type | 305 × 610 or 610 × 610 mm | Full depth, mounting and clamping, housing seat and airflow direction |
 
-Measure the **outside width, height and depth** of the frame and record the opening separately. Even when both drawings say “610 × 610”, the housing opening, filter frame and gasket seating surface may have different dimensions. Include the drawing revision, tolerance, seal profile and side, and any lip or clamp that affects fit. If the old gasket is compressed or damaged, refer to the housing drawing for its intended profile.
+Measure the **outside width, height and depth** of the frame and record the opening separately. Even when both drawings say “610 × 610”, the housing opening, filter frame and gasket seating surface may have different dimensions. Include the drawing revision, tolerance, seal profile and side, and any lip or clamp that affects fit (for example, flat gasket face seal vs. gel-seal/knife-edge channel, and the required frame material). If the old gasket is compressed or damaged, refer to the housing drawing for its intended profile.
 
 Check that air can pass through the selected assembly at the specified volume without exceeding the system’s pressure-drop allowance. Comparing filters by face dimensions alone can miss a deeper frame, different seal or changed airflow resistance. The [industrial filter selection guide](/resources/filter-selection) lists the system details to gather before requesting a quote.
 
@@ -129,7 +141,7 @@ Send these details together so a procurement buyer, HVAC engineer and QA reviewe
 7. **Quantity and schedule.** State units per size, planned order quantities and required delivery date.
 8. **Delivery location.** Include the plant or project city and PIN code, whether it is in Delhi NCR, Panipat or elsewhere in India.
 
-Speak to PARK as a [HEPA filter manufacturer for industrial and cleanroom enquiries](/products/hepa-filters). Use the [enquiry form](/contact) or email [sales@parknonwoven.com](mailto:sales@parknonwoven.com) with your specification. The [certificates & awards page](/certifications) shows documents and their stated scope. Request the test report for the proposed filter separately.
+Speak to PARK as a [HEPA filter manufacturer for industrial and cleanroom enquiries](/products/hepa-filters). Use the [enquiry form](/contact) or email [sales@parknonwoven.com](mailto:sales@parknonwoven.com) with your specification. The [certificates & awards page](/certifications) shows documents and their stated scope; see [PARK filtration technology](/our-technology) for an overview of the process and materials. Request the test report for the proposed filter separately.
 
 ## Frequently Asked Questions
 
