@@ -15,6 +15,7 @@ import '../app/markdown-resource.css';
 
 const cementBoilerSlug = 'cement-boiler-dust-collector-filter-bag-selection';
 const cabinGuideSlug = 'automotive-cabin-air-filter-media-railway-hvac';
+const cleanroomHepaGuideSlug = 'cleanroom-hepa-filter-grades-sizes-guide';
 const cementBoilerSelectionMessage = "Final filter media grade and bag construction are confirmed against your plant's exact gas temperature, moisture, and dust profile.";
 
 const cementBoilerMedia = [
@@ -117,8 +118,12 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
   const path = `/resources/${post.slug}`;
   const { heading, summary, body, sections } = splitArticle(post.content);
   const isCabinGuide = post.slug === cabinGuideSlug;
-  const relatedSlugs = isCabinGuide ? ['cabin-air-filter', 'panel-filter', 'filter-mats'] : ['bag-filter', 'cartridge-filter'];
+  const isCleanroomHepaGuide = post.slug === cleanroomHepaGuideSlug;
+  const relatedSlugs = isCleanroomHepaGuide
+    ? ['hepa-filter', 'pocket-filter']
+    : isCabinGuide ? ['cabin-air-filter', 'panel-filter', 'filter-mats'] : ['bag-filter', 'cartridge-filter'];
   const relatedProducts = relatedSlugs.map((slug) => products.find((product) => product.slug === slug)).filter((product): product is (typeof products)[number] => Boolean(product));
+  const cleanroomEnquiry = 'Share the required grade, housing drawing, airflow and test documentation for a review of the proposed HEPA filter assembly.';
   let headingIndex = 0;
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -149,7 +154,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
       </div>
       <div className="resource-article-layout" id="article-content">
         <article className="markdown-resource-article">
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+          <ReactMarkdown remarkPlugins={[remarkGfm]} skipHtml={isCleanroomHepaGuide} components={{
             blockquote({ children }) {
               if (post.slug === cementBoilerSlug) return <>{children}<CementBoilerQuickAnswer /></>;
               return <blockquote>{children}</blockquote>;
@@ -159,8 +164,14 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
               if (href?.startsWith('mailto:')) return <a href={href}>{children}</a>;
               return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
             },
-            img({ src, alt }) {
+            img({ src, alt, title }) {
               if (typeof src !== 'string' || !src.startsWith('/')) return null;
+              if (isCleanroomHepaGuide && src === '/images/blog/cleanroom-hepa-airflow-and-seal.svg') {
+                return <figure className="resource-illustration">
+                  <NextImage src={src} alt={alt ?? ''} width={760} height={430} sizes="(max-width: 580px) 88vw, 520px" style={{ width: '100%', height: 'auto' }} unoptimized />
+                  {title && <figcaption>{title}</figcaption>}
+                </figure>;
+              }
               const imageSrc = isCabinGuide ? `${src}?v=transparent-2` : src;
               const image = <NextImage src={imageSrc} alt={alt ?? ''} width={isCabinGuide ? 1378 : 1280} height={isCabinGuide ? 775 : 1280} sizes="(max-width: 760px) 100vw, 700px" unoptimized={isCabinGuide} />;
               if (isCabinGuide) return image;
@@ -205,7 +216,7 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
           <nav aria-label="Guide contents">{sections.map((section, index) => <a key={section.id} href={`#${section.id}`}><span>{String(index + 1).padStart(2, '0')}</span>{section.title}</a>)}</nav>
           <div className="resource-sidebar-enquiry">
             <h3>Move from a question<br />to a specification.</h3>
-            <p>{isCabinGuide ? 'Share your vehicle or HVAC drawing, media requirement and airflow for a cabin or railway filter review.' : 'Share your collector drawing and operating conditions to discuss a suitable bag assembly.'}</p>
+            <p>{isCleanroomHepaGuide ? cleanroomEnquiry : isCabinGuide ? 'Share your vehicle or HVAC drawing, media requirement and airflow for a cabin or railway filter review.' : 'Share your collector drawing and operating conditions to discuss a suitable bag assembly.'}</p>
             <Link href="/contact">Discuss your specification <ArrowUpRight size={16} /></Link>
           </div>
         </aside>
@@ -216,12 +227,12 @@ export default function MarkdownResourceArticle({ post }: { post: MarkdownResour
           <div className="product-image"><NextImage sizes="(max-width: 640px) 90vw, (max-width: 1000px) 45vw, 640px" src={`/images/${product.image}.webp`} alt={product.name} width={480} height={360} loading="eager" /></div>
           <div className="product-info"><h3>{product.name}</h3><p>{product.description}</p><span className="markdown-product-link">View product details <ArrowUpRight size={16} /></span></div>
         </Link>)}</div>
-        <p className="markdown-resource-related-note">{isCabinGuide ? 'Automotive cabin filters and railway panel filters serve different ventilation assemblies. Confirm the drawing and filter position before selecting a format.' : 'Bag filters and cartridge filters fit different collector designs. Check the existing element and mounting before selecting a replacement.'}</p>
+        <p className="markdown-resource-related-note">{isCleanroomHepaGuide ? 'Confirm the grade, airflow and housing interface for each stage of the system.' : isCabinGuide ? 'Automotive cabin filters and railway panel filters serve different ventilation assemblies. Confirm the drawing and filter position before selecting a format.' : 'Bag filters and cartridge filters fit different collector designs. Check the existing element and mounting before selecting a replacement.'}</p>
       </section>
       <section className="section resource-hub-cta resource-article-cta markdown-resource-cta">
-        <h2>{isCabinGuide ? 'Ready to review your cabin filter specification?' : 'Ready to review your baghouse specification?'}</h2>
-        <p>{isCabinGuide ? 'Send the vehicle or HVAC drawing, target media function, airflow and quantity for a product-specific discussion.' : 'Send the collector drawing, process conditions and quantity for a product-specific discussion.'}</p>
-        <Link href="/contact" className="button">{isCabinGuide ? 'Discuss Your Cabin Filter Specification' : 'Discuss Your Baghouse Specification'} <ArrowUpRight size={17} /></Link>
+        <h2>{isCleanroomHepaGuide ? 'Ready to review your HEPA filter specification?' : isCabinGuide ? 'Ready to review your cabin filter specification?' : 'Ready to review your baghouse specification?'}</h2>
+        <p>{isCleanroomHepaGuide ? cleanroomEnquiry : isCabinGuide ? 'Send the vehicle or HVAC drawing, target media function, airflow and quantity for a product-specific discussion.' : 'Send the collector drawing, process conditions and quantity for a product-specific discussion.'}</p>
+        <Link href="/contact" className="button">{isCleanroomHepaGuide ? 'Discuss your HEPA filter specification' : isCabinGuide ? 'Discuss Your Cabin Filter Specification' : 'Discuss Your Baghouse Specification'} <ArrowUpRight size={17} /></Link>
       </section>
       <Link className="underlined-link" href="/resources">Explore more buying guides <ArrowRight size={17} /></Link>
     </main>

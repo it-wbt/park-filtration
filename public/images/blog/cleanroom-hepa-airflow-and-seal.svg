@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">HEPA filter diagram: AHU airflow and gasket seating</title>
+  <desc id="desc">Air passes through an intake pre-filter, pocket filter and final HEPA filter. In the inset, a gasket rests between the HEPA frame and housing seat, closing the gap at the edge.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#00747c"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="428" rx="18" fill="#f7faf9" stroke="#c9dedc" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#123c47" text-anchor="middle">
+    <text x="380" y="44" font-size="27" font-weight="700">Three stages of supply air filtration</text>
+    <g fill="#fff" stroke="#a4c5c3" stroke-width="2">
+      <rect x="34" y="70" width="204" height="124" rx="10"/>
+      <rect x="278" y="70" width="204" height="124" rx="10"/>
+      <rect x="522" y="70" width="204" height="124" rx="10"/>
+    </g>
+    <g fill="none" stroke="#00747c" stroke-width="4" stroke-linejoin="round">
+      <path d="M93 104h86v36H93z M97 132l10-20 14 20 14-20 14 20 14-20 11 20"/>
+      <path d="M338 104h84 M338 104l9 37h10l8-37m0 0 9 37h12l8-37m0 0 8 37h11l9-37"/>
+      <path d="M583 101h82v42h-82z M593 109v26m10-26v26m10-26v26m11-26v26m11-26v26m10-26v26m10-26v26"/>
+    </g>
+    <g stroke="#00747c" stroke-width="4" marker-end="url(#arrow)">
+      <path d="M243 132h30"/>
+      <path d="M487 132h30"/>
+    </g>
+    <g font-size="22" font-weight="650">
+      <text x="136" y="173">Intake pre-filter</text>
+      <text x="380" y="173">Pocket filter</text>
+      <text x="624" y="173">Final HEPA filter</text>
+    </g>
+    <rect x="34" y="221" width="692" height="176" rx="10" fill="#fff" stroke="#a4c5c3" stroke-width="2"/>
+    <text x="380" y="254" font-size="23" font-weight="700">Inset: where the HEPA gasket seats</text>
+    <g stroke="none">
+      <path d="M229 278h144v18H229z" fill="#b6cad1"/>
+      <path d="M333 296h40v15h-40z" fill="#0d766e"/>
+      <path d="M333 311h40v22h-40z" fill="#345b61"/>
+      <path d="M345 333h17v46h-17z" fill="#dceceb" stroke="#345b61" stroke-width="2"/>
+      <path d="m347 336 13 9-13 9 13 9-13 9" fill="none" stroke="#00747c" stroke-width="2"/>
+    </g>
+    <g fill="none" stroke="#52696f" stroke-width="2">
+      <path d="M220 287h-24 M373 303h54 M373 321h54"/>
+      <path d="M363 369h64"/>
+    </g>
+    <g font-size="21">
+      <text x="185" y="293" text-anchor="end">Housing seat</text>
+      <text x="436" y="310" text-anchor="start">Seated gasket</text>
+      <text x="436" y="331" text-anchor="start">Filter frame</text>
+      <text x="436" y="376" text-anchor="start">Filter media</text>
+    </g>
+    <path d="M219 355h114" stroke="#00747c" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M369 355h112" stroke="#00747c" stroke-width="4" marker-end="url(#arrow)"/>
+  </g>
+</svg>

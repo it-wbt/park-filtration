@@ -280,7 +280,10 @@ export const buyerResources:BuyerResource[]=[
      'PARK manufactures fine filters for controlled air in pharmaceutical cleanrooms, laboratories and medical equipment. The EN 1822 range from E10 to U15 includes E10, E11, E12, H13, H14 and U15. PARK also offers grades under ISO 29463. Specify the exact grade and standard from the project and request the test report for your selected filter.',
      'Match the filter dimensions and seal to the housing, then check the seal around the full frame. A sound seal directs air through the filter media and prevents bypass around the edges.',
     ],
-    paragraphLinks:[{before:'See PARK ',label:'HEPA air filters',href:'/products/hepa-filters',after:' for grade and seal options.'}],
+    paragraphLinks:[
+     {before:'See PARK ',label:'HEPA air filters',href:'/products/hepa-filters',after:' for grade and seal options.'},
+     {before:'For the final stage, compare ',label:'cleanroom HEPA filter grades, sizes and seal checks',href:'/resources/cleanroom-hepa-filter-grades-sizes-guide',after:' before specifying a replacement.'},
+    ],
    },
    {
     title:'Compare the whole filtration stage',
