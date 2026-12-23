@@ -26,7 +26,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     title:'Panel Air Filters & AHU Pre-Filters | PARK India',
     description:'Specify a pleated panel air filter for an AHU or industrial HVAC duct. Compare grades, metal or plastic frames and sizes with PARK India.',
     h1:'Panel Filters',
-    intro:'PARK manufactures pleated synthetic nonwoven panel air filters for commercial air handling units, HVAC ducts and railway ventilation. For an AHU pre-filter or commercial AC duct filter replacement, send the frame dimensions, filter grade, seal and design airflow for a fit review.',
+    intro:'PARK manufactures pleated air filters using synthetic nonwoven panel media for Heating, Ventilation and Air Conditioning (HVAC) systems, including a commercial Air Conditioning (AC) duct air filter or Air Handling Unit (AHU) pre-filter. For commercial indoor air quality (IAQ), specify the stage, frame dimensions, grade, seal and design airflow for a fit review.',
     sections:[
       {title:'Panel filters for commercial AHUs',paragraphs:[
         'A panel filter places pleated synthetic nonwoven media in a frame. PARK lists HVAC, cleanroom, office, school and hospital ventilation among its applications. Specify the intended stage, collector or housing opening, airflow and downstream filter arrangement before choosing a grade.',
@@ -36,7 +36,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
         'PARK lists EN 779 references G4, M5, M6, F7, F8 and F9, plus ISO 16890 options ISO Coarse 75%, ePM10 55% and 70%, ePM2.5 65%, and ePM1 70% and 80%. Confirm which grade is available for the selected panel construction and size.',
         'Metal and plastic frames, standard and special sizes, and a 70°C temperature-resistance figure are listed. The catalogue does not define GI, aluminium, cardboard, washable media, progressive-density construction or standard thicknesses for this family.',
       ]},
-      {title:'Prepare an AHU panel-filter RFQ',paragraphs:[
+      {title:'Prepare an AHU panel-filter Request for Quotation (RFQ)',paragraphs:[
         'Send the AHU model and filter schedule, current part reference, outside dimensions, depth, mounting direction, required grade, design airflow, allowable pressure drop, operating temperature and quantity. Include a drawing or photographs of the frame and seal.',
         'Ask for the technical datasheet and fit confirmation for the quoted assembly. If the project specifies G2, G3, MERV 4–8 or a washable filter, include that requirement explicitly so availability and test evidence can be checked.',
       ]},
@@ -51,10 +51,11 @@ export const productLandings: Record<string, ProductLandingContent> = {
     ],
     applications:['Commercial HVAC and AHUs','Cleanrooms','Offices','Schools','Hospitals','Railway coach ventilation'],
     faqs:[
+      {question:'What is the difference between a panel filter and a pocket filter?',answer:'A panel filter uses pleated media in a framed, relatively shallow format. A pocket filter uses extended media pockets in an air-handling assembly. A schedule may describe the first stage as a panel pre-filter or pre filter. Check the equipment schedule, available depth, airflow and required grade before choosing either format.'},
       {question:'Which grades are listed for PARK panel filters?',answer:'The catalogue lists EN 779 G4, M5, M6, F7, F8 and F9 and several ISO 16890 options. Confirm the selected grade, size and test data for the exact panel.'},
       {question:'Are PARK panel filters washable?',answer:'The supplied catalogue does not state that these panel filters are washable. Request the cleaning and maintenance instructions for the selected construction before reuse.'},
       {question:'Which frame materials and thicknesses can be specified?',answer:'Metal or plastic frames and standard or special sizes are listed. GI, aluminium, cardboard and 12, 25, 50 or 100 mm thicknesses are not specified; send the AHU drawing for confirmation.'},
-      {question:'What should an AHU panel-filter RFQ include?',answer:'Send the AHU schedule, housing and frame dimensions, required class, design airflow, temperature, existing part reference, quantity and required technical documents.'},
+      {question:'What should an Air Handling Unit (AHU) Request for Quotation (RFQ) for a panel filter include?',answer:'Send the AHU schedule, housing and frame dimensions, required class, design airflow, temperature, existing part reference and quantity. Ask for the Technical Datasheet (TDS) and fit confirmation for the quoted assembly.'},
     ],
     resources:[{label:'Filter selection guide',href:'/resources/filter-selection'}],
   },
@@ -63,7 +64,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     title: 'Industrial HVAC Pocket Air Filter Manufacturer India | PFA, PFAH, HV2 & HV3',
     description: 'Synthetic HVAC pocket & AHU bag filters (G4–F9, ISO 16890). Metal or plastic frames, custom sizes. Send dimensions & airflow for B2B quotes.',
     h1: 'Pocket & Pre-Filter Air Filters for HVAC & AHUs',
-    intro: 'PARK is a pocket filter manufacturer supplying synthetic pocket filters for industrial HVAC and air handling units. The catalogue lists ISO 16890 and EN 779 classification options, metal or plastic frames, and standard or special sizes. An AHU bag filter or pre-filter pockets should be selected against the system schedule. Share the required class, airflow, dimensions, pocket layout and quantity.',
+    intro: 'PARK supplies synthetic pocket air filters for Heating, Ventilation and Air Conditioning (HVAC) systems, including a secondary filter in an Air Handling Unit (AHU). Buyers may call this a fine filter or AHU bag filter; specify the grade, airflow, dimensions, pocket layout and quantity for an original equipment manufacturer (OEM) or business-to-business (B2B) enquiry. Pre-filter pockets and dust-collector bags serve different systems and are not interchangeable.',
     sections: [
       { title: 'What Is a Pocket Air Filter and How Does It Work?', paragraphs: [
         'A pocket air filter is an HVAC filter with flexible media formed into pockets on a supporting frame. Air passes through the media, which retains particles. Pocket depth, layout, grade, frame and airflow affect selection; the word “pocket” alone states neither efficiency nor pressure drop.',
@@ -132,7 +133,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     title: 'Dust Collector Filter Bag Manufacturer in India | PARK',
     description: 'Specify industrial dust collector filter bags for cement plants, boiler systems and other process dust duties. Send collector dimensions and operating data.',
     h1: 'Industrial Bag Filters',
-    intro: 'PARK supplies industrial bag filters for factory dust collectors in cement, steel, power, pharmaceutical and chemical plants. For a replacement dust collector filter bag, share the size, attachment and collector drawing. If the drawing calls for a nonwoven filter bag, include the media and any finish. For boiler dust filter bags, add the dust type, moisture and normal and peak temperatures.',
+    intro: 'PARK supplies industrial dust filters, including dust collector filter bags for factory dust collection in cement, steel, power, pharmaceutical and chemical plants. For a factory dust filter or replacement dust filter bag, share the size, attachment and collector drawing. If the drawing calls for a nonwoven filter bag, include the media and any finish; for boiler duties, add dust, moisture and normal and peak temperatures.',
     sections: [
       { title: 'Industrial filter bags for dust collection', paragraphs: [
         'Industrial bag filters separate particulate matter from process air in a bag filter dust collector. The bag, attachment, support and cleaning arrangement must match the collector. PARK lists this family for cement plants, steel and foundries, power generation, chemical and pharmaceutical processing, mining, food, woodworking, material handling and paint or coating applications.',
@@ -187,7 +188,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     title: 'Industrial HEPA Filter Manufacturer India | Cleanroom & OEM',
     description: 'Pure B2B OEM manufacturer of industrial HEPA filters for pharma cleanrooms, HVAC AHUs & critical facilities. Custom sizes, EN 1822 / ISO 29463 grades & bulk supply.',
     h1: 'HEPA Filters',
-    intro: 'PARK supplies HEPA filters for pharmaceutical cleanrooms, laboratories, medical facilities and HVAC air handling units. This industrial product family is specified for fine-particle filtration using catalogue-listed EN 1822 and ISO 29463 references, with different seal types and standard or special sizes. We support OEM and bulk B2B enquiries; confirm the grade, housing fit and product-specific documentation before ordering.',
+    intro: 'PARK supplies High-Efficiency Particulate Air (HEPA) filters for cleanroom (clean room), hospital, laboratory (lab) and pharma air-filter requirements. The catalogue also lists an Ultra-Low Penetration Air (ULPA) U15 option alongside EPA, HEPA and ULPA classes. For an Air Handling Unit (AHU) HEPA filter, share the required class, airflow, housing fit and product-specific test documentation; particle sizes may be stated in micrometres (µm). PARK supplies filters and assemblies, not complete AHUs, laminar air flow cabinets or hoods, or modular operation-theatre suites. We support business-to-business (B2B) and original equipment manufacturer (OEM) enquiries.',
     sections: [
       { title: 'Fine-filtration filters for controlled air', paragraphs: [
         'The PARK HEPA product family is listed for cleanrooms, laboratories, pharmacy, medical equipment, data centres and the food industry. These application areas can have different system requirements and approval processes. Identify the filter stage, the process requirement and the equipment design before choosing a grade or construction.',
@@ -241,7 +242,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     title: 'Car Cabin Air Filter Manufacturer for OEMs | PARK',
     description: 'Compare car cabin air filters and cabin filter media for OEM programmes. Send the vehicle platform, filter drawing and required airflow to PARK.',
     h1: 'Cabin Air Filters',
-    intro: 'PARK manufactures car cabin air filters for passenger vehicle ventilation and AC systems. Cabin filter media options include particulate, activated carbon, PM2.5, bio-functional and HEPA variants. Share the vehicle platform, filter drawing and airflow requirement for an OEM or replacement programme.',
+    intro: 'PARK manufactures automotive cabin air filters for passenger ventilation and vehicle Air Conditioning (AC) systems. A car cabin filter treats passenger air; particle variants capture particles, while activated carbon is listed for odours and certain gases. For a bus or commercial-vehicle cabin-filter enquiry, share the platform, drawing and airflow for an original equipment manufacturer (OEM) or business-to-business (B2B) review. If volatile organic compounds (VOCs) are a target, name them for product-specific confirmation.',
     sections: [
       { title: 'Cabin filtration for vehicle ventilation', paragraphs: [
         'A cabin air filter treats air entering the passenger compartment through the vehicle ventilation system. It is different from an engine intake filter and from a compact filter used inside a separate in-car purifier. Confirm which assembly is being replaced before comparing dimensions or media functions.',
@@ -294,7 +295,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     title: 'PP Liquid Filter Bag Manufacturer in India | PARK',
     description: 'Specify a polypropylene liquid filter bag for process water, coolant or chemical filtration. Choose from listed micron ratings and share your housing details.',
     h1: 'Liquid Bag Filters',
-    intro: 'PARK supplies polypropylene (PP) filter bags for process water, coolants and chemical filtration. The listed micron filter bag ratings are 1.5, 2.5, 7.5, 10 and 34 µm. Send your fluid, target micron rating, flow, bag dimensions, sealing ring and quantity for a bulk technical enquiry.',
+    intro: 'PARK supplies Polypropylene (PP) liquid filter bags for process water and chemical filtration enquiries. The catalogue lists 1.5, 2.5, 7.5, 10 and 34 micron (µm) filter-bag options for industrial liquid filtration. For a process liquid filter or food-industry, beverage or pharmaceutical process enquiry, share fluid compatibility and food-contact requirements for confirmation. Send the fluid, flow, bag dimensions, sealing ring and quantity for a business-to-business (B2B) quotation.',
     sections: [
       { title: 'Liquid bag filtration for process applications', paragraphs: [
         'A liquid bag filter passes fluid through a filter medium that retains suspended particles. PARK lists polypropylene media for liquid bags and applications that include process water, machine coolants, food and pharmaceutical processing, acids and bases, amines, organic solvents, plating solutions, wastewater and other industrial water-treatment processes.',
@@ -333,6 +334,7 @@ export const productLandings: Record<string, ProductLandingContent> = {
     ],
     applications: ['Process water', 'Machine coolants', 'Food and pharmaceutical processes', 'Acids and bases', 'Amines', 'Organic solvents', 'Plating solutions', 'Desalination', 'Wastewater and groundwater treatment'],
     faqs: [
+      { question: 'What is micron rating in a liquid filter bag?', answer: 'A micron (µm) rating is the stated particle-size option for a liquid filter bag; it does not by itself describe the full filtration result. PARK lists 1.5, 2.5, 7.5, 10 and 34 µm options. Confirm the selected rating, test basis, fluid, flow and housing fit.' },
       { question: 'Which micron ratings are listed for PARK liquid filter bags?', answer: 'The supplied catalogue lists 1.5, 2.5, 7.5, 10 and 34 micrometre options. Confirm the selected rating, availability and test basis for the specific bag and process.' },
       { question: 'Which sealing rings can I request?', answer: 'The catalogue lists polypropylene and stainless-steel sealing-ring options. Share the housing model and ring dimensions so the required interface can be checked.' },
       { question: 'Will a polypropylene bag work with my process liquid?', answer: 'Compatibility depends on the exact fluid, concentration, temperature and operating conditions. Provide those details and request confirmation for the selected bag; do not assume suitability from a broad application category.' },

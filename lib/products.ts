@@ -24,6 +24,21 @@ export const products: Product[] = [
  {slug:'swimming-pool-filter',name:'Swimming Pool Filters',image:'products/swimming-pool-filter',categories:['Living'],description:'Swimming pool filters are part of the PARK living range. Share your pool-system requirements to discuss the available product and confirmed specifications.',material:'Confirm media specification with the team',applications:['Swimming pools','Pool circulation systems'],features:['Part of the living filtration range','Discuss your pool-system requirements','Request product-specific technical details']},
 ];
 
+const productImageAltText: Record<string,string> = {
+ 'panel-filter':'Pleated panel pre-filter for a commercial air-handling system',
+ 'pocket-filter':'Synthetic HVAC pocket filter for extended-surface air filtration',
+ 'hepa-filter':'HEPA filter assembly for cleanroom fine-particle air filtration',
+ 'cabin-air-filter':'Automotive cabin air filter for passenger ventilation',
+ 'engine-air-filter':'Engine intake air filter for a vehicle',
+ 'battery-air-filter':'Air filter assembly for EV and hybrid battery cooling air',
+ 'filter-mats':'Nonwoven air filter mat roll for ventilation pre-filtration',
+ 'ceiling-filter':'Paint booth ceiling filter for spray-booth supply air',
+ 'bag-filter':'Industrial dust collector filter bag by PARK',
+ 'cartridge-filter':'Industrial cartridge filter for dust collection',
+ 'liquid-filter':'Polypropylene liquid bag filter for process filtration',
+};
+export function productImageAlt(slug:string,name:string){return productImageAltText[slug]??name;}
+
 export type ApplicationGroup = { name: string; children?: string[]; products: string[]; summary: string; sourceSlides: number[] };
 // Application shortlists use the product-use descriptions, not the entire industry
 // range. Where the PPT only gives a shared range, keep that range and clarify the
