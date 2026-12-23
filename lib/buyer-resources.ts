@@ -86,7 +86,7 @@ export const buyerResources:BuyerResource[]=[
    {
     title:'Custom OEM Development with a Vertically Integrated Manufacturer',
     paragraphs:[
-     'PARK develops and manufactures nonwoven filtration materials. Start an OEM battery-filter enquiry with the vehicle platform, 2D or 3D envelope, cooling-air path, nominal and peak airflow, resistance limits and particle target.',
+     'PARK develops and manufactures nonwoven filtration materials. Start an OEM battery-filter enquiry with the vehicle platform, drawing dimensions or envelope, cooling-air path, nominal and peak airflow, resistance limits and particle target.',
      'The battery-filter range includes synthetic media grades, standard or special sizes on request and a PET fabric frame option. Review the proposed assembly against the housing drawing, then request fitment samples for qualification. Define dimensional checks, clean and loaded resistance tests, environmental validation, quality documents and forecast quantities in the RFQ.',
     ],
     paragraphLinks:[

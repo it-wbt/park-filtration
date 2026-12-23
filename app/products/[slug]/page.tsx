@@ -1,10 +1,10 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
+import NextImage from 'next/image';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import StructuredData from '../../../components/StructuredData';
-import Product3D from '../../../components/Product3D';
 import ProductVariants from '../../../components/ProductVariants';
 import LiquidBagSpecifications from '../../../components/LiquidBagSpecifications';
 import PanelFilterSpecifications from '../../../components/PanelFilterSpecifications';
@@ -152,7 +152,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
   faqs:faqItems,
  });
  return <><Header/><main id="main-content" className="section detail-page"><nav aria-label="Breadcrumb" className="breadcrumbs"><Link href="/">Home</Link><span>/</span><Link href="/products">Products</Link><span>/</span><span>{p.name}</span></nav>
- <div className={`product-top-layout${slug==='hepa-filters'?' hepa-product-top-layout':''}`}><section className="product-first-view" aria-label={p.name+" product viewer"}><Product3D slug={p.slug} name={p.name} image={p.image} alt={productImageAlt(p.slug,p.name)}/></section>
+ <div className={`product-top-layout${slug==='hepa-filters'?' hepa-product-top-layout':''}`}><section className="product-first-view" aria-label={p.name+" product photo"}><div className="product-photo-frame"><div className="product-photo-stage"><NextImage sizes="(max-width: 760px) 90vw, 860px" src={`/images/${p.image}.webp`} alt={productImageAlt(p.slug,p.name)} width={720} height={600} loading="eager" fetchPriority="high"/></div></div></section>
  <section className="product-introduction" aria-labelledby="product-title"><div className="product-introduction-copy">
   <span className="eyebrow">{slug==='panel-filters'?'HVAC & MOBILITY FILTRATION':p.categories[0].toUpperCase()+' FILTRATION'}</span>
   <h1 id="product-title">{pageTitle}</h1>

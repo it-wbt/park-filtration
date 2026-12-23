@@ -7,7 +7,7 @@
  main :is(h2,h3,h4){letter-spacing:-.4px}
  main .detail-subheading{font-family:'DM Sans',Arial,sans-serif;font-size:20px;letter-spacing:0;font-weight:600}
  main :is(.product-info h3,.product-benefit-grid h3,.process-grid h3,.architecture-priority strong,.studio-product h4){font-size:19px;line-height:1.4}
- main :is(.button,.button.small,.text-link,.underlined-link,.tabs button,.product-card-actions button,.product-card-actions a,.product-page-nav,.studio-tabs button,.studio-controls button,.media-parameter-controls button,.architecture-layer-controls button){font-size:14px!important}
+ main :is(.button,.button.small,.text-link,.underlined-link,.tabs button,.product-card-actions button,.product-card-actions a,.product-page-nav,.studio-controls button,.media-parameter-controls button,.architecture-layer-controls button){font-size:14px!important}
  main :is(label,input,select,textarea),main .contact-enquiry-card .contact-control :is(input,select,textarea){font-size:15px!important}
  main :is(.feature-list li,.product-selection li,.enquiry-checklist li,.resource-checklist li,.application-card li,.specifications dt,.specifications dd){font-size:16px;line-height:1.7}
  main :is(.architecture-priority-text,.contact-topics,.material-tags a,.application-tags a,.application-tags span,.resource-sidebar nav a,.architecture-selection p,.media-library-grid li,.comparison-scroll td,.comparison-scroll th){font-size:15px!important;line-height:1.65}
